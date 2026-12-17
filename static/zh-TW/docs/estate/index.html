@@ -9,9 +9,9 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="城市地產收益 · 中文 · ok-spa · 繁體中文"><meta name="twitter:description" content="「城市地產收益」用於識別並處理一次 普通收益 ，不會處理其他地產玩法或日常專案。 任務從遊戲主介面開始，自動進入 城中動向 — ok-spa 繁體中文文件"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta name="twitter:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"城市地產收益 · 中文 · ok-spa · 繁體中文","description":"「城市地產收益」用於識別並處理一次 普通收益 ，不會處理其他地產玩法或日常專案。 任務從遊戲主介面開始，自動進入 城中動向 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/estate/","inLanguage":"zh-TW","dateModified":"2026-12-17T07:32:41Z","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"城市地產收益","item":"https://yibotvt.github.io/zh-TW/docs/estate/"}]}]}</script>
 
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=8d81d2d52c">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
-  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  </head><body class="page-docs"><a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
     <div class="nav-links" data-nav-links>
@@ -27,7 +27,14 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../">首頁</a><a href="../getting-started/">快速開始</a><a href="../configuration/">設定與配置</a><a href="../tasks/">任務一覽</a><a href="../daily/">一鍵日常</a><a href="./" class="active" aria-current="page">城市地產收益</a><a href="../coffee/">咖啡工坊</a><a href="../cardgame/">紅藤卡牌</a><a href="../development/">開發與釋出</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="城市地產收益">城市地產收益</h1>
+  </nav></header><main id="main" class="docs-layout">
+    <aside class="docs-sidebar"><div class="docs-sidebar-inner">
+      <div class="docs-brand"><span class="docs-brand-icon"><img src="../../../assets/project-icons/ok-spa.webp" alt="" width="27" height="27" decoding="async"></span><div><strong>ok-spa</strong><small>文件</small></div></div>
+      <div class="docs-nav-block"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../">首頁</a><a href="../getting-started/">快速開始</a><a href="../configuration/">設定與配置</a><a href="../tasks/">任務一覽</a><a href="../daily/">一鍵日常</a><a href="./" class="active" aria-current="page">城市地產收益</a><a href="../coffee/">咖啡工坊</a><a href="../cardgame/">紅藤卡牌</a><a href="../development/">開發與釋出</a></nav></div>
+    </div></aside>
+    <article class="docs-main">
+      <nav class="breadcrumb"><a href="../../">ok-spa</a><span aria-hidden="true">/</span><span>文件</span><span aria-hidden="true">/</span><span class="breadcrumb-current">城市地產收益</span></nav>
+      <div class="markdown-body"><h1 id="城市地產收益">城市地產收益</h1>
 <p>「城市地產收益」用於識別並處理一次<strong>普通收益</strong>，不會處理其他地產玩法或日常專案。</p>
 <p>任務從遊戲主介面開始，自動進入 <strong>城中動向 → 地產 → 城市地產</strong>，讀取普通收益的預告、當前餘額和冷卻。<strong>預設只預覽，不領取。</strong></p>
 <h2 id="使用前">使用前</h2>
@@ -37,7 +44,7 @@
 <li>檢查是否有舊的<a href="#claim-guard">領取守衛</a>。如果有，請先核對並處理，不要直接再次領取。</li>
 </ul>
 <h2 id="設定">設定</h2>
-<table>
+<div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>選項</th>
@@ -55,7 +62,7 @@
 <td>關閉</td>
 <td>領取後允許餘額讀數比預告多出一列位數，僅用於遊戲取整造成的差異。不確定時保持關閉</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h2 id="執行流程">執行流程</h2>
 <ol>
 <li>從主介面進入城市地產收益介面，讀取普通收益的狀態。</li>
@@ -64,7 +71,7 @@
 <li>核對領取後的餘額變化和冷卻狀態，然後按 <code>Esc</code> 返回主介面。</li>
 </ol>
 <p>如果不在預期介面、需要確認的數字讀不出來、領取結果無法確認或遊戲失去前臺，任務會停止，而不是繼續點選。最終狀態請以遊戲內實際顯示為準。</p>
-<h2 id="領取守衛-claim-guard">領取守衛 {#claim-guard}</h2>
+<h2 id="claim-guard">領取守衛</h2>
 <p>在真正點選領取之前，任務會在 <code>configs/estate-guard.json</code> 寫入一條領取記錄，防止上一次領取結果尚未確認時再次領取。</p>
 <p>以下情況會保留這條記錄：</p>
 <ul>
@@ -91,6 +98,10 @@
 <h3 id="遊戲更新後識別不到了">遊戲更新後識別不到了。</h3>
 <p>版本更新可能改變介面或字型，需要重新適配模板。反饋問題時請保留當時的截圖和日誌。</p>
 <p>首次實際啟用領取前，建議先用只讀模式確認識別結果可靠，並自行決定是否承擔領取操作的風險。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/estate.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月17日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#使用前" style="margin-left:0px">使用前</a><a href="#設定" style="margin-left:0px">設定</a><a href="#執行流程" style="margin-left:0px">執行流程</a><a href="#領取守衛-claim-guard" style="margin-left:0px">領取守衛 {#claim-guard}</a><a href="#如何處理" style="margin-left:10px">如何處理</a><a href="#常見問題" style="margin-left:0px">常見問題</a><a href="#為什麼沒有領取" style="margin-left:10px">為什麼沒有領取？</a><a href="#為什麼提示餘額不一致" style="margin-left:10px">為什麼提示餘額不一致？</a><a href="#任務停在某個介面不動" style="margin-left:10px">任務停在某個介面不動。</a><a href="#遊戲更新後識別不到了" style="margin-left:10px">遊戲更新後識別不到了。</a></nav></aside></main>
+</div>
+      <div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/estate.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true"><span>在 GitHub 查看來源</span><span aria-hidden="true">↗</span></a><span class="page-meta-time"><span class="page-meta-dot" aria-hidden="true"></span>頁面產生時間: <time datetime="2026-12-17T08:26:47.187Z">2026年12月17日</time></span></div>
+    </article>
+    <aside class="docs-toc"><div class="docs-toc-inner"><h2>本頁內容</h2><nav class="toc-list" aria-label="本頁內容"><a href="#使用前" style="margin-left:0px">使用前</a><a href="#設定" style="margin-left:0px">設定</a><a href="#執行流程" style="margin-left:0px">執行流程</a><a href="#claim-guard" style="margin-left:0px">領取守衛</a><a href="#如何處理" style="margin-left:10px">如何處理</a><a href="#常見問題" style="margin-left:0px">常見問題</a><a href="#為什麼沒有領取" style="margin-left:10px">為什麼沒有領取？</a><a href="#為什麼提示餘額不一致" style="margin-left:10px">為什麼提示餘額不一致？</a><a href="#任務停在某個介面不動" style="margin-left:10px">任務停在某個介面不動。</a><a href="#遊戲更新後識別不到了" style="margin-left:10px">遊戲更新後識別不到了。</a></nav></div></aside>
+  </main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
-  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>
+  <script src="../../../assets/site.js?v=8b9c7a513e" defer></script></body></html>

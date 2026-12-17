@@ -9,9 +9,9 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Settings and Configuration · ok-spa · English"><meta name="twitter:description" content="Most options can be changed on the Settings and Tasks pages in ok-spa. There is no need to edit configuration files by hand; — ok-spa English documentation"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta name="twitter:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Settings and Configuration · ok-spa · English","description":"Most options can be changed on the Settings and Tasks pages in ok-spa. There is no need to edit configuration files by hand; — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/configuration/","inLanguage":"en","dateModified":"2026-12-17T07:32:41Z","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Settings and Configuration","item":"https://yibotvt.github.io/en/docs/configuration/"}]}]}</script>
 
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=8d81d2d52c">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
-  </head><body><a class="skip-link" href="#main">Skip to content</a>
+  </head><body class="page-docs"><a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
     <div class="nav-links" data-nav-links>
@@ -27,10 +27,17 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="./" class="active" aria-current="page">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="../coffee/">Coffee Workshop</a><a href="../cardgame/">Redvine Card Game</a><a href="../development/">Development and Release</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>Docs</span></div><div class="markdown-body"><h1 id="settings-and-configuration">Settings and Configuration</h1>
+  </nav></header><main id="main" class="docs-layout">
+    <aside class="docs-sidebar"><div class="docs-sidebar-inner">
+      <div class="docs-brand"><span class="docs-brand-icon"><img src="../../../assets/project-icons/ok-spa.webp" alt="" width="27" height="27" decoding="async"></span><div><strong>ok-spa</strong><small>Docs</small></div></div>
+      <div class="docs-nav-block"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="./" class="active" aria-current="page">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="../coffee/">Coffee Workshop</a><a href="../cardgame/">Redvine Card Game</a><a href="../development/">Development and Release</a></nav></div>
+    </div></aside>
+    <article class="docs-main">
+      <nav class="breadcrumb"><a href="../../">ok-spa</a><span aria-hidden="true">/</span><span>Docs</span><span aria-hidden="true">/</span><span class="breadcrumb-current">Settings and Configuration</span></nav>
+      <div class="markdown-body"><h1 id="settings-and-configuration">Settings and Configuration</h1>
 <p>Most options can be changed on the Settings and Tasks pages in ok-spa. There is no need to edit configuration files by hand; changes are saved under <code>configs/</code> in the app directory.</p>
 <h2 id="shortcuts">Shortcuts</h2>
-<table>
+<div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Action</th>
@@ -45,9 +52,9 @@
 <td>Stop execution and clear one-time tasks in the queue</td>
 <td><code>Ctrl+Alt+F8</code></td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>Background trigger tasks each have their own switch. Once turned off, a trigger stays off and does not turn back on just because the executor is still running.</p>
-<h2 id="game-launch-and-path-game-launch-and-path">Game Launch and Path {#game-launch-and-path}</h2>
+<h2 id="game-launch-and-path">Game Launch and Path</h2>
 <p>Open <strong>Settings → Game Launch</strong> to adjust how the game is started.</p>
 <h3 id="game-path">Game Path</h3>
 <p>If the game cannot be detected automatically, enter the game executable, the game root folder, or the launcher folder here.</p>
@@ -82,7 +89,7 @@
 <p>Use <strong>About → App update</strong> to check for and download a new version. Only standalone release packages support in-app updates; a source checkout never updates itself.</p>
 <p>If downloads from GitHub are slow, open <strong>GitHub Mirror</strong> and enter either a mirror prefix such as <code>https://gh-proxy.com/</code> or a full URL template containing <code>{url}</code>. Leave it blank to connect to GitHub directly. The mirror is used only to download update files; checking the version list still contacts <code>api.github.com</code>. Use only mirrors you trust.</p>
 <h2 id="local-data">Local data</h2>
-<table>
+<div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Path</th>
@@ -109,8 +116,12 @@
 <td><code>logs/</code></td>
 <td>Run logs and development diagnostics</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p><code>configs/estate-guard.json</code> prevents City Estate Income from claiming again while an earlier claim is still unconfirmed. See <a href="../estate/#claim-guard">Claim Guard</a> for how to handle it. <code>configs/cardgame/</code> stores Redvine Card Game progress; to start over, follow <a href="../cardgame/#pausing-and-restarting">Pausing and Restarting</a>.</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/configuration.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 17, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#shortcuts" style="margin-left:0px">Shortcuts</a><a href="#game-launch-and-path-game-launch-and-path" style="margin-left:0px">Game Launch and Path {#game-launch-and-path}</a><a href="#game-path" style="margin-left:10px">Game Path</a><a href="#launching-the-game" style="margin-left:10px">Launching the game</a><a href="#resume-when-the-game-window-is-ready" style="margin-left:10px">Resume when the game window is ready</a><a href="#display-and-input" style="margin-left:0px">Display and input</a><a href="#resolution-and-aspect-ratio" style="margin-left:10px">Resolution and aspect ratio</a><a href="#foreground-operation-and-mouse-keyboard-input" style="margin-left:10px">Foreground operation and mouse/keyboard input</a><a href="#templates-and-groups" style="margin-left:0px">Templates and groups</a><a href="#updates" style="margin-left:0px">Updates</a><a href="#local-data" style="margin-left:0px">Local data</a></nav></aside></main>
+</div>
+      <div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/configuration.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true"><span>View source on GitHub</span><span aria-hidden="true">↗</span></a><span class="page-meta-time"><span class="page-meta-dot" aria-hidden="true"></span>Page generated: <time datetime="2026-12-17T08:26:47.187Z">Dec 17, 2026</time></span></div>
+    </article>
+    <aside class="docs-toc"><div class="docs-toc-inner"><h2>On this page</h2><nav class="toc-list" aria-label="On this page"><a href="#shortcuts" style="margin-left:0px">Shortcuts</a><a href="#game-launch-and-path" style="margin-left:0px">Game Launch and Path</a><a href="#game-path" style="margin-left:10px">Game Path</a><a href="#launching-the-game" style="margin-left:10px">Launching the game</a><a href="#resume-when-the-game-window-is-ready" style="margin-left:10px">Resume when the game window is ready</a><a href="#display-and-input" style="margin-left:0px">Display and input</a><a href="#resolution-and-aspect-ratio" style="margin-left:10px">Resolution and aspect ratio</a><a href="#foreground-operation-and-mouse-keyboard-input" style="margin-left:10px">Foreground operation and mouse/keyboard input</a><a href="#templates-and-groups" style="margin-left:0px">Templates and groups</a><a href="#updates" style="margin-left:0px">Updates</a><a href="#local-data" style="margin-left:0px">Local data</a></nav></div></aside>
+  </main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
-  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>
+  <script src="../../../assets/site.js?v=8b9c7a513e" defer></script></body></html>

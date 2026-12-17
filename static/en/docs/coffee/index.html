@@ -9,9 +9,9 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Coffee Workshop · ok-spa · English"><meta name="twitter:description" content="Coffee Workshop automates service at the café: it reads customer orders, prepares and delivers drinks, plays heat and — ok-spa English documentation"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta name="twitter:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Coffee Workshop · ok-spa · English","description":"Coffee Workshop automates service at the café: it reads customer orders, prepares and delivers drinks, plays heat and — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/coffee/","inLanguage":"en","dateModified":"2026-12-17T07:32:41Z","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Coffee Workshop","item":"https://yibotvt.github.io/en/docs/coffee/"}]}]}</script>
 
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=8d81d2d52c">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
-  </head><body><a class="skip-link" href="#main">Skip to content</a>
+  </head><body class="page-docs"><a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
     <div class="nav-links" data-nav-links>
@@ -27,7 +27,14 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="./" class="active" aria-current="page">Coffee Workshop</a><a href="../cardgame/">Redvine Card Game</a><a href="../development/">Development and Release</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>Docs</span></div><div class="markdown-body"><h1 id="coffee-workshop">Coffee Workshop</h1>
+  </nav></header><main id="main" class="docs-layout">
+    <aside class="docs-sidebar"><div class="docs-sidebar-inner">
+      <div class="docs-brand"><span class="docs-brand-icon"><img src="../../../assets/project-icons/ok-spa.webp" alt="" width="27" height="27" decoding="async"></span><div><strong>ok-spa</strong><small>Docs</small></div></div>
+      <div class="docs-nav-block"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="./" class="active" aria-current="page">Coffee Workshop</a><a href="../cardgame/">Redvine Card Game</a><a href="../development/">Development and Release</a></nav></div>
+    </div></aside>
+    <article class="docs-main">
+      <nav class="breadcrumb"><a href="../../">ok-spa</a><span aria-hidden="true">/</span><span>Docs</span><span aria-hidden="true">/</span><span class="breadcrumb-current">Coffee Workshop</span></nav>
+      <div class="markdown-body"><h1 id="coffee-workshop">Coffee Workshop</h1>
 <p>Coffee Workshop automates service at the café: it reads customer orders, prepares and delivers drinks, plays heat and milk-foam minigames when needed, and completes settlement and reward collection.</p>
 <p>Enter the Coffee Workshop service screen manually before starting the task. It does not find the entrance from the main screen. Once started, it consumes actual service opportunities and claims rewards, but <strong>never buys stamina or refills it</strong>.</p>
 <h2 id="before-starting">Before starting</h2>
@@ -39,7 +46,7 @@
 </ul>
 <h2 id="service-modes">Service modes</h2>
 <p>Choose a mode under <code>Mode</code> in the task settings. The default is <strong>Daily</strong>.</p>
-<table>
+<div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Mode</th>
@@ -62,7 +69,7 @@
 <td>Repeats the full peak-service flow: customers, preparation, minigames, settlement, and rewards</td>
 <td>Cancels and exits when an insufficient-stamina prompt appears</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>In every mode, the task never clicks to buy stamina, refill stamina, or exchange other resources for it. If a refill prompt appears, it cancels and stops instead of spending resources to continue.</p>
 <h2 id="what-it-handles-automatically">What it handles automatically</h2>
 <ul>
@@ -82,6 +89,10 @@
 </ul>
 <p>When it stops, the screen state is usually left in <code>screenshots/</code> or the log. Check where the game actually stopped and restart from the matching screen. Do not run it repeatedly without understanding why it stopped.</p>
 <p>For your first run, keep the default Daily mode and watch one round to confirm recognition and your settings work. Changing resolution, UI scale, or game language may require recalibrating templates. Aspect ratios other than 16:9 are not supported.</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/coffee.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 17, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#before-starting" style="margin-left:0px">Before starting</a><a href="#service-modes" style="margin-left:0px">Service modes</a><a href="#what-it-handles-automatically" style="margin-left:0px">What it handles automatically</a><a href="#when-the-task-stops" style="margin-left:0px">When the task stops</a></nav></aside></main>
+</div>
+      <div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/coffee.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true"><span>View source on GitHub</span><span aria-hidden="true">↗</span></a><span class="page-meta-time"><span class="page-meta-dot" aria-hidden="true"></span>Page generated: <time datetime="2026-12-17T08:26:47.187Z">Dec 17, 2026</time></span></div>
+    </article>
+    <aside class="docs-toc"><div class="docs-toc-inner"><h2>On this page</h2><nav class="toc-list" aria-label="On this page"><a href="#before-starting" style="margin-left:0px">Before starting</a><a href="#service-modes" style="margin-left:0px">Service modes</a><a href="#what-it-handles-automatically" style="margin-left:0px">What it handles automatically</a><a href="#when-the-task-stops" style="margin-left:0px">When the task stops</a></nav></div></aside>
+  </main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
-  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>
+  <script src="../../../assets/site.js?v=8b9c7a513e" defer></script></body></html>

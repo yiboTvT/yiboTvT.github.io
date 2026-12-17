@@ -9,9 +9,9 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="City Estate Income · ok-spa · English"><meta name="twitter:description" content="City Estate Income recognizes and handles one ordinary income payout. It does not handle other estate activities or daily — ok-spa English documentation"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta name="twitter:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"City Estate Income · ok-spa · English","description":"City Estate Income recognizes and handles one ordinary income payout. It does not handle other estate activities or daily — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/estate/","inLanguage":"en","dateModified":"2026-12-17T07:32:41Z","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"City Estate Income","item":"https://yibotvt.github.io/en/docs/estate/"}]}]}</script>
 
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=8d81d2d52c">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
-  </head><body><a class="skip-link" href="#main">Skip to content</a>
+  </head><body class="page-docs"><a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
     <div class="nav-links" data-nav-links>
@@ -27,7 +27,14 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="./" class="active" aria-current="page">City Estate Income</a><a href="../coffee/">Coffee Workshop</a><a href="../cardgame/">Redvine Card Game</a><a href="../development/">Development and Release</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>Docs</span></div><div class="markdown-body"><h1 id="city-estate-income">City Estate Income</h1>
+  </nav></header><main id="main" class="docs-layout">
+    <aside class="docs-sidebar"><div class="docs-sidebar-inner">
+      <div class="docs-brand"><span class="docs-brand-icon"><img src="../../../assets/project-icons/ok-spa.webp" alt="" width="27" height="27" decoding="async"></span><div><strong>ok-spa</strong><small>Docs</small></div></div>
+      <div class="docs-nav-block"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="./" class="active" aria-current="page">City Estate Income</a><a href="../coffee/">Coffee Workshop</a><a href="../cardgame/">Redvine Card Game</a><a href="../development/">Development and Release</a></nav></div>
+    </div></aside>
+    <article class="docs-main">
+      <nav class="breadcrumb"><a href="../../">ok-spa</a><span aria-hidden="true">/</span><span>Docs</span><span aria-hidden="true">/</span><span class="breadcrumb-current">City Estate Income</span></nav>
+      <div class="markdown-body"><h1 id="city-estate-income">City Estate Income</h1>
 <p>City Estate Income recognizes and handles one <strong>ordinary income</strong> payout. It does not handle other estate activities or daily features.</p>
 <p>The task starts from the game&#39;s main screen, opens <strong>City Moves → Estate → City Estate</strong>, and reads the forecast, current balance, and cooldown of ordinary income. <strong>It only previews by default and does not claim.</strong></p>
 <h2 id="before-running">Before running</h2>
@@ -37,7 +44,7 @@
 <li>Check for an old <a href="#claim-guard">claim guard</a>. If one exists, verify and resolve it before claiming again.</li>
 </ul>
 <h2 id="settings">Settings</h2>
-<table>
+<div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -55,7 +62,7 @@
 <td>Off</td>
 <td>After a claim, allows the balance reading to have one more digit column than the forecast. Use only when this is caused by rounding in the game; keep it off when unsure</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <h2 id="what-happens">What happens</h2>
 <ol>
 <li>It enters the City Estate income screen from the main screen and reads the ordinary income status.</li>
@@ -64,7 +71,7 @@
 <li>It checks the balance change and cooldown state after claiming, then presses <code>Esc</code> to return to the main screen.</li>
 </ol>
 <p>If the screen is not the expected one, a required number cannot be read, the claim result cannot be confirmed, or the game loses focus, the task stops instead of continuing to click. Always rely on what the game actually shows as the final state.</p>
-<h2 id="claim-guard-claim-guard">Claim Guard {#claim-guard}</h2>
+<h2 id="claim-guard">Claim Guard</h2>
 <p>Before clicking to claim, the task writes a record to <code>configs/estate-guard.json</code>. This prevents claiming again while the result of an earlier claim is still unconfirmed.</p>
 <p>The record is kept when:</p>
 <ul>
@@ -91,6 +98,10 @@
 <h3 id="it-stopped-recognizing-the-screen-after-a-game-update">It stopped recognizing the screen after a game update.</h3>
 <p>Updates can change layouts or fonts and may require recalibrating templates. Keep the screenshots and logs from that run when reporting the issue.</p>
 <p>Before enabling actual claims for the first time, run in read-only mode to confirm the readings are reliable, and decide for yourself whether to accept the risk of claiming.</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/estate.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 17, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#before-running" style="margin-left:0px">Before running</a><a href="#settings" style="margin-left:0px">Settings</a><a href="#what-happens" style="margin-left:0px">What happens</a><a href="#claim-guard-claim-guard" style="margin-left:0px">Claim Guard {#claim-guard}</a><a href="#how-to-resolve-it" style="margin-left:10px">How to resolve it</a><a href="#troubleshooting" style="margin-left:0px">Troubleshooting</a><a href="#why-didn-39-t-it-claim" style="margin-left:10px">Why didn&amp;#39;t it claim?</a><a href="#why-is-there-a-balance-mismatch" style="margin-left:10px">Why is there a balance mismatch?</a><a href="#the-task-stays-on-one-screen" style="margin-left:10px">The task stays on one screen.</a><a href="#it-stopped-recognizing-the-screen-after-a-game-update" style="margin-left:10px">It stopped recognizing the screen after a game update.</a></nav></aside></main>
+</div>
+      <div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/estate.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true"><span>View source on GitHub</span><span aria-hidden="true">↗</span></a><span class="page-meta-time"><span class="page-meta-dot" aria-hidden="true"></span>Page generated: <time datetime="2026-12-17T08:26:47.187Z">Dec 17, 2026</time></span></div>
+    </article>
+    <aside class="docs-toc"><div class="docs-toc-inner"><h2>On this page</h2><nav class="toc-list" aria-label="On this page"><a href="#before-running" style="margin-left:0px">Before running</a><a href="#settings" style="margin-left:0px">Settings</a><a href="#what-happens" style="margin-left:0px">What happens</a><a href="#claim-guard" style="margin-left:0px">Claim Guard</a><a href="#how-to-resolve-it" style="margin-left:10px">How to resolve it</a><a href="#troubleshooting" style="margin-left:0px">Troubleshooting</a><a href="#why-didn-39-t-it-claim" style="margin-left:10px">Why didn&amp;#39;t it claim?</a><a href="#why-is-there-a-balance-mismatch" style="margin-left:10px">Why is there a balance mismatch?</a><a href="#the-task-stays-on-one-screen" style="margin-left:10px">The task stays on one screen.</a><a href="#it-stopped-recognizing-the-screen-after-a-game-update" style="margin-left:10px">It stopped recognizing the screen after a game update.</a></nav></div></aside>
+  </main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
-  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>
+  <script src="../../../assets/site.js?v=8b9c7a513e" defer></script></body></html>

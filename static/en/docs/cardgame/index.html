@@ -9,9 +9,9 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Redvine Card Game · ok-spa · English"><meta name="twitter:description" content="Redvine Card Game recognizes the cards in your hand and the current board, then chooses plays, discards, and in-game shop — ok-spa English documentation"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta name="twitter:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Redvine Card Game · ok-spa · English","description":"Redvine Card Game recognizes the cards in your hand and the current board, then chooses plays, discards, and in-game shop — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/cardgame/","inLanguage":"en","dateModified":"2026-12-17T07:32:41Z","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Redvine Card Game","item":"https://yibotvt.github.io/en/docs/cardgame/"}]}]}</script>
 
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=8d81d2d52c">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
-  </head><body><a class="skip-link" href="#main">Skip to content</a>
+  </head><body class="page-docs"><a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
     <div class="nav-links" data-nav-links>
@@ -27,7 +27,14 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="../coffee/">Coffee Workshop</a><a href="./" class="active" aria-current="page">Redvine Card Game</a><a href="../development/">Development and Release</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>Docs</span></div><div class="markdown-body"><h1 id="redvine-card-game">Redvine Card Game</h1>
+  </nav></header><main id="main" class="docs-layout">
+    <aside class="docs-sidebar"><div class="docs-sidebar-inner">
+      <div class="docs-brand"><span class="docs-brand-icon"><img src="../../../assets/project-icons/ok-spa.webp" alt="" width="27" height="27" decoding="async"></span><div><strong>ok-spa</strong><small>Docs</small></div></div>
+      <div class="docs-nav-block"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="../coffee/">Coffee Workshop</a><a href="./" class="active" aria-current="page">Redvine Card Game</a><a href="../development/">Development and Release</a></nav></div>
+    </div></aside>
+    <article class="docs-main">
+      <nav class="breadcrumb"><a href="../../">ok-spa</a><span aria-hidden="true">/</span><span>Docs</span><span aria-hidden="true">/</span><span class="breadcrumb-current">Redvine Card Game</span></nav>
+      <div class="markdown-body"><h1 id="redvine-card-game">Redvine Card Game</h1>
 <p>Redvine Card Game recognizes the cards in your hand and the current board, then chooses plays, discards, and in-game shop trades. It also handles settlement and character changes.</p>
 <p>Enter the Redvine Card Game play screen manually before starting the task. It does not unlock the activity, find the entrance, or buy extra attempts for you.</p>
 <h2 id="before-starting">Before starting</h2>
@@ -46,7 +53,7 @@
 </ul>
 <p>The task interacts with the game only through normal foreground mouse and keyboard input. It does not read or modify game memory or account data.</p>
 <h2 id="settings">Settings</h2>
-<table>
+<div class="table-scroll" tabindex="0"><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -59,7 +66,7 @@
 <td>Off</td>
 <td>When off, reward settlement is skipped and no travel passes are spent. When on, each claim costs 5 travel passes, and the task stops if passes or stamina run out</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>For your first run, leave <code>Claim Rewards</code> off and watch whether the task reads your hand correctly and completes a round. Enable it only after you are sure you accept the travel-pass cost.</p>
 <h2 id="when-the-task-stops">When the task stops</h2>
 <p>The task will not continue acting when:</p>
@@ -72,7 +79,7 @@
 <li>an unrecognized character, difficulty, or unexpected dialog appears.</li>
 </ul>
 <p>Diagnostic screenshots may be saved in <code>screenshots/</code> and can contain in-game nicknames or card images. Check for private content before sharing them in a bug report.</p>
-<h2 id="pausing-and-restarting-pausing-and-restarting">Pausing and restarting {#pausing-and-restarting}</h2>
+<h2 id="pausing-and-restarting">Pausing and restarting</h2>
 <p>Progress is saved under <code>configs/cardgame/</code>, including the current match in <code>state.json</code> and character and difficulty progress in <code>character.json</code>. You can normally pause and resume, and the app continues from these files after a restart.</p>
 <p>To start completely over:</p>
 <ol>
@@ -87,6 +94,10 @@
 <li>Automatic play chooses actions from the visible cards and a strategy score. It does not guarantee a win in every round or completion of every character.</li>
 <li>Game updates may require adapting card recognition, UI handling, or strategy. If the task stops, review where it stopped, along with any screenshot and log, before retrying.</li>
 </ul>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/cardgame.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 17, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#before-starting" style="margin-left:0px">Before starting</a><a href="#what-it-handles-automatically" style="margin-left:0px">What it handles automatically</a><a href="#settings" style="margin-left:0px">Settings</a><a href="#when-the-task-stops" style="margin-left:0px">When the task stops</a><a href="#pausing-and-restarting-pausing-and-restarting" style="margin-left:0px">Pausing and restarting {#pausing-and-restarting}</a><a href="#usage-notes" style="margin-left:0px">Usage notes</a></nav></aside></main>
+</div>
+      <div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/cardgame.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true"><span>View source on GitHub</span><span aria-hidden="true">↗</span></a><span class="page-meta-time"><span class="page-meta-dot" aria-hidden="true"></span>Page generated: <time datetime="2026-12-17T08:26:47.187Z">Dec 17, 2026</time></span></div>
+    </article>
+    <aside class="docs-toc"><div class="docs-toc-inner"><h2>On this page</h2><nav class="toc-list" aria-label="On this page"><a href="#before-starting" style="margin-left:0px">Before starting</a><a href="#what-it-handles-automatically" style="margin-left:0px">What it handles automatically</a><a href="#settings" style="margin-left:0px">Settings</a><a href="#when-the-task-stops" style="margin-left:0px">When the task stops</a><a href="#pausing-and-restarting" style="margin-left:0px">Pausing and restarting</a><a href="#usage-notes" style="margin-left:0px">Usage notes</a></nav></div></aside>
+  </main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
-  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>
+  <script src="../../../assets/site.js?v=8b9c7a513e" defer></script></body></html>
