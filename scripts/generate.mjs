@@ -80,7 +80,7 @@ const copy = {
     dnaLead: '基于图像识别的《二重螺旋》自动化工具，支持后台副本挂机，不读取游戏内存、不修改游戏文件。',
     bd2Eyebrow: '棕色尘埃2 · PC 自动化 · Windows', bd2Title: '棕尘2日常，\n交给 ok-bd2。',
     bd2Lead: '基于图像识别的《棕色尘埃2》PC 版自动化工具，一键完成狩猎、跑商、跑图与每日奖励，不读取游戏内存、不修改游戏文件。',
-    spEyebrow: '白银之城 · Windows 桌面助手', spTitle: '白银之城\n自动化助手', spLead: '用 ok-spa 自动完成《白银之城》的日常：辅助战斗、自动登录、跳过剧情、收集线索，以及城市地产、咖啡工坊与红藤卡牌。Windows 桌面应用，支持 16∶9 与 16∶10 窗口。仅支持简体中文游戏界面；游戏禁止自动操作，使用可能导致封号。',
+  spEyebrow: '白银之城 · Windows 桌面助手', spTitle: '白银之城\n自动化助手', spLead: '用 ok-spa 自动完成《白银之城》的日常：辅助战斗、自动登录、跳过剧情、收集线索，以及城市地产、咖啡工坊与红藤卡牌。Windows 桌面应用，支持 16∶9 与 16∶10 窗口。仅支持简体中文游戏界面；游戏禁止自动操作，使用可能导致封号。', spCtaTitle: '准备好开始第一次运行了吗？', spCtaLead: '下载最新版本，按照快速开始检查游戏路径与画面设置，再从只读预览开始体验各项功能。', spCtaButton: '阅读快速开始',
     kiboEyebrow: '蓝色星原：旅谣 · 地图助手 · Windows', kiboTitle: '沿着航线，\n记录每一次相遇。', kiboLead: '用 ok-kibo 查看位置和朝向，探索新芽山谷与弗利斯城邦，把异色与闪光奇波的坐标保存在本机。自动跑图会模拟键鼠，存在封号风险。',
     apEyebrow: '蓝色星原：旅谣 · 视觉自动化 · Windows', apTitle: '星原旅途，\n日常交给 ok-ap。',
     apLead: '基于 ok-script 的《蓝色星原：旅谣》图像识别自动化工具，支持一键日常、家园任务、小游戏与交互辅助。',
@@ -119,7 +119,7 @@ const copy = {
     dnaLead: 'Image-recognition automation for Duet Night Abyss with background dungeon farming, without reading game memory or modifying game files.',
     bd2Eyebrow: 'BrownDust II · PC automation · Windows', bd2Title: 'Leave BrownDust II routines\nto ok-bd2.',
     bd2Lead: 'Image-recognition automation for BrownDust II on PC: hunts, trading, map runs, and daily rewards in one click, without reading game memory or modifying game files.',
-    spEyebrow: 'Silver Palace · Windows desktop assistant', spTitle: 'Silver Palace\nautomation assistant', spLead: 'Automate your Silver Palace routine with ok-spa: assisted combat, auto login, story skipping, clue collection, plus city estate, the coffee workshop and Red Vine card game. A Windows desktop app for 16∶9 and 16∶10 windows. Requires the Simplified Chinese game interface. The game prohibits automation and may ban accounts for using it.',
+  spEyebrow: 'Silver Palace · Windows desktop assistant', spTitle: 'Silver Palace\nautomation assistant', spLead: 'Automate your Silver Palace routine with ok-spa: assisted combat, auto login, story skipping, clue collection, plus city estate, the coffee workshop and Red Vine card game. A Windows desktop app for 16∶9 and 16∶10 windows. Requires the Simplified Chinese game interface. The game prohibits automation and may ban accounts for using it.', spCtaTitle: 'Ready for your first run?', spCtaLead: 'Download the latest release, follow the quick start to check your game path and display settings, then begin with read-only previews.', spCtaButton: 'Read the quick start',
     kiboEyebrow: 'Azur Promilia · Map assistant · Windows', kiboTitle: 'Follow your route.\nRemember each sighting.', kiboLead: 'Track your position with ok-kibo and save rare Kibo coordinates locally. Optional route automation simulates input and carries a risk of account suspension.',
     apEyebrow: 'Azur Promilia · Visual automation · Windows', apTitle: 'Enjoy Azur Promilia.\nLeave the routine to ok-ap.',
     apLead: 'Image-recognition automation for Azur Promilia built with ok-script, covering daily routines, home tasks, minigames, and interaction assistance.',
@@ -753,13 +753,54 @@ function localDocUrl(project, locale, absoluteMd) {
   return `${docRoot(project, locale)}/${rel ? `${rel}/` : ''}`.replace(/\/+/g, '/');
 }
 
+// MkDocs admonitions (`!!! tip "title"` followed by an indented body) are not
+// part of GFM. Render them as callout boxes before the Markdown pass so the
+// docs keep the layout they have in MkDocs.
+function expandAdmonitions(markdown) {
+  const marker = /^(\s*)(?:!!!|\?\?\?)\s+([A-Za-z][\w-]*)(?:\s+"([^"]*)")?\s*$/;
+  const icons = { warning: '!', tip: '✦', note: 'i', info: 'i', danger: '!', success: '✓', example: '≡', question: '?', quote: '“' };
+  const lines = String(markdown).split(/\r?\n/);
+  const out = [];
+  let index = 0;
+  while (index < lines.length) {
+    const match = lines[index].match(marker);
+    if (!match) { out.push(lines[index]); index += 1; continue; }
+    const indent = match[1].length;
+    const body = [];
+    let cursor = index + 1;
+    while (cursor < lines.length) {
+      const line = lines[cursor];
+      if (!line.trim()) {
+        let next = cursor + 1;
+        while (next < lines.length && !lines[next].trim()) next += 1;
+        if (next < lines.length && lines[next].match(/^\s*/)[0].length >= indent + 4) { body.push(''); cursor += 1; continue; }
+        break;
+      }
+      if (line.match(/^\s*/)[0].length < indent + 4) break;
+      body.push(line.slice(indent + 4));
+      cursor += 1;
+    }
+    const kind = match[2].toLowerCase();
+    const title = match[3] || kind.charAt(0).toUpperCase() + kind.slice(1);
+    const inner = marked.parse(body.join('\n'), { gfm: true, breaks: false }).trim();
+    if (out.length && out[out.length - 1].trim()) out.push('');
+    out.push(`<div class="admonition ${kind}" role="note">`, `<p class="admonition-title"><span class="admonition-icon" aria-hidden="true">${icons[kind] || 'i'}</span>${escapeHtml(title)}</p>`, `<div class="admonition-body">${inner}</div>`, '</div>', '');
+    index = cursor;
+  }
+  return out.join('\n');
+}
+
 async function markdownToHtml(markdown, context) {
-  let html = await marked.parse(markdown, { gfm: true, breaks: false });
+  let html = await marked.parse(expandAdmonitions(markdown), { gfm: true, breaks: false });
   const ids = new Map();
   const headings = [];
   html = html.replace(/<h([1-4])>([\s\S]*?)<\/h\1>/g, (_, depth, content) => {
-    const plain = content.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-    const base = cleanSlug(plain); const count = ids.get(base) || 0; ids.set(base, count + 1);
+    // MkDocs attr_list heading ids (`## 辅助战斗 {#combat-assistance}`) are
+    // kept as anchors so existing links and the table of contents still work.
+    let explicitId = '';
+    content = content.replace(/\s*\{#([A-Za-z][\w-]*)\}\s*$/, (match, value) => { explicitId = value; return ''; });
+    const plain = content.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim();
+    const base = explicitId || cleanSlug(plain); const count = ids.get(base) || 0; ids.set(base, count + 1);
     const id = count ? `${base}-${count + 1}` : base;
     if (+depth >= 2 && +depth <= 3) headings.push({ depth: +depth, text: plain, id });
     return `<h${depth} id="${id}">${content}</h${depth}>`;
@@ -941,9 +982,13 @@ function marketingContent(project, locale) {
   const isFramework = project.type === 'framework';
   const key = project.id === 'ok-spa' ? 'sp' :
     project.id === 'ok-kibo' ? 'kibo' : project.id === 'ok-ap' ? 'ap' : project.id === 'ok-onmyoji' ? 'onmyoji' : project.id === 'ok-nte' ? 'nte' : project.id === 'ok-star-resonance' ? 'star' : project.id === 'ok-kes' ? 'kes' : project.id === 'ok-end-field' ? 'end' : project.id === 'ok-gf2' ? 'gf2' : project.id === 'ok-duet-night-abyss' ? 'dna' : project.id === 'ok-bd2' ? 'bd2' : project.id === 'ok-manager' ? 'manager' : isFramework ? 'framework' : 'app';
-  const localized = name => t[name] || (locale.autoTranslated ? simplifiedToTraditional(copy['zh-CN'][name]) : copy.en[name]);
+  const localized = name => {
+    const value = t[name] || (locale.autoTranslated ? copy['zh-CN'][name] : copy.en[name]);
+    if (value == null) return undefined;
+    return locale.autoTranslated && !t[name] ? simplifiedToTraditional(value) : value;
+  };
   const [titleA, titleB] = localized(`${key}Title`).split('\n');
-  return { key, eyebrow: localized(`${key}Eyebrow`), titleA, titleB, lead: localized(`${key}Lead`) };
+  return { key, eyebrow: localized(`${key}Eyebrow`), titleA, titleB, lead: localized(`${key}Lead`), ctaTitle: localized(`${key}CtaTitle`), ctaLead: localized(`${key}CtaLead`), ctaButton: localized(`${key}CtaButton`) };
 }
 
 function localizedRelatedDescription(item, locale) {
@@ -1187,7 +1232,7 @@ const sponsorIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"
 function landingPage(project, locale, meta, faq = null) {
   const t = localeCopy(locale.code); const isFramework = project.type === 'framework';
   const currentUrl = landingUrl(project, locale);
-  const { eyebrow, titleA, titleB, lead } = marketingContent(project, locale);
+  const { eyebrow, titleA, titleB, lead, ctaTitle, ctaLead, ctaButton } = marketingContent(project, locale);
   const docsUrl = relativeSiteUrl(project, currentUrl, project, `${docRoot(project, locale)}/`);
   const downloads = releaseDownloads(meta);
   const chinaDefault = locale.code === 'zh-CN' ? (downloads.hasChina || !downloads.hasGlobal) : (downloads.hasChina && !downloads.hasGlobal);
@@ -1276,7 +1321,12 @@ function landingPage(project, locale, meta, faq = null) {
   const projectsSection = isFramework ? `<section class="section" id="projects"><div class="container landing-container"><div class="section-head compact"><div class="section-kicker">${t.projectsKicker}</div><p>${t.projectsLead}</p></div><div class="project-grid">${related}</div></div></section>` : '';
   const faqSection = faq ? `<section class="section faq-section"><div class="container landing-container"><div class="section-head compact"><h2>${t.faqKicker}</h2></div><div class="faq-content markdown-body">${faq.html}</div></div></section>` : '';
   const capabilitiesSection = `<section class="section section-muted"><div class="container landing-container"><div class="feature-grid">${featureSet.map(f => `<article class="feature-card"><div class="feature-icon">${f[0]}</div><h3>${f[1]}</h3><p>${f[2]}</p></article>`).join('')}</div></div></section>`;
-  const ctaSection = isFramework ? `<section class="section"><div class="container"><div class="cta"><div><h2>${t.ctaTitle}</h2><p>${t.ctaLead}</p></div><a class="button" href="${primaryUrl}">${t.ctaButton} →</a></div></div></section>` : '';
+  const quickStartUrl = relativeSiteUrl(project, currentUrl, project, `${docRoot(project, locale)}/getting-started/`);
+  const ctaSection = isFramework
+    ? `<section class="section"><div class="container"><div class="cta"><div><h2>${t.ctaTitle}</h2><p>${t.ctaLead}</p></div><a class="button" href="${primaryUrl}">${t.ctaButton} →</a></div></div></section>`
+    : ctaTitle
+      ? `<section class="section"><div class="container"><div class="cta"><div><h2>${escapeHtml(ctaTitle)}</h2><p>${escapeHtml(ctaLead || '')}</p></div><a class="button" href="${quickStartUrl}">${escapeHtml(ctaButton || t.readDocs)} →</a></div></div></section>`
+      : '';
   // With community_links.yml the hero's community button replaces the individual chips.
   const community = communityPageHref ? '' : communityLinks(project.state.communityLinks, t.communityLabel, false, locale.code, project, currentUrl, project.id);
   const body = `<main id="main">

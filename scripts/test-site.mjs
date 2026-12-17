@@ -15,7 +15,7 @@ const REPO = 'https://github.com/yiboTvT/ok-spa';
 const LICENSE = `${REPO}/blob/main/LICENSE`;
 const LOCALES = ['zh-CN', 'en', 'zh-TW'];
 const LABELS = { 'zh-CN': '简体中文', en: 'English', 'zh-TW': '繁體中文' };
-const DOC_SLUGS = ['', 'getting-started', 'configuration', 'tasks', 'daily', 'estate', 'coffee', 'cardgame', 'development'];
+const DOC_SLUGS = ['', 'getting-started', 'configuration', 'tasks', 'daily', 'estate', 'coffee', 'cardgame', 'development', 'faq'];
 const prefix = locale => (locale === 'zh-CN' ? '' : `${locale}/`);
 const landingRel = locale => `${prefix(locale)}index.html`;
 const landingUrl = locale => `${BASE}/${prefix(locale)}`;
@@ -88,7 +88,7 @@ const forbidden = [
   ['ok-star-resonance', /ok-star-resonance/i], ['ok-kibo', /ok-kibo/i], ['ok-onmyoji', /ok-onmyoji/i], ['ok-gf2', /ok-gf2/i],
   ['ok-duet-night-abyss', /ok-duet-night-abyss/i], ['ok-bd2', /ok-bd2/i], ['old Els00Qan repository', /Els00Qan/i],
   ['old ok-script.com domain', /ok-script\.com/i], ['old ok-sp project id', /ok-sp(?!a)/i],
-  ['framework projects anchor', /#projects"/], ['bottom CTA section', /class="cta"/],
+  ['framework projects anchor', /#projects"/],
   ['all-projects footer link', /all-projects/],
 ];
 const titleSeen = new Map();
@@ -186,6 +186,9 @@ for (const [locale, html] of [['zh-CN', zh], ['en', en], ['zh-TW', tw]]) {
   check(html.includes(`<link rel="alternate" hreflang="x-default" href="${landingUrl('zh-CN')}">`), 'missing x-default hreflang');
   check((html.match(/class="feature-card"/g) || []).length === 4, 'expected four feature cards');
   check((html.match(/class="feature-icon"/g) || []).length === 4, 'expected four feature icons');
+  const faqBlock = html.match(/<div class="faq-content markdown-body">([\s\S]*?)<\/div>/)?.[1] || '';
+  check((faqBlock.match(/<h2\b/g) || []).length === 8, 'landing FAQ should answer eight questions');
+  check(/<div class="cta">[\s\S]*?href="\.\/docs\/getting-started\/"/.test(html), 'landing is missing its localized quick-start CTA');
   check(html.includes(`href="./${prefixPath === '' ? '' : ''}docs/"`), 'landing should link to its localized docs');
   for (const other of LOCALES) check(html.includes(`data-language-code="${other}"`), `missing language switcher option ${other}`);
   check(html.includes(`<strong>${meta.release}</strong>`), 'download button must show the latest version');
@@ -255,6 +258,7 @@ for (const locale of LOCALES) {
     if (canonical !== docsUrl(locale, slug)) fail(`${rel}: canonical should be ${docsUrl(locale, slug)}`);
     if (!html.includes(`<html lang="${locale}"`)) fail(`${rel}: wrong html lang`);
     if (!html.includes(`href="../../"`) && !html.includes(`href="../"`)) fail(`${rel}: missing relative back link to the landing page`);
+    if (html.includes('!!!') || /\{#[\w-]+\}/.test(html)) fail(`${rel}: raw MkDocs-only syntax leaked into the page`);
   }
 }
 if (!(cache.get(docsRel('zh-CN', '')) || '').includes('把游戏里的重复操作整理成可以随时启动、暂停和停止的任务')) fail('zh-CN docs index lost its Chinese content.');
