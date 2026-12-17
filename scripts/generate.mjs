@@ -834,10 +834,6 @@ function projectIcon(project, viewingProject, currentUrl, className = 'dropdown-
 }
 
 function projectSwitcher(project, locale, currentUrl) {
-  if (config.projects.length === 1) {
-    const href = relativeSiteUrl(project, currentUrl, project, landingUrl(project, locale));
-    return `<div class="project-switcher"><a class="dropdown-trigger project-trigger" href="${href}">${projectIcon(project, project, currentUrl, 'dropdown-current-icon')}<span>${escapeHtml(project.name)}</span></a></div>`;
-  }
   const options = config.projects.map(item => {
     const targetLocale = item.locales.find(candidate => candidate.code === locale.code) || item.locales.find(candidate => candidate.code === 'en') || item.locales[0];
     const href = relativeSiteUrl(project, currentUrl, item, landingUrl(item, targetLocale));
@@ -943,7 +939,7 @@ async function faqFromMarkdown(project, locale) {
 function marketingContent(project, locale) {
   const t = localeCopy(locale.code);
   const isFramework = project.type === 'framework';
-  const key = project.id === 'ok-spa' ? 'sp' : project.id === 'ok-sp' ? 'sp' :
+  const key = project.id === 'ok-spa' ? 'sp' :
     project.id === 'ok-kibo' ? 'kibo' : project.id === 'ok-ap' ? 'ap' : project.id === 'ok-onmyoji' ? 'onmyoji' : project.id === 'ok-nte' ? 'nte' : project.id === 'ok-star-resonance' ? 'star' : project.id === 'ok-kes' ? 'kes' : project.id === 'ok-end-field' ? 'end' : project.id === 'ok-gf2' ? 'gf2' : project.id === 'ok-duet-night-abyss' ? 'dna' : project.id === 'ok-bd2' ? 'bd2' : project.id === 'ok-manager' ? 'manager' : isFramework ? 'framework' : 'app';
   const localized = name => t[name] || (locale.autoTranslated ? simplifiedToTraditional(copy['zh-CN'][name]) : copy.en[name]);
   const [titleA, titleB] = localized(`${key}Title`).split('\n');
@@ -990,25 +986,13 @@ function seoKeywords(project, locale, destination) {
 }
 
 function plainTextSummary(markdown, fallback, project, locale) {
-  // Leave out headings, navigation link rows, badges and bold download banners so the
-  // description starts with real prose instead of boilerplate from the docs index.
-  const prose = markdown
+  const cleaned = markdown
     .replace(/^---[\s\S]*?---\s*/m, '')
     .replace(/```[\s\S]*?```/g, ' ')
-    .split(/\r?\n/)
-    .filter(line => {
-      const text = line.trim();
-      if (!text || /^#{1,6}\s/.test(text)) return false;
-      if (/^(?:\[[^\]]*\]\([^)]*\)\s*)+$/.test(text)) return false;
-      if (/^!\[/.test(text) || /^<[^>]+>$/.test(text)) return false;
-      if (/^\*\*\[[^\]]+\]\([^)]+\)/.test(text)) return false;
-      return true;
-    })
-    .join(' ');
-  const cleaned = prose
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/<[^>]+>/g, ' ')
+    .replace(/^\s{0,3}#{1,6}\s+.*$/gm, ' ')
     .replace(/^\s*(?:[-*+]|\d+\.)\s+/gm, '')
     .replace(/[`*_>|~]/g, ' ')
     .replace(/\s+/g, ' ')
@@ -1072,17 +1056,16 @@ async function saveShareImages(project) {
 function header(project, locale, destination = 'landing', currentUrl = landingUrl(project, locale)) {
   const t = localeCopy(locale.code);
   const docs = relativeSiteUrl(project, currentUrl, project, `${docRoot(project, locale)}/`);
-  // Single-project sites have no framework landing page to link to, so the
-  // projects entry is only rendered when a framework project exists.
-  const framework = config.projects.find(item => item.type === 'framework');
-  const frameworkLocale = framework?.locales.find(item => item.code === locale.code) || framework?.locales.find(item => item.code === 'en') || framework?.locales[0];
-  const projects = framework ? `<a href="${relativeSiteUrl(project, currentUrl, framework, landingUrl(framework, frameworkLocale))}#projects">${t.navProjects}</a>` : '';
+  const framework = config.projects.find(item => item.type === 'framework') || project;
+  const frameworkLocale = framework.locales.find(item => item.code === locale.code) || framework.locales.find(item => item.code === 'en') || framework.locales[0];
+  const hasCatalog = framework !== project || project.type === 'framework';
+  const projects = hasCatalog ? `${relativeSiteUrl(project, currentUrl, framework, landingUrl(framework, frameworkLocale))}#projects` : '';
   return `<a class="skip-link" href="#main">${t.skip}</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     ${projectSwitcher(project, locale, currentUrl)}
     <div class="nav-links" data-nav-links>
       <a href="${docs}"${destination === 'docs' ? ' aria-current="page"' : ''}>${t.navDocs}</a>
-      ${projects}
+      ${projects ? `<a href="${projects}">${t.navProjects}</a>` : ''}
       <a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}${t.navGithub}</a>
     </div>
     <div class="nav-actions">
@@ -1096,9 +1079,10 @@ function header(project, locale, destination = 'landing', currentUrl = landingUr
 function documentShell({ title, description, project, locale, body, destination = 'landing', canonical, currentUrl = landingUrl(project, locale), alternateUrls = null, breadcrumbs = null, downloadUrl = null }) {
   const t = localeCopy(locale.code);
   const asset = file => relativeAssetUrl(project, currentUrl, `/assets/${file}`);
-  const framework = config.projects.find(item => item.type === 'framework');
-  const frameworkLocale = framework?.locales.find(item => item.code === locale.code) || framework?.locales.find(item => item.code === 'en') || framework?.locales[0];
-  const allProjectsUrl = framework ? relativeSiteUrl(project, currentUrl, framework, landingUrl(framework, frameworkLocale)) : null;
+  const framework = config.projects.find(item => item.type === 'framework') || project;
+  const frameworkLocale = framework.locales.find(item => item.code === locale.code) || framework.locales.find(item => item.code === 'en') || framework.locales[0];
+  const hasCatalog = framework !== project || project.type === 'framework';
+  const allProjectsUrl = relativeSiteUrl(project, currentUrl, framework, landingUrl(framework, frameworkLocale));
   const pageType = destination === 'docs' ? 'article' : 'website';
   const defaultLocale = project.locales.find(item => item.code === config.site.defaultLocale) || project.locales[0];
   const resolvedAlternates = alternateUrls || (destination === 'landing'
@@ -1181,7 +1165,7 @@ ${languageRouting}
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset(`site.css?v=${assetHashes.css}`)}">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
   </head><body>${header(project, locale, destination, currentUrl)}${tagMirrorChyanLinks(body)}
-  <footer class="site-footer"><div class="container footer-row"><span>${project.license?.url ? `<a href="${escapeHtml(project.license.url)}">${escapeHtml(project.license.label)}</a>` : project.license ? escapeHtml(project.name) : t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a>${allProjectsUrl ? `<a href="${allProjectsUrl}">${t.allProjects}</a>` : ''}</div></div></footer>
+  <footer class="site-footer"><div class="container footer-row"><span>${project.license?.url ? `<a href="${escapeHtml(project.license.url)}">${escapeHtml(project.license.label)}</a>` : project.license ? escapeHtml(project.name) : t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a>${hasCatalog ? `<a href="${allProjectsUrl}">${t.allProjects}</a>` : ''}</div></div></footer>
   <script src="${asset(`site.js?v=${assetHashes.js}`)}" defer></script></body></html>`;
 }
 
@@ -1247,9 +1231,7 @@ function landingPage(project, locale, meta, faq = null) {
   const formatSize = bytes => bytes ? `${(bytes / 1024 / 1024).toFixed(bytes >= 100 * 1024 * 1024 ? 0 : 1)} MB` : '';
   const githubSources = [
     { label: downloads.single ? 'GitHub · 安装包' : 'GitHub · 大陆版', url: downloads.china, show: downloads.hasChina || !downloads.hasGlobal },
-    // A Global-only release still needs its own entry: releaseDownloads() uses
-    // the Global URL as the China fallback, so comparing URLs would hide it.
-    { label: 'GitHub · 国际版 Global', url: downloads.global, show: downloads.hasGlobal }
+    { label: 'GitHub · 国际版 Global', url: downloads.global, show: downloads.hasGlobal && (!downloads.hasChina || downloads.global !== downloads.china) }
   ].filter(source => source.show).map(source => {
     const asset = assetFor(source.url);
     const detail = asset ? [asset.name, formatSize(asset.size)].filter(Boolean).join(' · ') : 'GitHub Releases';
@@ -1597,8 +1579,6 @@ for (const project of config.projects) {
   const related = config.relatedProjects.find(item => item.github === project.github);
   if (related && project.state.iconUrl) related.iconUrl = project.state.iconUrl;
 }
-// Community pages belong to the framework landing site; a single application
-// project has no shared community directory to load.
 config.communityProjects = config.projects.some(project => project.type === 'framework') ? await loadCommunityProjects() : [];
 for (const project of config.projects) manifestProjects.push(await generateProject(project));
 await generateCommunityPages(config.communityProjects);

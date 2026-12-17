@@ -88,7 +88,7 @@ const forbidden = [
   ['ok-star-resonance', /ok-star-resonance/i], ['ok-kibo', /ok-kibo/i], ['ok-onmyoji', /ok-onmyoji/i], ['ok-gf2', /ok-gf2/i],
   ['ok-duet-night-abyss', /ok-duet-night-abyss/i], ['ok-bd2', /ok-bd2/i], ['old Els00Qan repository', /Els00Qan/i],
   ['old ok-script.com domain', /ok-script\.com/i], ['old ok-sp project id', /ok-sp(?!a)/i],
-  ['framework projects anchor', /#projects"/], ['multi-project switcher', /project-menu/], ['bottom CTA section', /class="cta"/],
+  ['framework projects anchor', /#projects"/], ['bottom CTA section', /class="cta"/],
   ['all-projects footer link', /all-projects/],
 ];
 const titleSeen = new Map();
@@ -133,7 +133,7 @@ for (const file of htmlFiles) {
 
   const isLanding = rel === landingRel(expectedLocale);
   if (isLanding) {
-    check(/<div class="project-switcher"><a class="dropdown-trigger project-trigger"/.test(html), 'single-project header must be a brand link');
+    check(/<div class="custom-dropdown project-switcher" data-dropdown>[\s\S]*?<button[^>]*class="dropdown-trigger project-trigger"/.test(html), 'single-project header must keep the original project switcher');
     const parsed = structuredData ? JSON.parse(structuredData) : {};
     check(parsed['@type'] === 'SoftwareApplication' && parsed.softwareVersion === meta.release, 'landing structured data must be a SoftwareApplication with the latest version');
     check(parsed.license === LICENSE && parsed.codeRepository === REPO && parsed.operatingSystem === 'Windows', 'landing structured data metadata is incorrect');
