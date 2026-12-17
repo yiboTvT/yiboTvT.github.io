@@ -1510,7 +1510,9 @@ async function prepareProject(project) {
   project.state.mkdocs = await loadMkDocs(project);
   project.locales = addAutomaticTraditionalLocale(discoverLocales(project, project.state.mkdocs));
   project.state.iconUrl = project.siteIcon || (project.icon ? await saveLocalProjectIcon(project) : null);
-  project.state.communityLinks = extractCommunity(await collectProjectMarkdown(project));
+  const discoveredCommunity = extractCommunity(await collectProjectMarkdown(project));
+  project.state.communityLinks = [...(project.communityLinks || []), ...discoveredCommunity]
+    .filter((link, index, all) => all.findIndex(other => other.type === link.type && (other.url || other.value || other.label) === (link.url || link.value || link.label)) === index);
 }
 
 async function generateProject(project) {

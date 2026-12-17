@@ -245,7 +245,7 @@ for (const locale of LOCALES) {
     for (const slug of DOC_SLUGS.filter(Boolean)) {
       if (!index.includes(`href="./${slug}/"`)) fail(`${locale} docs index: missing navigation link ./${slug}/`);
     }
-    if (!index.includes(`${REPO}/releases/latest`)) fail(`${locale} docs index: missing latest release link`);
+    if (!index.includes('href="./getting-started/"') || !index.includes('href="./tasks/"')) fail(`${locale} docs index: missing task-oriented entry links`);
   }
   for (const slug of DOC_SLUGS) {
     const rel = docsRel(locale, slug);
@@ -257,9 +257,9 @@ for (const locale of LOCALES) {
     if (!html.includes(`href="../../"`) && !html.includes(`href="../"`)) fail(`${rel}: missing relative back link to the landing page`);
   }
 }
-if (!(cache.get(docsRel('zh-CN', '')) || '').includes('当前进度')) fail('zh-CN docs index lost its Chinese content.');
-if (!(cache.get(docsRel('en', '')) || '').includes('Status')) fail('en docs index lost its English content.');
-if (!(cache.get(docsRel('zh-TW', '')) || '').includes('當前進度')) fail('zh-TW docs index is not translated.');
+if (!(cache.get(docsRel('zh-CN', '')) || '').includes('先选你需要的部分')) fail('zh-CN docs index lost its Chinese content.');
+if (!(cache.get(docsRel('en', '')) || '').includes('Find what you need')) fail('en docs index lost its English content.');
+if (!(cache.get(docsRel('zh-TW', '')) || '').includes('先選你需要的部分')) fail('zh-TW docs index is not translated.');
 if ((cache.get(docsRel('zh-TW', 'coffee')) || '').includes('自动完成')) fail('zh-TW docs subpages are not translated.');
 if (!(cache.get(docsRel('zh-CN', 'coffee')) || '').includes('咖啡工坊')) fail('zh-CN coffee docs page is missing.');
 if (!(cache.get(docsRel('en', 'coffee')) || '').includes('Coffee')) fail('en coffee docs page is missing.');
