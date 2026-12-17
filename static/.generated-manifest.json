@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T07:19:29.414Z",
+  "generatedAt": "2026-12-17T07:33:55.888Z",
   "projects": [
     {
       "id": "ok-spa",
-      "commit": "476f312fba4c8b6e964487439c2af7367bb65c6b",
-      "updated": "2026-12-17T15:15:13+08:00",
+      "commit": "99fc244eb6e9c054d52786f5ccd7185de1d100e1",
+      "updated": "2026-12-17T07:32:41Z",
       "locales": [
         "zh-CN",
         "en",
@@ -36,7 +36,7 @@
         ],
         "mirrors": [],
         "releaseWarning": "",
-        "updated": "2026-12-17T07:15:16Z"
+        "updated": "2026-12-17T07:32:44Z"
       }
     }
   ]

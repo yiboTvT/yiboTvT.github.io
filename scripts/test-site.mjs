@@ -257,9 +257,9 @@ for (const locale of LOCALES) {
     if (!html.includes(`href="../../"`) && !html.includes(`href="../"`)) fail(`${rel}: missing relative back link to the landing page`);
   }
 }
-if (!(cache.get(docsRel('zh-CN', '')) || '').includes('先选你需要的部分')) fail('zh-CN docs index lost its Chinese content.');
-if (!(cache.get(docsRel('en', '')) || '').includes('Find what you need')) fail('en docs index lost its English content.');
-if (!(cache.get(docsRel('zh-TW', '')) || '').includes('先選你需要的部分')) fail('zh-TW docs index is not translated.');
+if (!(cache.get(docsRel('zh-CN', '')) || '').includes('把游戏里的重复操作整理成可以随时启动、暂停和停止的任务')) fail('zh-CN docs index lost its Chinese content.');
+if (!(cache.get(docsRel('en', '')) || '').includes('turns repetitive in-game actions into tasks you can start, pause, and stop')) fail('en docs index lost its English content.');
+if (!(cache.get(docsRel('zh-TW', '')) || '').includes('把遊戲裡的重複操作整理成可以隨時啟動、暫停和停止的任務')) fail('zh-TW docs index is not translated.');
 if ((cache.get(docsRel('zh-TW', 'coffee')) || '').includes('自动完成')) fail('zh-TW docs subpages are not translated.');
 if (!(cache.get(docsRel('zh-CN', 'coffee')) || '').includes('咖啡工坊')) fail('zh-CN coffee docs page is missing.');
 if (!(cache.get(docsRel('en', 'coffee')) || '').includes('Coffee')) fail('en coffee docs page is missing.');
