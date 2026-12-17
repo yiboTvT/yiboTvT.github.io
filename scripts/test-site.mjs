@@ -206,7 +206,7 @@ if (zh) {
   check(dialog.includes('GitHub · 国际版 Global') && dialog.includes(setup?.name || ''), 'zh-CN dialog should label the Global build and show the installer name');
   check(!dialog.includes('大陆版'), 'zh-CN dialog must not offer a Mainland build that does not exist');
   check(!zh.includes('data-download-warning'), 'ok-spa must not require the ok-ww risk confirmation dialog');
-  check(zh.includes(`data-copy="517389818"`) && zh.includes('<span>群517389818</span>'), 'zh-CN should expose the QQ group as a copy button');
+  check(zh.includes(`data-copy="230128311"`) && zh.includes('<span>群230128311</span>'), 'zh-CN should expose the QQ group as a copy button');
   check(zh.includes('class="button community-button"') === false, 'single project should not link to a framework community page');
   check(!zh.includes('ok-sp.exe'), 'old ok-sp executable name leaked into landing');
 }
@@ -229,7 +229,7 @@ if (tw) {
   check(/<span>白銀之城<\/span><span class="gradient-text">自動化助手<\/span>/.test(tw), 'hero title is not translated to Traditional Chinese');
   for (const phrase of ['輔助戰鬥', '日常流程', '地產 · 咖啡 · 卡牌', '桌面體驗']) check(tw.includes(`<h3>${phrase}</h3>`), `missing feature ${phrase}`);
   for (const phrase of ['僅支援簡體中文遊戲介面', '遊戲禁止自動操作', 'Windows 桌面應用']) check(tw.includes(phrase), `missing translated copy phrase ${phrase}`);
-  check(tw.includes(`data-copy="517389818"`) && tw.includes('<span>群517389818</span>'), 'zh-TW should expose the QQ group as a copy button');
+  check(tw.includes(`data-copy="230128311"`) && tw.includes('<span>群230128311</span>'), 'zh-TW should expose the QQ group as a copy button');
   check(new RegExp(`class="button primary download-main"[^>]*href="${(setup?.browser_download_url || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(tw), 'zh-TW download-main must point to the Global setup installer');
   check(!tw.includes('data-download-chooser') && tw.includes('class="dropdown-menu download-menu"'), 'zh-TW should use the direct download split button');
   check(!/自动化助手|辅助战斗|仅支持简体中文游戏界面/.test(tw), 'zh-TW still contains untranslated Simplified Chinese copy');
