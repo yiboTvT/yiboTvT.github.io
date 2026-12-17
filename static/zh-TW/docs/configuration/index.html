@@ -1,0 +1,170 @@
+<!doctype html><html lang="zh-TW" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>應用配置 · 中文 · ok-spa · 繁體中文</title><meta name="description" content="應用配置位於 src/config.py ，主要欄位如下。 - gui title ：視窗標題，已確定為 ok-spa 。 — ok-spa 繁體中文文件"><meta name="keywords" content="ok-spa, okspa, GitHub, yiboTvT/ok-spa, yiboTvT, 白銀之城, Windows 桌面助手, 遊戲自動化, 電腦視覺, 圖像辨識, 開源軟體, Windows 自動化, documentation, 文件"><meta name="author" content="yiboTvT">
+  <meta itemprop="name" content="應用配置 · 中文 · ok-spa · 繁體中文"><meta itemprop="image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><link rel="image_src" href="https://yibotvt.github.io/assets/social/ok-spa.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://yibotvt.github.io/zh-TW/docs/configuration/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="ok-spa"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="en"><meta property="og:title" content="應用配置 · 中文 · ok-spa · 繁體中文"><meta property="og:description" content="應用配置位於 src/config.py ，主要欄位如下。 - gui title ：視窗標題，已確定為 ok-spa 。 — ok-spa 繁體中文文件" itemprop="description"><meta property="og:url" content="https://yibotvt.github.io/zh-TW/docs/configuration/">
+  <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
+  <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="應用配置 · 中文 · ok-spa · 繁體中文"><meta name="twitter:description" content="應用配置位於 src/config.py ，主要欄位如下。 - gui title ：視窗標題，已確定為 ok-spa 。 — ok-spa 繁體中文文件"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta name="twitter:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"應用配置 · 中文 · ok-spa · 繁體中文","description":"應用配置位於 src/config.py ，主要欄位如下。 - gui title ：視窗標題，已確定為 ok-spa 。 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/configuration/","inLanguage":"zh-TW","dateModified":"2026-12-17T04:20:10+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"應用配置","item":"https://yibotvt.github.io/zh-TW/docs/configuration/"}]}]}</script>
+
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
+    <div class="nav-links" data-nav-links>
+      <a href="../" aria-current="page">文件</a>
+      
+      <a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>繁體中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../../../docs/" data-language-code="zh-CN"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../../en/docs/" data-language-code="en"><span class="language-code">en</span><span>English</span></a><a class="dropdown-option language-option" role="menuitem" href="../" data-language-code="zh-TW" aria-current="page"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../">首頁</a><a href="../getting-started/">快速開始</a><a href="./" class="active" aria-current="page">應用配置</a><a href="../tasks/">任務開發</a><a href="../daily/">一鍵日常</a><a href="../estate/">城市地產收益</a><a href="../coffee/">咖啡工坊</a><a href="../cardgame/">紅藤卡牌</a><a href="../development/">開發與釋出</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="應用配置">應用配置</h1>
+<p>應用配置位於 <code>src/config.py</code>，主要欄位如下。</p>
+<h2 id="介面與基礎資訊">介面與基礎資訊</h2>
+<ul>
+<li><code>gui_title</code>：視窗標題，已確定為 <code>ok-spa</code>。</li>
+<li><code>gui_icon</code>：視窗圖示，使用 <code>icons/icon.png</code> / <code>icons/icon.ico</code>（使用專案提供的成品圖，見 <code>icons/README.md</code>）。</li>
+<li>原始碼版換圖後執行 <code>tools/create_shortcut.ps1</code>，視窗和快捷方式共享工作列標識。若固定項仍是舊圖，請取消固定後從開始選單重新固定。應用啟動時不會自動建立或更新快捷方式，相關開關由 <code>src/shortcut_policy.py</code> 在每次啟動時強制關閉。</li>
+<li><code>config_folder</code>：使用者配置儲存目錄，預設 <code>configs/</code>。</li>
+<li><code>screenshots_folder</code>：任務截圖目錄，預設 <code>screenshots/</code>，程式啟動時會清理。</li>
+<li><code>version</code>：原始碼中為 <code>dev</code>；打 tag 釋出時由 <code>build.yml</code> 從 tag 注入版本號並交給 pyappify 打包。</li>
+<li><code>my_app</code>：全域性單例物件 <code>src.globals.Globals</code>。</li>
+<li><code>links.default</code>：關於頁連結（GitHub 倉庫、分享頁、FAQ）。</li>
+<li><code>global_configs</code>：註冊「Game Launch」全域性配置（<code>src/quick_launch.py</code> 的 <code>game_launch_option</code>）。其中 <code>Game Path</code> 用於填寫 <code>SilverPalaceClient-Win64-Shipping.exe</code>、遊戲根目錄、<code>SilverPalaceClient.exe</code> 或 <code>SilverPalaceLauncherCN.exe</code> 的完整路徑；留空時依次用當前程序、登錄檔和預設安裝目錄自動查詢，也支援環境變數 <code>SILVER_PALACE_GAME_PATH</code>。同一分組的 <code>Auto Start When Game Window Is Ready</code>（預設開啟）控制是否自動啟動 ok-spa 總開關。</li>
+</ul>
+<h2 id="啟動遊戲">啟動遊戲</h2>
+<ul>
+<li>直接啟動 <code>SilverPalaceClient-Win64-Shipping.exe</code> 會被遊戲自身的啟動令牌校驗攔截並在幾秒內退出。<code>src/quick_launch.py</code> 按 <a href="https://github.com/WGecy/SilverPalaceQuickLaunch">SilverPalaceQuickLaunch</a> 的握手方式建立名為 <code>SilverPalace_&lt;随机 ID&gt;</code> 的共享記憶體段（0x800 位元組），寫入 AES-CBC 加密的啟動令牌 JSON，向遊戲傳入 <code>SilverPalace -Key=&lt;加密段名&gt;</code>；共享記憶體段會一直保留到遊戲程序退出。</li>
+<li>開啟應用不會自動啟動遊戲或把遊戲帶到前臺。<code>src/startup_policy.py</code> 在每次啟動時把 ok-script 的「應用啟動時自動啟動遊戲」開關寫回 <code>False</code>，所以舊配置也不會在開啟專案時拉起或前置遊戲。開啟應用、按右上角 ok-spa 總開關、F9 或自動恢復執行器的無任務啟動都會跳過快速啟動和視窗前置。</li>
+<li>只有在使用者明確啟動遊戲，或啟動需要遊戲的手動任務時，遊戲尚未連線才走這套快速啟動；已經連線的任務啟動不會重複開程序。正在使用 <code>child_session</code> 時仍交給 ok-script 原生流程。</li>
+<li>顯式啟動遊戲前的快速啟動檢查：<code>SilverPalaceClient-Win64-Shipping.exe</code> 已經在後臺執行時不會再啟動第二個程序，而是把已有視窗從最小化/後臺恢復並前置（視窗控制代碼因最小化丟失時同樣適用）。如果恢復視窗失敗（例如舊程序正在退出、視窗已銷燬），最多等待 20 秒：期間視窗重新可恢復就恢復前置；確認程序已退出則立即拉起新例項；程序仍存活但沒有視窗時繼續等待，不會重複啟動。</li>
+<li>路徑未配置且自動查詢失敗時會直接提示，不會靜默退回到無令牌啟動；請在「設定 → Game Launch → Game Path」填寫正確路徑後重試。</li>
+</ul>
+<h2 id="自動啟動-ok-spa">自動啟動 ok-spa</h2>
+<ul>
+<li>ok-script 在遊戲視窗最小化或移出螢幕時會自動暫停執行器，但視窗恢復後不會自動恢復。<code>src/auto_start.py</code> 每秒檢查一次視窗跟蹤器的 <code>hwnd</code> 與 <code>pos_valid</code>：首次識別到可用的遊戲視窗，或視窗從最小化/屏外回到可用狀態時，如果執行器處於暫停且沒有 MCP 獨佔執行、正在等待啟動，就呼叫與右上角總開關相同的 <code>StartController.start()</code>。</li>
+<li>該行為由「設定 → Game Launch → Auto Start When Game Window Is Ready」控制，預設開啟，配置儲存在 <code>configs/Game Launch.json</code>。關閉後只能手動啟動；開啟時若視窗已經可用且執行器暫停，也會立即啟動一次。</li>
+<li>僅視窗重新變得可用才會觸發自動啟動：手動暫停後只要視窗一直可用，就不會被下一個定時檢查撤銷；需要自動恢復時可先最小化再恢復，或在設定中重新開啟該開關。MCP 獨佔執行或啟動尚未完成時不會搶佔。</li>
+</ul>
+<h2 id="ocr">OCR</h2>
+<pre><code class="language-python">&#39;ocr&#39;: {
+    &#39;lib&#39;: &#39;onnxocr&#39;,
+    &#39;auto_simplify&#39;: True,
+    &#39;params&#39;: {&#39;use_openvino&#39;: True},
+}
+</code></pre>
+<ul>
+<li>使用 ok-script 內建的 onnxocr（PP-OCRv6 小型中英模型），模型隨 <code>onnxocr-ppocrv6</code> 包提供，不需要另外下載。</li>
+<li><code>use_openvino=True</code> 時在 CPU 上使用 OpenVINO 推理，快取位於 <code>cache/openvino</code>；不可用時會自動回退。</li>
+</ul>
+<h2 id="模板匹配">模板匹配</h2>
+<pre><code class="language-python">&#39;template_matching&#39;: {
+    &#39;template_folder&#39;: os.path.join(&#39;assets&#39;, &#39;templates&#39;),
+    &#39;default_horizontal_variance&#39;: 0.002,
+    &#39;default_vertical_variance&#39;: 0.002,
+    &#39;default_threshold&#39;: 0.8,
+}
+</code></pre>
+<ul>
+<li>模板匹配由 ok-script 的 <code>FeatureSet</code> 提供，<code>template_folder</code> 指向倉庫內 <code>assets/</code> 下的模板目錄，隨打包釋出一起分發。</li>
+<li>自動登入使用 <code>login_title</code> 模板（<code>assets/templates/login_title_1920x1080_735_428.png</code>），由 <code>ok_templates/0.png</code> 的真實登入截圖（1920×1080）標註後匯出，檢測框為 <code>735,428,422,137</code>。重新取得登入截圖後，可用 <code>ok_templates/run.py</code> 標註並通過 <code>FeatureSet.generate_templates</code> 重新匯出。</li>
+<li>自動跳過劇情按畫面寬高比分庫：當前 16:9 實拍 <code>ok_templates/11.png</code> 的劇情跳過鍵標註為 <code>2164,64,87,61</code>，匯出 <code>assets/templates/skip_button_16x9_2304x1296_2164_64.png</code>；歷史 16:10 保留 <code>skip_button</code>（<code>ok_templates/5.png</code>，<code>2158,56,102,84</code>，2304×1440）。兩者都在標註位置附近的小區域搜尋，並優先當前寬高比的模板庫；這不是全畫面無約束匹配。</li>
+<li>自動收集線索使用 <code>ok_templates/6.png</code> 的四個獨立標註：<code>线索收集界面</code>（<code>1742,172,218,66</code>）鑑別介面，<code>线索</code>（<code>668,1012,108,94</code>）、<code>线索1</code>（<code>1068,1138,134,98</code>）、<code>线索2</code>（<code>1188,390,116,80</code>）是同一類線索圖示的三個外觀樣本，而非固定只有三個可點選線索；由 <code>generate_templates</code> 匯出後僅安裝這四張 PNG 到 <code>assets/templates/</code>，不改動已有模板。任務先要求介面標記命中，才在同一幀中全屏匹配全部可見線索，併合並多個樣本對同一圖示的重複命中；每次實際可見數量可以是 1、3、5 或其它數量。</li>
+<li><code>default_threshold</code> 為框架預設閾值；自動登入、自動跳過劇情與自動收集線索任務另有 <code>Match Threshold</code> 配置可覆蓋。</li>
+<li>登入仍然只有 1920×1080 的 16:9 標註樣本，其他解析度需校準。劇情跳過、戰鬥提示及戰鬥鎖定已改按寬高比分庫：16:9 用真實 2304×1296 截圖標註，覆蓋原生 1080p 與 720p；舊 16:10 庫只相容舊形態，不能靠拉伸冒充新樣本。</li>
+</ul>
+<h2 id="模板管理與分組">模板管理與分組</h2>
+<p>「模板」頁（<code>ok_templates/</code>）的分組欄由專案的 <code>src/template_groups.py</code> 與 <code>src/template_groups_ui.py</code> 提供，在 <code>main.py</code>、<code>main_debug.py</code>、<code>web_main.py</code>、<code>web_main_debug.py</code> 啟動時掛載到 ok-script 的模板頁；不修改安裝包內 <code>ok</code> 的原始碼。</p>
+<p>介面文案跟隨 ok-script 的語言設定：簡體中文介面顯示分組欄的中文標籤與提示，其他語言回退為英文原文。ok-script 自帶的 Qt 譯文只覆蓋框架自身文案，分組欄新增的文案由本專案 <code>src/template_groups_ui.py</code> 內建的簡體中文翻譯提供。</p>
+<ul>
+<li><strong>新建分組</strong>：選擇「新建分組」並輸入 1～40 個字元的名稱（不能包含控制字元）。建立後頁面立即切到新組；此後用模板頁截圖得到的新模板會直接歸入當前組。若要繼續收集之前的組，把分組下拉框切回去即可。</li>
+<li><strong>歸檔已有模板</strong>：勾選一張或多張模板，選擇「移動所選」，再選已有分組或「未分組」。同一模板只屬於一個分組；重複移動會從舊組去掉。</li>
+<li><strong>重新命名、刪除與篩選</strong>：使用「重新命名」「刪除分組」管理當前分組；重新命名會保留成員和當前篩選，刪除分組只解除歸檔，不刪模板檔案或 COCO 標註。選擇某個分組後，列表和搜尋都只在該組內工作；刪除當前列表中的模板圖片時也會清理旁車中的引用。</li>
+<li><strong>儲存</strong>：分組旁車位於 <code>ok_templates/template_groups.json</code>，結構為 <code>{&quot;version&quot;: 1, &quot;groups&quot;: {&quot;分组名&quot;: [&quot;图片文件名&quot;, ...]}}</code>，使用 UTF-8 原子寫入。模板圖片和 <code>coco_annotations.json</code> 保持 ok-script 原生格式；匯出的模板不依賴這個旁車檔案。移動、刪除或備份 <code>ok_templates/</code> 時請一起保留該 JSON。</li>
+<li><strong>當前基線</strong>：新截圖、標註和重新匯出的模板以 16:9 實拍為準；從舊 16:10 素材匯出的模板不能靠拉伸當作 16:9 樣本。</li>
+</ul>
+<h2 id="windows-執行目標">Windows 執行目標</h2>
+<pre><code class="language-python">&#39;windows&#39;: {
+    &#39;exe&#39;: [&#39;SilverPalaceClient-Win64-Shipping.exe&#39;],
+    &#39;hwnd_class&#39;: &#39;UnrealWindow&#39;,
+    &#39;interaction&#39;: [&#39;Pynput&#39;, &#39;PyDirect&#39;],
+    &#39;capture_method&#39;: [&#39;WGC&#39;, &#39;BitBlt_RenderFull&#39;, &#39;BitBlt&#39;],
+}
+</code></pre>
+<ul>
+<li><p><code>exe</code> 已填寫實測的《白銀之城》PC 客戶端程序名 <code>SilverPalaceClient-Win64-Shipping.exe</code>（啟動器拉起後的遊戲程序）。填寫後框架會自動定位該程序的可見視窗，無需在介面裡手動選擇；若想手動選視窗，可在設定中清空該列表。</p>
+</li>
+<li><p>視窗類名實測為 <code>UnrealWindow</code>，視窗標題為 <code>&#39;SilverPalace  &#39;</code>（末尾帶兩個空格），客戶區 <code>2304x1440</code>、無邊框全屏。已填寫 <code>hwnd_class: &#39;UnrealWindow&#39;</code> 與 <code>exe</code> 共同定位；不填寫 <code>title</code>，避免標題空格或版本變化導致匹配失敗。另：不限制 <code>hwnd_class</code> 時，ok-script 3.0.23 會對所有可見頂層視窗呼叫 psutil 讀取程序資訊，若存在屬於已退出程序的殘留視窗，會每 0.2 秒刷出大量 <code>get_exe_by_hwnd ... NoSuchProcess</code> 日誌；填寫 <code>hwnd_class</code> 可避免這種刷屏。</p>
+</li>
+<li><p><code>interaction</code> 為輸入方式優先順序，只保留 <code>Pynput</code>、<code>PyDirect</code> 兩種前臺真實輸入，列表第一項 <code>Pynput</code> 是預設輸入方式。實機測試結論：此遊戲不接受視窗訊息點選——<code>PostMessage</code>/<code>Genshin</code> 這類 <code>WM_LBUTTONDOWN/UP</code> 訊息只能讓滑鼠懸停的條目變暗，不能改變選中項與右側詳情；即使遊戲在前臺，投遞訊息也無效，因此不再放入列表。<code>Pynput</code>、<code>PyDirect</code> 在遊戲位於前臺時使用真實滑鼠輸入，均已實測可切換左側列表條目。預設用 <code>Pynput</code> 時會把遊戲視窗帶到前臺並移動/使用真實滑鼠，點選期間會佔用前臺與滑鼠。</p>
+</li>
+<li><p><code>capture_method</code> 為截圖方式優先順序，預設 <code>WGC</code> 按視窗控制代碼抓取畫面，失敗時依次回退到 <code>BitBlt_RenderFull</code>、<code>BitBlt</code>。真實《白銀之城》視窗上已實測 <code>WGC</code> 可用（2304x1440，連續抓幀內容會變化）；若 WGC 不可用而回退 BitBlt，遊戲被其他視窗遮擋時可能拿到舊幀，不能直接當成即時畫面。注意：呼叫 WGC 的程序完整性級別不能低於目標遊戲：低完整性程序會被系統拒絕（WGC 返回 <code>E_ACCESSDENIED (0x80070005)</code>），請以正常完整性（中/高）啟動應用。</p>
+</li>
+<li><p><code>require_bg</code>、<code>check_hdr</code>、<code>force_no_hdr</code> 等鍵不會被 ok-script 3.0.23 讀取，已從配置中移除。</p>
+</li>
+<li><p>專案當前不啟用後臺點選，也不配置 <code>child_session</code>；點選一律使用前臺真實輸入。</p>
+</li>
+</ul>
+<h2 id="其他目標與解析度">其他目標與解析度</h2>
+<ul>
+<li>當前只配置 Windows 桌面：<code>config</code> 中沒有 <code>adb</code> 鍵，也沒有 <code>browser</code> 鍵，啟動後不會出現 MuMu 等模擬器裝置，也不會嘗試連線 adb 服務。注意不要把 <code>adb</code> 寫成 <code>&#39;adb&#39;: {}</code>：ok-script 的 <code>DeviceManager</code> 按 <code>adb is None</code> 判斷是否關閉 ADB，空字典會被當成已啟用 ADB，於是在沒有模擬器時仍會探測本機 MuMu、反覆 <code>adb_connect 127.0.0.1:16384</code> 並在介面提示“MuMuPlayer 未連線”。</li>
+<li><code>resolution_modes</code> 按啟動時的遊戲畫面檢查尺寸：16:9 至少 1280×720，16:10 至少 1280×800，比例容差 1%。已用 2304×1296 真實 16:9 截圖做離線識別驗證（含 1920×1080 與 1280×720 縮放）；16:10 仍為歷史相容。任務還沒有完成整場真機端到端試跑。</li>
+<li><strong>F9</strong> 預設啟動、暫停或恢復，可在設定中修改。<strong>Ctrl+Alt+F8</strong> 取消啟動或暫停排程，並清空一次性任務，保留觸發任務開關。MCP 獨佔執行時請用 <code>stop_task</code>。</li>
+<li>開啟應用只顯示它自己的視窗，不會啟動、恢復或前置遊戲，框架的「應用啟動時自動啟動遊戲」選項在每次啟動時被強制關閉並儲存。點選任務列表中的手動任務並啟動成功後，才會把遊戲視窗自動帶到前臺（即使應用當前在前臺也無需再手動切迴游戲），需要時先快速啟動遊戲。右上角 ok-spa 總開關、F9、自動啟動和觸發任務的開啟/關閉開關都不會主動切換視窗；觸發任務開關只啟停後臺輪詢，遊戲在前臺時才會生效。</li>
+<li>自動登入、自動跳過劇情、自動收集線索、自動化解與自動閃避在識別前和輸入前均檢查遊戲焦點。失焦、視窗狀態未知或執行器暫停時跳過操作，回到遊戲後重新識別。自動收集線索只有介面標記命中後才尋找線索，且始終只點擊可見線索模板的中心，不點選固定座標。自動戰鬥不做尋路、不按移動鍵；預設 <code>Auto Lock=False</code>，只有手動鎖定目標，並同時識別到簡化戰鬥 HUD 與已鎖定準星後才長按滑鼠左鍵。HUD 門控用固定位置的實拍錨點做灰度高通歸一化相關：16:9 必須同時命中右側戰鬥圖例與底部玩家狀態條左側靜態段（閾值均 0.65），舊 16:10 只校驗右側舊版圖例；探索、劇情、登入或選單畫面缺錨點時會立即釋放左鍵、不按鎖定鍵，且不享受失鎖寬限。已鎖定準星除亮白短條形狀分（預設 0.72）外，還須在同一候選位置 ±8 畫素內通過灰度高通輪廓相關（閾值 0.60），防止行走或劇情中的亮物誤觸發。視覺模組按幀寬高比選模板庫：16:9 使用實拍的更小鎖定白條、化解/閃避小鍵帽和怪身亮點，16:10 保留舊模板；兩庫的化解/閃避圖示匹配前均先做 <code>σ=0.5</code> 高斯預模糊抑制壓縮噪點，再做 <code>σ=1.5</code> 高斯高通與歸一化相關並映射回原幀。16:9 待鎖定圓點從第 10、7 幀等真實樣本匯出，檢測仍會檢查峰值亮度、灰度中性度、亮斑面積、最大尺寸與填充率，過濾橙色介面按鈕、文字、場景高光與鎖定準星；命中後按一次 <code>Lock Button</code>（預設中鍵），確認鎖定且 HUD 可見後再長按左鍵。在 HUD 持續可見時，鎖定準星短暫消失才在 <code>Lock Loss Grace (s)</code>（預設 1.5 秒，可設 0–10 秒）內繼續按住並重新整理寬限；HUD 消失立即釋放且不等待寬限，持續超過寬限、無畫面、失焦、暫停、關閉或銷燬任務時也會釋放左鍵。化解與閃避分別匹配右鍵＋「化解」或 Shift＋「閃避」的圖示形狀，不再經過 OCR 文字；預設只在中央戰鬥提示帶 <code>Left=0.42, Top=0.62, Right=0.58, Bottom=0.76</code> 內匹配，避開上方選單與退出確認彈窗。舊配置裡儲存的寬區域 <code>(0.2, 0.25, 0.8, 0.8)</code> 會自動遷移為預設帶，自定義的其他區域保持不變。任務通過 <code>src/combat_input.py</code> 協調：收到提示先鬆開長按左鍵，執行右鍵或閃避，動作結束（含異常）後重新確認前臺、提示狀態與當前幀的 HUD，只有 HUD 仍可見才立即按住左鍵並開啟新的失鎖寬限，否則保持釋放。搜尋區域、匹配閾值、冷卻與鎖定引數均可在任務配置中調整。</li>
+<li>視窗斷開時由後臺監視器指數退避重新整理連線，最多每 30 秒重試一次；不會拉起遊戲、覆蓋使用者暫停，也不會干擾 MCP 獨佔執行。重新繫結後寫入連線事件日誌。</li>
+</ul>
+<h2 id="任務註冊">任務註冊</h2>
+<pre><code class="language-python">&#39;onetime_tasks&#39;: [
+    [&#39;src.tasks.AutoDailyTask&#39;, &#39;AutoDailyTask&#39;],        # 一次性前台任务：一键日常（当前仅城市地产）
+    [&#39;src.tasks.AutoEstateTask&#39;, &#39;AutoEstateTask&#39;],
+    [&#39;src.tasks.AutoCardGameTask&#39;, &#39;AutoCardGameTask&#39;],  # 一次性前台任务：红藤卡牌（默认不领奖）
+    [&#39;src.tasks.AutoCoffeeTask&#39;, &#39;AutoCoffeeTask&#39;],      # 一次性前台任务：咖啡工坊（默认日常模式）
+],
+&#39;trigger_tasks&#39;: [
+    [&#39;src.tasks.AutoLoginTask&#39;, &#39;AutoLoginTask&#39;],      # 触发任务：识别到登录界面时点击屏幕进入游戏
+    [&#39;src.tasks.AutoSkipStoryTask&#39;, &#39;AutoSkipStoryTask&#39;],  # 触发任务：识别到剧情跳过按钮时点击跳过
+    [&#39;src.tasks.AutoCollectCluesTask&#39;, &#39;AutoCollectCluesTask&#39;],  # 触发任务：在线索收集界面内点击可见线索
+    [&#39;src.tasks.AutoResolveTask&#39;, &#39;AutoResolveTask&#39;],  # 常驻触发任务：出现「化解」提示时自动右键
+    [&#39;src.tasks.AutoDodgeTask&#39;, &#39;AutoDodgeTask&#39;],      # 常驻触发任务：出现「闪避」提示时自动按 Shift
+],
+</code></pre>
+<p><code>AutoDailyTask</code> 是一次性前臺任務，當前僅執行城市地產普通收益並共用其守衛與配置，成功還要求確認返回主介面且沒有未確認守衛（見<a href="../daily/">一鍵日常</a>）。<code>AutoEstateTask</code> 是一次性任務，預設只讀預覽地產收益；<code>AutoCoffeeTask</code> 與 <code>AutoCardGameTask</code> 也是一次性前臺任務，不要同時啟動（分別見<a href="../coffee/">咖啡工坊</a>與<a href="../cardgame/">紅藤卡牌</a>）。<code>trigger_tasks</code> 中的任務以 <code>TriggerTask</code> 形式常駐輪詢，可在任務介面開啟、關閉或調整引數（見<a href="../tasks/">任務開發</a>）。<code>AutoLoginTask</code>、<code>AutoSkipStoryTask</code> 與 <code>AutoCollectCluesTask</code> 預設啟用且不設定 <code>trigger_branch</code>，顯示在「觸發任務」列表頂層；<code>AutoResolveTask</code> 與 <code>AutoDodgeTask</code> 預設啟用，均設定 <code>trigger_branch = &quot;Combat Assist&quot;</code>，因此在「觸發任務」列表的「輔助戰鬥」分支裡各顯示一行及獨立開關。展開或摺疊分支不會改變開關狀態。</p>
+<h2 id="開發期-mcp">開發期 MCP</h2>
+<pre><code class="language-python">&#39;mcp&#39;: {
+    &#39;enabled&#39;: True,
+    &#39;port&#39;: 8765,
+    &#39;artifact_directory&#39;: &#39;logs/mcp&#39;,
+    &#39;retention_days&#39;: 7,
+}
+</code></pre>
+<ul>
+<li>這是 ok-script 內建的本地開發除錯介面，只監聽 <code>127.0.0.1</code>，連線資訊（url、pid、token）寫在 <code>logs/mcp/connections/&lt;pid&gt;-&lt;port&gt;.json</code>，<code>logs/</code> 不會提交；普通使用者玩遊戲不需要它。</li>
+<li>開發代理按倉庫根目錄 <a href="https://github.com/yiboTvT/ok-spa/blob/main/AGENTS.md"><code>AGENTS.md</code></a> 的約定，用 <code>tools/mcp_call.py</code> 通過 MCP 做截圖、OCR/狀態探測、熱過載任務和試跑；細節與安全注意事項見<a href="../development/">開發與釋出</a>。</li>
+<li>開啟後 GUI 執行期間本地會多一個 MCP 埠；不想開時把 <code>enabled</code> 改為 <code>False</code> 後重啟即可。測試/CI 使用 <code>TaskTestCase</code>，不會自動啟動 MCP。</li>
+</ul>
+<h2 id="打包-釋出與自動更新">打包、釋出與自動更新</h2>
+<ul>
+<li><code>pyappify.yml</code>：Windows 獨立安裝包配置（<code>uac: true</code>、<code>main.py</code>、<code>--no-deps</code>、<code>use_pythonw</code>、<code>show_add_defender</code>），當前只啟用 <strong>GitHub Releases</strong> 更新源。</li>
+<li><code>.github/workflows/build.yml</code>：推送 <code>v*</code> tag 時在 <code>windows-latest</code> 上安裝鎖定依賴、執行測試、用 <code>pyappify-action</code> 打包（<code>package_update: true</code>）並把產物釋出到 GitHub Releases；<code>APP_VERSION</code> 由 tag 去掉字首 <code>v</code> 得到。</li>
+<li>自動更新使用打包產物裡的 <code>pyappify-package.json</code> / <code>app.json</code> 與 Release 中的 update 索引/全量增量包；<strong>原始碼執行或 <code>main_debug.py</code> 不會自更新</strong>。</li>
+<li>GitHub 映象站：在關於頁的 App update 卡片裡填寫 GitHub Mirror（映象字首如 <code>https://gh-proxy.com/</code>，或含 <code>{url}</code> 的完整模板）後，應用內的更新索引、增量包與全量包下載都會改走該映象；留空則直連 GitHub。該輸入框就在版本檢查/下載按鈕下方、更新日誌上方，儲存在 <code>configs/update_mirror.json</code>，不佔用設定頁條目。版本列表查詢仍走 <code>api.github.com</code>（映象一般不代理 API），API 不可用時回退的最新版索引下載同樣走映象；映象不支援 HTTP Range 時自動回退全量下載。該設定隻影響應用內更新（<code>ok-spa-updater.cmd</code> 獨立更新指令碼不在內），修改後無需重啟即可對下一次下載生效；也可用環境變數 <code>OK_SPA_UPDATE_MIRROR</code> 臨時覆蓋（設為 <code>direct</code> 關閉）。映象為第三方服務，可用性與檔案完整性由所填映象負責。</li>
+<li>Mirror醬尚未開通：沒有資源 ID 與上傳憑據，<code>pyappify.yml</code> 裡沒有加 mirrorchyan 源，相關上傳工作流在未配置 <code>vars.MIRRORCHYAN_RID</code> 時自動跳過；以後開通再按 <code>docs/development.md</code> 接入。</li>
+</ul>
+<h2 id="尚未配置的內容">尚未配置的內容</h2>
+<ul>
+<li>社群連結。</li>
+<li>Mirror醬資源 ID 與上傳 token（<code>vars.MIRRORCHYAN_RID</code> / <code>secrets.MirrorChyanUploadToken</code>）。</li>
+</ul>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c42f4cac64538866b09aa0baf2de0174c0421df5/docs/configuration.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月17日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#介面與基礎資訊" style="margin-left:0px">介面與基礎資訊</a><a href="#啟動遊戲" style="margin-left:0px">啟動遊戲</a><a href="#自動啟動-ok-spa" style="margin-left:0px">自動啟動 ok-spa</a><a href="#ocr" style="margin-left:0px">OCR</a><a href="#模板匹配" style="margin-left:0px">模板匹配</a><a href="#模板管理與分組" style="margin-left:0px">模板管理與分組</a><a href="#windows-執行目標" style="margin-left:0px">Windows 執行目標</a><a href="#其他目標與解析度" style="margin-left:0px">其他目標與解析度</a><a href="#任務註冊" style="margin-left:0px">任務註冊</a><a href="#開發期-mcp" style="margin-left:0px">開發期 MCP</a><a href="#打包-釋出與自動更新" style="margin-left:0px">打包、釋出與自動更新</a><a href="#尚未配置的內容" style="margin-left:0px">尚未配置的內容</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
+  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

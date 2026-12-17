@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-TW" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>開發與釋出 · 中文 · ok-spa · 繁體中文</title><meta name="description" content="ok-spa 使用 ok-script 3 內建的 MCP（Model Context Protocol）服務作為開發期除錯 — ok-spa 繁體中文文件"><meta name="keywords" content="ok-spa, okspa, GitHub, yiboTvT/ok-spa, yiboTvT, 白銀之城, Windows 桌面助手, 遊戲自動化, 電腦視覺, 圖像辨識, 開源軟體, Windows 自動化, documentation, 文件"><meta name="author" content="yiboTvT">
+  <meta itemprop="name" content="開發與釋出 · 中文 · ok-spa · 繁體中文"><meta itemprop="image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><link rel="image_src" href="https://yibotvt.github.io/assets/social/ok-spa.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://yibotvt.github.io/zh-TW/docs/development/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="ok-spa"><meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="zh_CN"><meta property="og:locale:alternate" content="en"><meta property="og:title" content="開發與釋出 · 中文 · ok-spa · 繁體中文"><meta property="og:description" content="ok-spa 使用 ok-script 3 內建的 MCP（Model Context Protocol）服務作為開發期除錯 — ok-spa 繁體中文文件" itemprop="description"><meta property="og:url" content="https://yibotvt.github.io/zh-TW/docs/development/">
+  <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
+  <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="開發與釋出 · 中文 · ok-spa · 繁體中文"><meta name="twitter:description" content="ok-spa 使用 ok-script 3 內建的 MCP（Model Context Protocol）服務作為開發期除錯 — ok-spa 繁體中文文件"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta name="twitter:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"開發與釋出 · 中文 · ok-spa · 繁體中文","description":"ok-spa 使用 ok-script 3 內建的 MCP（Model Context Protocol）服務作為開發期除錯 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/development/","inLanguage":"zh-TW","dateModified":"2026-12-17T04:20:10+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"開發與釋出","item":"https://yibotvt.github.io/zh-TW/docs/development/"}]}]}</script>
+
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
+    <div class="nav-links" data-nav-links>
+      <a href="../" aria-current="page">文件</a>
+      
+      <a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>繁體中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../../../docs/" data-language-code="zh-CN"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../../en/docs/" data-language-code="en"><span class="language-code">en</span><span>English</span></a><a class="dropdown-option language-option" role="menuitem" href="../" data-language-code="zh-TW" aria-current="page"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../">首頁</a><a href="../getting-started/">快速開始</a><a href="../configuration/">應用配置</a><a href="../tasks/">任務開發</a><a href="../daily/">一鍵日常</a><a href="../estate/">城市地產收益</a><a href="../coffee/">咖啡工坊</a><a href="../cardgame/">紅藤卡牌</a><a href="./" class="active" aria-current="page">開發與釋出</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="開發與釋出">開發與釋出</h1>
+<h2 id="開發期-mcp">開發期 MCP</h2>
+<p>ok-spa 使用 ok-script 3 內建的 MCP（Model Context Protocol）服務作為開發期除錯介面。它由一個本地 HTTP 端點（預設 <code>http://127.0.0.1:8765/mcp</code>）組成，只繫結迴環地址，每次啟動生成隨機 bearer token，連線資訊寫在 <code>logs/mcp/connections/&lt;pid&gt;-&lt;port&gt;.json</code>。</p>
+<ul>
+<li>預設配置：<code>src/config.py</code> 的 <code>mcp.enabled = True</code>，<code>port = 8765</code>，<code>artifact_directory = &#39;logs/mcp&#39;</code>，<code>retention_days = 7</code>。關閉時把 <code>enabled</code> 改為 <code>False</code> 後重啟。</li>
+<li>執行日誌/skill/觀測圖片、程式碼執行產物都落在 <code>logs/mcp/</code>（已 git 忽略）；run 的日誌路徑由 <code>get_run_status</code> 返回。</li>
+<li>普通使用者玩遊戲不需要也不關心 MCP；MCP 只是讓編碼代理在<strong>正在執行的應用</strong>上做截圖、OCR/數值探測、任務熱過載與試跑，避免另起一套視窗和抓屏上下文。</li>
+</ul>
+<h3 id="在應用內啟用">在應用內啟用</h3>
+<p>推薦用桌面快捷方式 <code>ok-spa.lnk</code>（正常使用者完整性）啟動 GUI，應用會按配置自動監聽。也可以在 GUI「設定 → 基本選項」中開啟 <strong>Enable MCP Server</strong>（框架預設關閉，本專案配置檔案預設開啟）。</p>
+<p>手工除錯時也可以不經 GUI 啟動控制台 MCP：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -m ok mcp --config src.config:config
+</code></pre>
+<p>同一個專案同一時間只執行一個 runtime；如果 GUI 已在執行，先退出 GUI 再用命令列啟動。不要在開發期用 CUA 或另一份程序去操作正在被 MCP 使用的執行中視窗。</p>
+<h3 id="團隊-代理約定">團隊/代理約定</h3>
+<p>倉庫根目錄 <a href="https://github.com/yiboTvT/ok-spa/blob/main/AGENTS.md"><code>AGENTS.md</code></a> 要求所有 AI 編碼代理從 2026-12-15 起開發期必須走 MCP（截圖、OCR、狀態探測、任務試跑與狀態查詢），不要另起 <code>init_ok</code> 探測指令碼或 CUA 點任務。沒有遊戲或 CI 環境時，保底驗證用 <code>TaskTestCase</code> + <code>tests/images/</code> 真圖測試，並對輸入/幀源做 mock，不把向真實遊戲傳送鍵鼠的測試放進 unittest。</p>
+<h3 id="本倉庫的-mcp-客戶端">本倉庫的 MCP 客戶端</h3>
+<p><code>tools/mcp_call.py</code> 是零額外依賴（只用已安裝的 <code>mcp</code> SDK）的小客戶端：</p>
+<pre><code class="language-powershell">$py = &#39;.\.venv\Scripts\python.exe&#39;
+&amp; $py tools\mcp_call.py servers                 # 查看当前连接
+&amp; $py tools\mcp_call.py tools                   # 列出工具与说明
+&amp; $py tools\mcp_call.py skills develop          # 读取 ok-script 开发 skill
+&amp; $py tools\mcp_call.py tasks                   # 列出注册任务与完整 task_id
+&amp; $py tools\mcp_call.py call screenshot           # 保存当前游戏帧，返回绝对路径/尺寸
+&#39;{&quot;source&quot;: &quot;(self.width, self.height)&quot;}&#39; | &amp; $py tools\mcp_call.py call run_code -
+&amp; $py tools\mcp_call.py wait &lt;run_id&gt;            # 轮询 get_run_status 到终态
+&#39;{&quot;task_ids&quot;: [&quot;src.tasks.AutoEstateTask.AutoEstateTask&quot;]}&#39; | &amp; $py tools\mcp_call.py call reload_tasks -
+</code></pre>
+<ul>
+<li>引數傳遞：無引數工具可省略 JSON 或寫 <code>{}</code>；帶引數工具把 JSON 通過管道傳給 <code>-</code>（stdin），或存成 UTF-8 檔案後傳 <code>@args.json</code>。Windows PowerShell 5.1 直接傳內聯 JSON 給原生 exe 會丟失雙引號，客戶端會給出明確報錯提示。</li>
+<li><code>run_code</code> 的 <code>source</code> 在模組級執行：<strong>不要寫頂層 <code>return</code></strong>，把返回值寫成最後一條表示式。<code>self</code> 繫結一個新的 <code>BaseTask</code> 例項，可 <code>await self.ocr(...)</code>、<code>self.next_frame()</code>、讀取 <code>self.width/height</code> 等；直接改 <code>self.config</code> 隻影響本次 run。</li>
+<li><code>task_ids</code> 用 <code>tasks</code> 輸出裡的完整 ID（<code>src.tasks.XxxTask.XxxTask</code>），不是短類名；改了任務 Python 程式碼後先 <code>reload_tasks</code>，再 <code>run_code</code>/<code>run_task</code> 驗證。新註冊任務或預設配置結構變化需要重啟 App。</li>
+<li><code>run_task</code> 需要 <code>file_path</code>（臨時任務檔案），適合需要完整 reset→verify→run 流程的驗證；<code>run_code</code> 更快，適合探測。每次只允許一個 run；<code>stop_task(run_id)</code> 停 run；<code>exit_process(reason=...)</code> 會關閉整個 App。</li>
+<li>MCP 執行期間一次性任務會停止、觸發任務會暫停，結束後恢復——不要在使用者正在的戰鬥中隨意發真實鍵鼠的 <code>run_code</code>；探測優先只讀。</li>
+<li>細節以安裝的 <code>ok-script</code> 文件為準：<code>.venv/Lib/site-packages/ok/agent_resources/docs/mcp.md</code>。</li>
+</ul>
+<h3 id="無-mcp-時的驗證">無 MCP 時的驗證</h3>
+<ul>
+<li><code>tests/TestMain.py</code> 用 <code>TaskTestCase</code> 載入真實截圖（<code>tests/images/main.png</code>、<code>resolve_prompt.png</code>、<code>dodge_prompt.png</code>），真實跑 onnxocr/觸發任務邏輯，並 mock 輸入，確保單測不發真實鍵鼠。</li>
+<li>本機 <code>.venv</code> 子程序在 DSH 工作區中可能是 Low 完整性，不能用於真機 WGC/前臺輸入驗證；用桌面快捷方式或正常許可權執行時驗證。</li>
+<li>相關真實抓幀證據和手動驗證指令碼曾放在 <code>cache/</code>（已忽略，不提交）。</li>
+</ul>
+<h2 id="一鍵檢查">一鍵檢查</h2>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe tools\check.py
+</code></pre>
+<p>依次執行：<code>run_tests.py</code>（單元測試）→ <code>.agents/skills/ok-script-i18n/scripts/task_i18n_helper.py check --i18n i18n</code>（i18n 只讀檢查）→ <code>python -m mkdocs build --strict</code>（文件嚴格構建）。任一步失敗返回非零；用 <code>--skip-docs</code> / <code>--skip-i18n</code> 可縮短本地迴圈。</p>
+<p>修改任務/配置文案後，從 <code>.po</code> 重新編譯 <code>.mo</code> 並執行 i18n 檢查：</p>
+<pre><code class="language-powershell">.\.venv\Scripts\python.exe -c &quot;import polib; [polib.pofile(p).save_as_mofile(p[:-3]+&#39;.mo&#39;) for p in [&#39;i18n/zh_CN/LC_MESSAGES/ok.po&#39;,&#39;i18n/en_US/LC_MESSAGES/ok.po&#39;]]&quot;
+.\.venv\Scripts\python.exe .agents\skills\ok-script-i18n\scripts\task_i18n_helper.py check --i18n i18n
+</code></pre>
+<h2 id="打包與釋出">打包與釋出</h2>
+<p>釋出產物是 pyappify 的 Windows 獨立包（內含直譯器與依賴），原始碼執行不會自動更新。</p>
+<ul>
+<li><code>pyappify.yml</code>：<code>uac: true</code>（遊戲需正常許可權才有 WGC/真實輸入）、圖示 <code>icons/icon.png</code>、主指令碼 <code>main.py</code>、依賴 <code>requirements.txt</code> 以 <code>--no-deps</code> 安裝、<code>use_pythonw: true</code>、<code>show_add_defender: true</code>；當前 profile 為 Global，更新源僅 GitHub Releases <code>yiboTvT/ok-spa</code>。不設定 <code>git_url</code>（pyappify-action 會自動打包本地檢出檔案，而不是克隆更新倉庫）。</li>
+<li><code>.github/workflows/build.yml</code>：僅在推送 <code>v*</code> tag 時觸發：檢出 → Python 3.12 → 安裝 <code>--no-deps</code> 鎖定依賴 → 跑 <code>run_tests.py</code> → 設 <code>APP_VERSION</code>（tag 去掉字首 <code>v</code>）→ <code>ok-oldking/pyappify-action@master</code>（<code>add_version_name: true</code>、<code>package_update: true</code>）→ 用 <code>softprops/action-gh-release@v2</code> 上傳 <code>pyappify_dist/*</code> 到 GitHub Releases。</li>
+<li>釋出步驟：先確保 main 分支測試通過並提交全部改動，然後 <code>git tag v0.2.0</code> 並推送 tag；也可在 GitHub 倉庫用 Release/Tag 釋出，工作流負責構建。版本號來自 tag，不需要手改 <code>src/config.py</code> 的 <code>dev</code>。</li>
+<li>本地無法直接打包：<code>pyappify</code> 依賴包是執行時元件（<code>pyappify.exe</code> 只是佔位入口，沒有 <code>python -m pyappify</code> CLI），真正的構建由 CI 裡的 <code>ok-oldking/pyappify-action@master</code> 完成。本地只能校驗 YAML 語法（<code>python -c &quot;import yaml; yaml.safe_load(open(&#39;pyappify.yml&#39;, encoding=&#39;utf-8&#39;))&quot;</code>），產物與更新索引以 tag 觸發的工作流為準。</li>
+</ul>
+<h2 id="應用更新映象站">應用更新映象站</h2>
+<p><code>src/update_mirror.py</code> 在啟動時（<code>main.py</code> 呼叫 <code>install_update_mirror()</code> 與 <code>install_update_mirror_ui()</code>）改寫 pyappify 1.0.28 的下載入口：<code>package_update._open</code> 統一負責版本索引 JSON 與增量/全量包下載，<code>package_range.RemoteFile._open</code> 負責分段讀取全量包，兩者都會把 <code>github.com</code> / <code>raw.githubusercontent.com</code> / <code>gist.githubusercontent.com</code> 的 HTTPS 地址改成映象地址。映象輸入框由 <code>install_update_mirror_ui()</code> 包裝 <code>ok.ui.qt.about.UpdateCard.UpdateCard.__init__</code> 插入 App update 卡片（版本控制元件與更新日誌之間），不是設定頁條目；輸入值單獨存在 <code>configs/update_mirror.json</code>（<code>Config(&#39;update_mirror&#39;, {&#39;mirror&#39;: &#39;&#39;})</code>），預設空 = 直連，輸入停止 400ms 或失焦/回車即儲存；環境變數 <code>OK_SPA_UPDATE_MIRROR</code> 優先（<code>direct</code>/<code>off</code> 表示關閉）。<code>api.github.com</code> 與 MirrorChyan 連結不改寫。升級 <code>pyappify</code> 後若上述內部函式改名或簽名變化，需要同步調整包裝層並重跑 <code>tests/TestUpdateMirror.py</code>。</p>
+<h2 id="mirror醬-可選-當前未開通">Mirror醬（可選，當前未開通）</h2>
+<p>Mirror醬需要先在 <a href="https://mirrorchyan.com/?source=okscriptcom">MirrorChyan</a> 註冊專案，獲得 resource ID（RID）與上傳 token。本專案尚未開通，因此：</p>
+<ol>
+<li><code>pyappify.yml</code> 的 <code>update.sources</code> 不包含 mirrorchyan 源（否則更新檢查會查不到資源）。</li>
+<li><code>.github/workflows/mirrorchyan.yml</code> 的上傳 job 帶 <code>if: ${{ vars.MIRRORCHYAN_RID != &#39;&#39; }}</code>（GitHub 不允許在 job <code>if</code> 中直接引用 secrets），未配置 RID 時自動跳過；配置後在 <code>v*</code> tag 推送或手動 <code>workflow_dispatch</code> 時上傳。工作流用 <code>vars.MIRRORCHYAN_RID</code> 作為 rid、<code>secrets.MirrorChyanUploadToken</code> 作為上傳 token（RID 已填但 token 缺失時上傳步驟會報錯）；<code>vars.MIRRORCHYAN_OS</code> / <code>vars.MIRRORCHYAN_ARCH</code> 可選，預設為 <code>win</code> / <code>x64</code>，按 MirrorChyan 後臺要求填寫。<code>.github/workflows/mirrorchyan_release_note.yml</code> 在 Release 編輯/釋出或手動觸發時同步更新說明，同樣依賴 RID 配置。</li>
+<li>接入步驟：註冊專案 → 在 GitHub 倉庫 Settings → Secrets and variables → Actions 配置 <code>vars.MIRRORCHYAN_RID</code>、<code>secrets.MirrorChyanUploadToken</code> → 在 <code>pyappify.yml</code> 的 <code>update.sources</code> 頂部加 <code>- type: mirrorchyan</code> / <code>rid: &lt;RID&gt;</code> → 在 <code>src/config.py</code> 取消註釋對應 <code>mirrorchyan_rid</code> → 下次 tag 釋出自動上傳。</li>
+</ol>
+<h2 id="變更檢查清單">變更檢查清單</h2>
+<ul>
+<li>單測/文件/i18n：<code>tools/check.py</code> 全綠。</li>
+<li>改了任務或觸發邏輯：用 MCP <code>reload_tasks</code> + <code>run_code</code>（或 <code>run_task</code>）在真實應用裡只讀探測/驗證，再在遊戲里人工確認。</li>
+<li>不要提交 <code>.venv/</code>、<code>cache/</code>、<code>logs/</code>、<code>screenshots/</code>、<code>site/</code>、<code>configs/</code>、<code>pyappify_dist/</code> 等執行產物。</li>
+<li>發版前確認 <code>AGENTS.md</code>、中英文 README 與 docs 與配置一致。</li>
+</ul>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c42f4cac64538866b09aa0baf2de0174c0421df5/docs/development.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月17日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#開發期-mcp" style="margin-left:0px">開發期 MCP</a><a href="#在應用內啟用" style="margin-left:10px">在應用內啟用</a><a href="#團隊-代理約定" style="margin-left:10px">團隊/代理約定</a><a href="#本倉庫的-mcp-客戶端" style="margin-left:10px">本倉庫的 MCP 客戶端</a><a href="#無-mcp-時的驗證" style="margin-left:10px">無 MCP 時的驗證</a><a href="#一鍵檢查" style="margin-left:0px">一鍵檢查</a><a href="#打包與釋出" style="margin-left:0px">打包與釋出</a><a href="#應用更新映象站" style="margin-left:0px">應用更新映象站</a><a href="#mirror醬-可選-當前未開通" style="margin-left:0px">Mirror醬（可選，當前未開通）</a><a href="#變更檢查清單" style="margin-left:0px">變更檢查清單</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
+  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

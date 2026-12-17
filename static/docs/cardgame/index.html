@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>红藤卡牌 · 中文 · ok-spa · 简体中文</title><meta name="description" content="AutoCardGameTask 是一次性任务，自动进行《白银之城》的红藤卡牌推关：识别己方手牌，选择出牌与弃牌，处理商店， — ok-spa 简体中文文档"><meta name="keywords" content="ok-spa, okspa, GitHub, yiboTvT/ok-spa, yiboTvT, 白银之城, Windows 桌面助手, 游戏自动化, 电脑视觉, 计算机视觉, 开源软件, Windows 自动化, documentation, 文档"><meta name="author" content="yiboTvT">
+  <meta itemprop="name" content="红藤卡牌 · 中文 · ok-spa · 简体中文"><meta itemprop="image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><link rel="image_src" href="https://yibotvt.github.io/assets/social/ok-spa.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://yibotvt.github.io/docs/cardgame/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="ok-spa"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en"><meta property="og:locale:alternate" content="zh_TW"><meta property="og:title" content="红藤卡牌 · 中文 · ok-spa · 简体中文"><meta property="og:description" content="AutoCardGameTask 是一次性任务，自动进行《白银之城》的红藤卡牌推关：识别己方手牌，选择出牌与弃牌，处理商店， — ok-spa 简体中文文档" itemprop="description"><meta property="og:url" content="https://yibotvt.github.io/docs/cardgame/">
+  <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
+  <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="红藤卡牌 · 中文 · ok-spa · 简体中文"><meta name="twitter:description" content="AutoCardGameTask 是一次性任务，自动进行《白银之城》的红藤卡牌推关：识别己方手牌，选择出牌与弃牌，处理商店， — ok-spa 简体中文文档"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta name="twitter:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"红藤卡牌 · 中文 · ok-spa · 简体中文","description":"AutoCardGameTask 是一次性任务，自动进行《白银之城》的红藤卡牌推关：识别己方手牌，选择出牌与弃牌，处理商店， — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/cardgame/","inLanguage":"zh-CN","dateModified":"2026-12-17T04:20:10+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"红藤卡牌","item":"https://yibotvt.github.io/docs/cardgame/"}]}]}</script>
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css?v=df803d22ad">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
+    <div class="nav-links" data-nav-links>
+      <a href="../" aria-current="page">文档</a>
+      
+      <a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>简体中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../" data-language-code="zh-CN" aria-current="page"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../en/docs/" data-language-code="en"><span class="language-code">en</span><span>English</span></a><a class="dropdown-option language-option" role="menuitem" href="../../zh-TW/docs/" data-language-code="zh-TW"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切换明暗模式" title="切换明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文档目录</h2><nav class="docs-nav" aria-label="文档目录"><a href="../">首页</a><a href="../getting-started/">快速开始</a><a href="../configuration/">应用配置</a><a href="../tasks/">任务开发</a><a href="../daily/">一键日常</a><a href="../estate/">城市地产收益</a><a href="../coffee/">咖啡工坊</a><a href="./" class="active" aria-current="page">红藤卡牌</a><a href="../development/">开发与发布</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>文档</span></div><div class="markdown-body"><h1 id="红藤卡牌-autocardgametask">红藤卡牌（AutoCardGameTask）</h1>
+<p><code>AutoCardGameTask</code> 是一次性任务，自动进行《白银之城》的红藤卡牌推关：识别己方手牌，选择出牌与弃牌，处理商店，失败后重试，并推进角色与难度直到全部通关。任务逻辑、策略和牌面模板移植自 MIT 开源的 <a href="https://github.com/Gloaming02/silverpalace-auto">silverpalace-auto</a>，许可原文见 <a href="https://github.com/Gloaming02/silverpalace-auto/blob/main/LICENSE"><code>third_party/silverpalace-auto/LICENSE</code></a>。</p>
+<h2 id="适用范围">适用范围</h2>
+<ul>
+<li>仅支持 <strong>简体中文界面</strong>、<strong>16:9 游戏客户区</strong>和游戏窗口位于前台。识别与点击以 1920×1080 为基准，其它 16:9 分辨率会缩放；也兼容带标题栏的 1924×1134 截帧。</li>
+<li>只识别己方手牌，不读取对手手牌，不修改游戏数据；运行时会通过 ok-script 的前台输入占用真实鼠标。</li>
+<li>使用前请先在游戏内进入卡牌玩法界面，并手动完成必要的新手教学。任务不会自行寻找该玩法入口，也不要同时启动咖啡工坊等其它前台任务。</li>
+<li>游戏界面、字体或按钮位置更新后，牌面模板和坐标可能需要重新校准。</li>
+</ul>
+<h2 id="配置项">配置项</h2>
+<table>
+<thead>
+<tr>
+<th>配置键</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Claim Rewards</code></td>
+<td><code>False</code></td>
+<td>胜利后改为点击「结算 → 继续 → 领取奖励」而不再「跳过」。每次领取消耗 5 行程（体力），所以<strong>默认关闭</strong>，即跳过奖励、不消耗行程。只接受布尔值。</td>
+</tr>
+</tbody></table>
+<p>安全约定：</p>
+<ul>
+<li>无论 <code>Claim Rewards</code> 是否开启，遇到体力/行程不足、补充体力或购买资源的弹窗都<strong>只取消并停止任务</strong>，不会充值或补充。</li>
+<li>即使打开 <code>Claim Rewards</code>，也无法凭空增加体力：领取前若读不到足够体力或出现补充提示，会取消并停止。</li>
+<li><strong>绝不会选择「红藤尽头」</strong>；该按钮虽然用于结束本次挑战，但上游发现它会丢失奖励或影响后续流程，因此只识别并避开它。</li>
+<li>局内商店使用游戏内资源换牌、刷新；与要求充值或补充体力的外部弹窗严格区分。</li>
+<li>手牌至少要有 5 张、与牌桌上方显示的 <code>n/12</code> 张数一致，并且每张牌的点数置信度 ≥ 0.8、花色置信度 ≥ 0.6；连续 8 次无法确认时停止，不会继续选牌或出牌。</li>
+<li>策略给出的动作在点击前再次校验：只允许合法的出牌或弃牌，索引去重且在范围内，弃牌时必须有弃牌次数。校验失败立即停止且不点击；选牌前还会重读手牌，若牌面变化、新出现已选牌或置信度不足则中止。</li>
+</ul>
+<h2 id="执行逻辑">执行逻辑</h2>
+<ol>
+<li>每次抓帧、点击和 OCR 前后确认任务未停止且游戏在前台；暂停、失焦、抓不到画面或比例不是 16:9 时不会发出输入。短暂失焦会重试等待恢复，持续失败达到上限后停止。</li>
+<li><code>src/cardgame/recog.py</code> 从 1080×1920 的竖屏截帧中用 <code>assets/cardgame/templates/</code> 的 19 个牌面字形模板识别花色与点数，覆盖 8、9、10 张手牌、续局十张牌及抬起的选牌状态，记录手牌位置与是否已选中；<code>runner.py</code> 还会读取手牌计数并检查识别置信度。OCR 清洗与账号 UID 过滤在适配层完成，日志中的 UID 会脱敏。</li>
+<li><code>strategy.py</code>、<code>advise.py</code>、<code>score.py</code>、<code>market.py</code> 根据手牌、目标分、弃牌与商店信息评分并给出动作；<code>runner.py</code> 通过点击、选牌与 OCR 状态确认来推进出牌、弃牌、商店交易和挑战流程。每次出牌/弃牌决策都先校验动作与索引，再确认手牌没有在思考期间变化。</li>
+<li>任务每轮确认页面与目标分数：目标分先复读一帧，若读数不一致、低于 100、相对上轮异常变化或与整页 OCR 不符，再用 3 个独立帧复读并按多数值判定；超过上轮目标 8 倍的跳变还必须有整页 OCR 文本一致才接受，真实下降须经独立复核。目标永不凭空合成；失败会按上限重试，通过后进入结算，切换下一个角色或难度。连续失败、反复异常、长时间无进展或反复切换角色仍无法推进时会停止并报告原因，不会无限空转。</li>
+<li>进度以原子写入方式保存在 <code>configs/cardgame/state.json</code> 与 <code>configs/cardgame/character.json</code>（已 git 忽略）。下次运行会读取已有进度；如需从头开始，请先停止任务并删除这两个文件。仅在成功切换/完成角色时保存诊断截图，截图失败不影响推关。</li>
+<li>商店价格只裁剪购买按钮旁的数字区域，经灰度自动对比度与 5 倍放大后单次 OCR，严格接受 1–18 的单个数字，不再用宽松的整行回退补猜；同时与商店页面显示的标价交叉核对，两种读数都有但不一致、或确认页标价变化时跳过该商品。点击购买后等待余额动画并在约 4.5 秒内最多读 6 次余额，只有读到精确的 <code>原余额 - 标价</code> 才记录已购与升级；余额持续读不到或对不上时不从「商品已消失」推断付款成功，也不写入进度。</li>
+</ol>
+<h2 id="代码与素材">代码与素材</h2>
+<ul>
+<li><code>src/tasks/AutoCardGameTask.py</code>：ok-script 任务入口、奖励开关与结果处理。</li>
+<li><code>src/cardgame/adapter.py</code>：前台守卫、缩放、OCR 结果转换、输入与状态目录适配。</li>
+<li><code>src/cardgame/runner.py</code>：推关状态机与流程控制，含手牌计数、置信度、动作校验、展示价核对与余额稳定等待；<code>target_guard.py</code> 提供目标分独立复核，<code>recog.py</code>、<code>strategy.py</code>、<code>advise.py</code>、<code>score.py</code>、<code>market.py</code> 为识别和决策模块。</li>
+<li><code>assets/cardgame/templates/</code>：上游的牌面字形模板；<code>third_party/silverpalace-auto/LICENSE</code> 保留上游 MIT 许可。</li>
+</ul>
+<h2 id="测试与验证状态">测试与验证状态</h2>
+<ul>
+<li><code>tests/TestCardRecog.py</code>、<code>tests/TestCardStrategy.py</code>：模板和合成牌面的花色/点数识别（含 8/9/10 张布局、续局十张与抬起状态）、不同策略和目标评分决策。</li>
+<li><code>tests/TestCardGameRunner.py</code>：用假 session/帧覆盖菜单与商店识别、出牌弃牌、手牌计数/置信度与策略动作校验、目标分复核、价格交叉核对与余额动画等待、奖励开关、补充体力只取消、拒绝红藤尽头、失败/异常/无进展停止、角色切换与进度持久化。</li>
+<li><code>tests/TestCardTargetGuard.py</code>：覆盖目标分正常复读、异常读数多数恢复、真实下降、无多数拒绝以及超过上轮 8 倍跳变所需的整页证据。</li>
+<li><code>tests/TestCardGameTask.py</code>：覆盖任务注册、默认 opt-in 奖励关闭、配置校验、前台与缩放、OCR 清洗、点击延时、日志脱敏、异常处理和 i18n。</li>
+</ul>
+<p>以上都是<strong>离线单元测试</strong>，并非对当前游戏版本的真机通关验证。实际动态画面、全部牌面组合、角色与难度推进仍可能暴露上游脚本未覆盖的界面差异；首次运行建议在旁边观察，并先保持 <code>Claim Rewards</code> 关闭。</p>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c42f4cac64538866b09aa0baf2de0174c0421df5/docs/cardgame.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月17日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#适用范围" style="margin-left:0px">适用范围</a><a href="#配置项" style="margin-left:0px">配置项</a><a href="#执行逻辑" style="margin-left:0px">执行逻辑</a><a href="#代码与素材" style="margin-left:0px">代码与素材</a><a href="#测试与验证状态" style="margin-left:0px">测试与验证状态</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
+  <script src="../../assets/site.js?v=0be4bd0116" defer></script></body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yibotvt.github.io/sitemap.xml
