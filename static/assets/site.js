@@ -189,41 +189,4 @@ menu?.addEventListener('click', () => {
 const open = links.classList.toggle('open');
 menu.setAttribute('aria-expanded', String(open));
 });
-const tocLinks = [...document.querySelectorAll('.docs-toc .toc-list a[href^="#"]')];
-if (tocLinks.length) {
-const entries = tocLinks.map(link => {
-let id = link.getAttribute('href').slice(1);
-try { id = decodeURIComponent(id); } catch { /* keep the literal fragment */ }
-return { link, target: document.getElementById(id) };
-}).filter(entry => entry.target);
-let activeTarget = null;
-const setActive = target => {
-if (activeTarget === target) return;
-activeTarget = target;
-entries.forEach(({ link, target: item }) => {
-const active = item === target;
-link.classList.toggle('is-active', active);
-if (active) link.setAttribute('aria-current', 'location');
-else link.removeAttribute('aria-current');
-});
-};
-let queued = false;
-const syncToc = () => {
-queued = false;
-let current = entries[0].target;
-for (const { target } of entries) {
-if (target.getBoundingClientRect().top <= 132) current = target;
-else break;
-}
-setActive(current);
-};
-const queueSync = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(syncToc);
-};
-addEventListener('scroll', queueSync, { passive: true });
-addEventListener('resize', queueSync);
-syncToc();
-}
 })();

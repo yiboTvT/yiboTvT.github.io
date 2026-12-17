@@ -27,11 +27,7 @@ function minifyCss(css) {
   return css
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/\s+/g, ' ')
-    // Keep whitespace before ':' in selectors: `.docs-body :not(pre)` is not
-    // the same selector as `.docs-body:not(pre)`. Only declaration colons
-    // need their following whitespace removed.
-    .replace(/\s*([{};,])\s*/g, '$1')
-    .replace(/:\s+/g, ':')
+    .replace(/\s*([{}:;,])\s*/g, '$1')
     .replace(/;}/g, '}')
     .trim();
 }
@@ -757,69 +753,17 @@ function localDocUrl(project, locale, absoluteMd) {
   return `${docRoot(project, locale)}/${rel ? `${rel}/` : ''}`.replace(/\/+/g, '/');
 }
 
-function renderAdmonitions(markdown, locale) {
-  const labels = {
-    'zh-CN': { tip: '提示', warning: '注意', note: '说明', info: '说明', danger: '警告', success: '完成', example: '示例' },
-    'zh-TW': { tip: '提示', warning: '注意', note: '說明', info: '說明', danger: '警告', success: '完成', example: '範例' },
-    en: { tip: 'Tip', warning: 'Note', note: 'Note', info: 'Info', danger: 'Warning', success: 'Done', example: 'Example' }
-  };
-  const copy = labels[locale.code] || labels.en;
-  const lines = markdown.split(/\r?\n/);
-  const output = [];
-  for (let index = 0; index < lines.length; index++) {
-    const match = lines[index].match(/^ {0,3}!!!\s+([a-z][\w-]*)(?:\s+"([^"]*)")?\s*$/i);
-    if (!match) { output.push(lines[index]); continue; }
-    const kind = match[1].toLowerCase();
-    const knownTypes = ['tip', 'warning', 'note', 'info', 'danger', 'success', 'example'];
-    const type = knownTypes.includes(kind) ? kind : 'note';
-    const title = match[2] || copy[type] || kind;
-    const body = [];
-    let next = index + 1;
-    while (next < lines.length) {
-      const line = lines[next];
-      if (/^(?: {4}|\t)/.test(line)) { body.push(line.replace(/^(?: {4}|\t)/, '')); next++; }
-      else if (!line.trim()) { body.push(''); next++; }
-      else break;
-    }
-    while (body.length && !body.at(-1).trim()) body.pop();
-    if (body.length) {
-      const inner = marked.parse(body.join('\n'), { gfm: true, breaks: false });
-      output.push('', `<div class="callout callout-${type}" role="note"><div class="callout-title"><span class="callout-icon" aria-hidden="true"></span><span>${escapeHtml(title)}</span></div><div class="callout-body">${inner.trim()}</div></div>`, '');
-    } else {
-      output.push(lines[index]);
-    }
-    index = next - 1;
-  }
-  return output.join('\n');
-}
-
 async function markdownToHtml(markdown, context) {
-  // Preserve explicit MkDocs heading IDs without exposing the source annotation.
-  const explicitHeadingIds = new Map();
-  let headingToken = 0;
-  markdown = markdown.replace(/^(#{1,6})[ \t]+(.+?)[ \t]+\{#([A-Za-z][\w:.-]*)\}(?:[ \t]+#+)?[ \t]*$/gm, (_, marks, text, id) => {
-    const token = `okheading${headingToken++}id`;
-    explicitHeadingIds.set(token, id);
-    return `${marks} ${text} ${token}`;
-  });
-  markdown = renderAdmonitions(markdown, context.locale);
   let html = await marked.parse(markdown, { gfm: true, breaks: false });
   const ids = new Map();
   const headings = [];
   html = html.replace(/<h([1-4])>([\s\S]*?)<\/h\1>/g, (_, depth, content) => {
-    let plain = content.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
-    const customToken = [...explicitHeadingIds.keys()].find(token => plain.includes(token));
-    if (customToken) {
-      content = content.replace(customToken, '').trim();
-      plain = plain.replace(customToken, '').trim();
-    }
-    const base = customToken ? explicitHeadingIds.get(customToken) : cleanSlug(plain);
-    const count = ids.get(base) || 0; ids.set(base, count + 1);
+    const plain = content.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&');
+    const base = cleanSlug(plain); const count = ids.get(base) || 0; ids.set(base, count + 1);
     const id = count ? `${base}-${count + 1}` : base;
     if (+depth >= 2 && +depth <= 3) headings.push({ depth: +depth, text: plain, id });
     return `<h${depth} id="${id}">${content}</h${depth}>`;
   });
-  html = html.replace(/<table>/g, '<div class="table-scroll" tabindex="0"><table>').replace(/<\/table>/g, '</table></div>');
 
   const assetPromises = [];
   html = html.replace(/href="([^"]+)"/g, (match, href) => {
@@ -1223,7 +1167,6 @@ function documentShell({ title, description, project, locale, body, destination 
     structuredDataValue = pageStructuredData;
   }
   const structuredData = JSON.stringify(structuredDataValue).replace(/</g, '\\u003c');
-  const bodyClass = destination === 'docs' ? ' class="page-docs"' : '';
   return `<!doctype html><html lang="${locale.code}" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
   <title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(description)}"><meta name="keywords" content="${escapeHtml(keywords)}"><meta name="author" content="${escapeHtml(project.github.split('/')[0])}">
@@ -1237,7 +1180,7 @@ function documentShell({ title, description, project, locale, body, destination 
 ${languageRouting}
   <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml"><link rel="stylesheet" href="${asset(`site.css?v=${assetHashes.css}`)}">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
-  </head><body${bodyClass}>${header(project, locale, destination, currentUrl)}${tagMirrorChyanLinks(body)}
+  </head><body>${header(project, locale, destination, currentUrl)}${tagMirrorChyanLinks(body)}
   <footer class="site-footer"><div class="container footer-row"><span>${project.license?.url ? `<a href="${escapeHtml(project.license.url)}">${escapeHtml(project.license.label)}</a>` : project.license ? escapeHtml(project.name) : t.footer}</span><div class="footer-links"><a class="github-link" href="https://github.com/${project.github}">${githubIcon(project, currentUrl)}GitHub</a>${allProjectsUrl ? `<a href="${allProjectsUrl}">${t.allProjects}</a>` : ''}</div></div></footer>
   <script src="${asset(`site.js?v=${assetHashes.js}`)}" defer></script></body></html>`;
 }
@@ -1544,23 +1487,12 @@ async function docsPage(project, locale, page, pages) {
   const sidebar = pages.map(page => `<a href="${relativeSiteUrl(project, currentUrl, project, page.url)}"${page.url === currentUrl ? ' class="active" aria-current="page"' : ''}>${escapeHtml(page.title)}</a>`).join('');
   const toc = rendered.headings.map(h => `<a href="#${h.id}" style="margin-left:${(h.depth-2)*10}px">${escapeHtml(h.text)}</a>`).join('');
   const repoRel = posix(path.relative(project.state.repoDir, sourceFile));
+  const body = `<main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>${t.docsFor}</h2><nav class="docs-nav" aria-label="${t.docsFor}">${sidebar}</nav></aside><article class="docs-main"><div class="breadcrumb"><a href="${relativeSiteUrl(project, currentUrl, project, landingUrl(project, locale))}">${project.name}</a><span>/</span><span>${t.navDocs}</span></div><div class="markdown-body">${rendered.html}</div><div class="page-meta"><a class="github-link" href="https://github.com/${project.github}/blob/${project.state.commit}/${repoRel}">${githubIcon(project, currentUrl)}${t.editGithub} ↗</a> · ${t.lastGenerated}: ${formatDate(generatedAt, locale.code)}</div></article><aside class="docs-toc"><h2>${t.onPage}</h2><nav class="toc-list">${toc}</nav></aside></main>`;
   const parent = page.trail?.at(-1);
   const pageHeading = title === locale.label ? t.navDocs : title;
-  const isDocsIndex = currentUrl === `${docRoot(project, locale)}/`;
-  const body = `<main id="main" class="docs-layout">
-    <aside class="docs-sidebar"><div class="docs-sidebar-inner">
-      <div class="docs-brand">${projectIcon(project, project, currentUrl, 'docs-brand-icon')}<div><strong>${escapeHtml(project.name)}</strong><small>${escapeHtml(t.navDocs)}</small></div></div>
-      <div class="docs-nav-block"><h2>${escapeHtml(t.docsFor)}</h2><nav class="docs-nav" aria-label="${escapeHtml(t.docsFor)}">${sidebar}</nav></div>
-    </div></aside>
-    <article class="docs-main">
-      <nav class="breadcrumb"><a href="${relativeSiteUrl(project, currentUrl, project, landingUrl(project, locale))}">${escapeHtml(project.name)}</a><span aria-hidden="true">/</span><span>${escapeHtml(t.navDocs)}</span>${isDocsIndex ? '' : `<span aria-hidden="true">/</span><span class="breadcrumb-current">${escapeHtml(pageHeading)}</span>`}</nav>
-      <div class="markdown-body">${rendered.html}</div>
-      <div class="page-meta"><a class="github-link" href="https://github.com/${project.github}/blob/${project.state.commit}/${repoRel}">${githubIcon(project, currentUrl)}<span>${escapeHtml(t.editGithub)}</span><span aria-hidden="true">↗</span></a><span class="page-meta-time"><span class="page-meta-dot" aria-hidden="true"></span>${escapeHtml(t.lastGenerated)}: <time datetime="${generatedAt}">${formatDate(generatedAt, locale.code)}</time></span></div>
-    </article>
-    <aside class="docs-toc"><div class="docs-toc-inner"><h2>${escapeHtml(t.onPage)}</h2><nav class="toc-list" aria-label="${escapeHtml(t.onPage)}">${toc}</nav></div></aside>
-  </main>`;
   const seoTitle = [pageHeading, parent && parent !== title && parent !== pageHeading && parent !== locale.label ? parent : null, project.name, locale.label].filter(Boolean).join(' · ');
   const description = plainTextSummary(markdown, pageHeading, project, locale);
+  const isDocsIndex = currentUrl === `${docRoot(project, locale)}/`;
   const alternateUrls = isDocsIndex
     ? project.locales.map(item => ({ code: item.code, href: absolutePageUrl(project, `${docRoot(project, item)}/`) }))
     : null;

@@ -9,9 +9,9 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Development and Release · ok-spa · English"><meta name="twitter:description" content="This guide is for contributors who want to run from source, modify tasks, adjust templates, or publish releases. If you only — ok-spa English documentation"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta name="twitter:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Development and Release · ok-spa · English","description":"This guide is for contributors who want to run from source, modify tasks, adjust templates, or publish releases. If you only — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/development/","inLanguage":"en","dateModified":"2026-12-17T07:32:41Z","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Development and Release","item":"https://yibotvt.github.io/en/docs/development/"}]}]}</script>
 
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=8d81d2d52c">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
-  </head><body class="page-docs"><a class="skip-link" href="#main">Skip to content</a>
+  </head><body><a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
     <div class="nav-links" data-nav-links>
@@ -27,18 +27,11 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="Open menu" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout">
-    <aside class="docs-sidebar"><div class="docs-sidebar-inner">
-      <div class="docs-brand"><span class="docs-brand-icon"><img src="../../../assets/project-icons/ok-spa.webp" alt="" width="27" height="27" decoding="async"></span><div><strong>ok-spa</strong><small>Docs</small></div></div>
-      <div class="docs-nav-block"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="../coffee/">Coffee Workshop</a><a href="../cardgame/">Redvine Card Game</a><a href="./" class="active" aria-current="page">Development and Release</a></nav></div>
-    </div></aside>
-    <article class="docs-main">
-      <nav class="breadcrumb"><a href="../../">ok-spa</a><span aria-hidden="true">/</span><span>Docs</span><span aria-hidden="true">/</span><span class="breadcrumb-current">Development and Release</span></nav>
-      <div class="markdown-body"><h1 id="development-and-release">Development and Release</h1>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="../coffee/">Coffee Workshop</a><a href="../cardgame/">Redvine Card Game</a><a href="./" class="active" aria-current="page">Development and Release</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>Docs</span></div><div class="markdown-body"><h1 id="development-and-release">Development and Release</h1>
 <p>This guide is for contributors who want to run from source, modify tasks, adjust templates, or publish releases. If you only want to use ok-spa, start with <a href="../getting-started/">Quick Start</a>.</p>
 <p>The project uses Python 3.12, ok-script 3 (<code>ok-script==3.0.23</code>), and a PySide6 desktop UI. It is licensed under AGPL-3.0-or-later.</p>
 <h2 id="project-layout">Project layout</h2>
-<div class="table-scroll" tabindex="0"><table>
+<table>
 <thead>
 <tr>
 <th>Path</th>
@@ -81,7 +74,7 @@
 <td><code>.github/workflows/</code></td>
 <td>Test, packaging, release, and optional upload workflows</td>
 </tr>
-</tbody></table></div>
+</tbody></table>
 <h2 id="running-locally">Running locally</h2>
 <pre><code class="language-powershell">py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
@@ -96,7 +89,7 @@
 <li>Adding a task or changing task registration or configuration structure requires an app restart to appear in the UI. When only changing task Python logic, the module can be reloaded during development.</li>
 <li>User documentation describes observable behavior and settings users can change. Template names, feature-point coordinates, test helper names, and details from a particular debugging session belong in source comments or development notes. If a technical detail affects usage, express it in terms of what users can see and do.</li>
 </ul>
-<h2 id="templates-and-visual-assets">Templates and visual assets</h2>
+<h2 id="templates-and-visual-assets-templates-and-visual-assets">Templates and visual assets {#templates-and-visual-assets}</h2>
 <p><code>assets/battle/</code> holds templates for Simplified Combat, resolve, and dodge. <code>assets/coffee/</code> and <code>assets/cardgame/</code> hold assets for those activities, and <code>assets/templates/</code> holds shared templates for login, story skip, clues, and similar UI.</p>
 <ul>
 <li>Develop, capture, calibrate, and test with real <strong>16:9</strong> screens. Prefer collecting at 2304×1296, while supporting common resolutions such as 1920×1080 and client areas down to 1280×720. Never stretch a 16:10 screenshot and treat it as a 16:9 sample.</li>
@@ -155,10 +148,6 @@
 </ul>
 <h2 id="before-committing">Before committing</h2>
 <p>Make sure <code>git status</code> contains only the intended source, test, localization, and documentation changes, with no runtime artifacts or private configuration. Run <code>tools/check.py</code> or the three checks above, and verify that the Chinese and English user guides say the same thing. The full license is in <a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE"><code>LICENSE</code></a>; third-party sources and original licenses are under <a href="https://github.com/yiboTvT/ok-spa/tree/main/third_party"><code>third_party/</code></a>.</p>
-</div>
-      <div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/development.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true"><span>View source on GitHub</span><span aria-hidden="true">↗</span></a><span class="page-meta-time"><span class="page-meta-dot" aria-hidden="true"></span>Page generated: <time datetime="2026-12-17T08:26:47.187Z">Dec 17, 2026</time></span></div>
-    </article>
-    <aside class="docs-toc"><div class="docs-toc-inner"><h2>On this page</h2><nav class="toc-list" aria-label="On this page"><a href="#project-layout" style="margin-left:0px">Project layout</a><a href="#running-locally" style="margin-left:0px">Running locally</a><a href="#tasks-and-settings" style="margin-left:0px">Tasks and settings</a><a href="#templates-and-visual-assets" style="margin-left:0px">Templates and visual assets</a><a href="#checks-and-tests" style="margin-left:0px">Checks and tests</a><a href="#debugging-with-mcp" style="margin-left:0px">Debugging with MCP</a><a href="#localization-and-documentation" style="margin-left:0px">Localization and documentation</a><a href="#packaging-updates-and-release" style="margin-left:0px">Packaging, updates, and release</a><a href="#before-committing" style="margin-left:0px">Before committing</a></nav></div></aside>
-  </main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/en/development.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 17, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#project-layout" style="margin-left:0px">Project layout</a><a href="#running-locally" style="margin-left:0px">Running locally</a><a href="#tasks-and-settings" style="margin-left:0px">Tasks and settings</a><a href="#templates-and-visual-assets-templates-and-visual-assets" style="margin-left:0px">Templates and visual assets {#templates-and-visual-assets}</a><a href="#checks-and-tests" style="margin-left:0px">Checks and tests</a><a href="#debugging-with-mcp" style="margin-left:0px">Debugging with MCP</a><a href="#localization-and-documentation" style="margin-left:0px">Localization and documentation</a><a href="#packaging-updates-and-release" style="margin-left:0px">Packaging, updates, and release</a><a href="#before-committing" style="margin-left:0px">Before committing</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
-  <script src="../../../assets/site.js?v=8b9c7a513e" defer></script></body></html>
+  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

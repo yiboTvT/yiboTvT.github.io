@@ -296,7 +296,6 @@ for (const file of projectIconFiles) {
 }
 if (!/\.hero[^}]*z-index:\s*2[^}]*overflow:\s*visible/.test(css)) fail('Hero dropdowns can be covered by the following section.');
 if (!/\.feature-card[^}]*grid-template-columns:\s*45px/.test(css)) fail('Feature cards are not using the compact horizontal layout.');
-if (!css.includes('.markdown-body :not(pre) > code{')) fail('CSS minification must preserve whitespace before descendant pseudo-selectors.');
 
 // ---- workflow ---------------------------------------------------------------------
 const workflow = await fs.readFile(path.join(root, '..', '.github', 'workflows', 'deploy.yml'), 'utf8');

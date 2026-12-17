@@ -9,9 +9,9 @@
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="開發與釋出 · 中文 · ok-spa · 繁體中文"><meta name="twitter:description" content="本頁面向希望執行原始碼、修改任務、調整模板或釋出版本的貢獻者。只想使用 ok-spa 請從快速開始開始。 專案使用 — ok-spa 繁體中文文件"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta name="twitter:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"開發與釋出 · 中文 · ok-spa · 繁體中文","description":"本頁面向希望執行原始碼、修改任務、調整模板或釋出版本的貢獻者。只想使用 ok-spa 請從快速開始開始。 專案使用 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/development/","inLanguage":"zh-TW","dateModified":"2026-12-17T07:32:41Z","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"開發與釋出","item":"https://yibotvt.github.io/zh-TW/docs/development/"}]}]}</script>
 
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=8d81d2d52c">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=df803d22ad">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
-  </head><body class="page-docs"><a class="skip-link" href="#main">跳到正文</a>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header"><nav class="container nav" aria-label="Primary">
     <div class="project-switcher"><a class="dropdown-trigger project-trigger" href="../../"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span></a></div>
     <div class="nav-links" data-nav-links>
@@ -27,18 +27,11 @@
       <button class="icon-button" type="button" data-theme-toggle aria-label="切換明暗模式" title="切換明暗模式">◐</button>
       <button class="icon-button menu-button" type="button" data-menu aria-label="開啟選單" aria-expanded="false">☰</button>
     </div>
-  </nav></header><main id="main" class="docs-layout">
-    <aside class="docs-sidebar"><div class="docs-sidebar-inner">
-      <div class="docs-brand"><span class="docs-brand-icon"><img src="../../../assets/project-icons/ok-spa.webp" alt="" width="27" height="27" decoding="async"></span><div><strong>ok-spa</strong><small>文件</small></div></div>
-      <div class="docs-nav-block"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../">首頁</a><a href="../getting-started/">快速開始</a><a href="../configuration/">設定與配置</a><a href="../tasks/">任務一覽</a><a href="../daily/">一鍵日常</a><a href="../estate/">城市地產收益</a><a href="../coffee/">咖啡工坊</a><a href="../cardgame/">紅藤卡牌</a><a href="./" class="active" aria-current="page">開發與釋出</a></nav></div>
-    </div></aside>
-    <article class="docs-main">
-      <nav class="breadcrumb"><a href="../../">ok-spa</a><span aria-hidden="true">/</span><span>文件</span><span aria-hidden="true">/</span><span class="breadcrumb-current">開發與釋出</span></nav>
-      <div class="markdown-body"><h1 id="開發與釋出">開發與釋出</h1>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../">首頁</a><a href="../getting-started/">快速開始</a><a href="../configuration/">設定與配置</a><a href="../tasks/">任務一覽</a><a href="../daily/">一鍵日常</a><a href="../estate/">城市地產收益</a><a href="../coffee/">咖啡工坊</a><a href="../cardgame/">紅藤卡牌</a><a href="./" class="active" aria-current="page">開發與釋出</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="開發與釋出">開發與釋出</h1>
 <p>本頁面向希望執行原始碼、修改任務、調整模板或釋出版本的貢獻者。只想使用 ok-spa 請從<a href="../getting-started/">快速開始</a>開始。</p>
 <p>專案使用 Python 3.12、ok-script 3（<code>ok-script==3.0.23</code>）和 PySide6 桌面介面，以 AGPL-3.0-or-later 許可開源。</p>
 <h2 id="專案結構">專案結構</h2>
-<div class="table-scroll" tabindex="0"><table>
+<table>
 <thead>
 <tr>
 <th>路徑</th>
@@ -81,7 +74,7 @@
 <td><code>.github/workflows/</code></td>
 <td>測試、打包、釋出和可選上傳流程</td>
 </tr>
-</tbody></table></div>
+</tbody></table>
 <h2 id="本地執行">本地執行</h2>
 <pre><code class="language-powershell">py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
@@ -96,7 +89,7 @@
 <li>新增任務、修改任務註冊或配置結構後，需要重啟應用才能在介面中看到。只修改任務 Python 邏輯時，可以在開發過程中重新載入對應模組。</li>
 <li>使用者文件只描述可觀察的行為和使用者可調整的設定。模板名稱、特徵點座標、測試輔助函式名和某次排查的具體過程應留在原始碼註釋或開發記錄中；如果技術細節會影響使用，請改寫成使用者能觀察到的現象和操作方法。</li>
 </ul>
-<h2 id="templates-and-visual-assets">模板與畫面資源</h2>
+<h2 id="模板與畫面資源-templates-and-visual-assets">模板與畫面資源 {#templates-and-visual-assets}</h2>
 <p><code>assets/battle/</code> 儲存簡化戰鬥、化解和閃避相關模板，<code>assets/coffee/</code>、<code>assets/cardgame/</code> 儲存對應玩法資源，<code>assets/templates/</code> 儲存登入、跳過劇情和線索等通用模板。</p>
 <ul>
 <li>開發、截圖、標定和測試以真實 <strong>16:9</strong> 畫面為主，首選 2304×1296 採集，同時相容 1920×1080 等常見解析度和最低 1280×720 的客戶端區域。不要把 16:10 截圖拉伸後當作 16:9 樣本。</li>
@@ -155,10 +148,6 @@
 </ul>
 <h2 id="提交前檢查">提交前檢查</h2>
 <p>確認 <code>git status</code> 只包含預期的原始碼、測試、文案和文件修改，不提交執行產物或個人配置。執行 <code>tools/check.py</code> 或上面的三項獨立檢查，並確認中文和英文使用者文件內容一致。許可證全文見 <a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE"><code>LICENSE</code></a>，第三方來源和原始許可見 <a href="https://github.com/yiboTvT/ok-spa/tree/main/third_party"><code>third_party/</code></a>。</p>
-</div>
-      <div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/development.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true"><span>在 GitHub 查看來源</span><span aria-hidden="true">↗</span></a><span class="page-meta-time"><span class="page-meta-dot" aria-hidden="true"></span>頁面產生時間: <time datetime="2026-12-17T08:26:47.187Z">2026年12月17日</time></span></div>
-    </article>
-    <aside class="docs-toc"><div class="docs-toc-inner"><h2>本頁內容</h2><nav class="toc-list" aria-label="本頁內容"><a href="#專案結構" style="margin-left:0px">專案結構</a><a href="#本地執行" style="margin-left:0px">本地執行</a><a href="#任務與設定" style="margin-left:0px">任務與設定</a><a href="#templates-and-visual-assets" style="margin-left:0px">模板與畫面資源</a><a href="#檢查與測試" style="margin-left:0px">檢查與測試</a><a href="#使用-mcp-除錯" style="margin-left:0px">使用 MCP 除錯</a><a href="#多語言與文件" style="margin-left:0px">多語言與文件</a><a href="#打包-更新與釋出" style="margin-left:0px">打包、更新與釋出</a><a href="#提交前檢查" style="margin-left:0px">提交前檢查</a></nav></div></aside>
-  </main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/99fc244eb6e9c054d52786f5ccd7185de1d100e1/docs/development.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月17日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#專案結構" style="margin-left:0px">專案結構</a><a href="#本地執行" style="margin-left:0px">本地執行</a><a href="#任務與設定" style="margin-left:0px">任務與設定</a><a href="#模板與畫面資源-templates-and-visual-assets" style="margin-left:0px">模板與畫面資源 {#templates-and-visual-assets}</a><a href="#檢查與測試" style="margin-left:0px">檢查與測試</a><a href="#使用-mcp-除錯" style="margin-left:0px">使用 MCP 除錯</a><a href="#多語言與文件" style="margin-left:0px">多語言與文件</a><a href="#打包-更新與釋出" style="margin-left:0px">打包、更新與釋出</a><a href="#提交前檢查" style="margin-left:0px">提交前檢查</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
-  <script src="../../../assets/site.js?v=8b9c7a513e" defer></script></body></html>
+  <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

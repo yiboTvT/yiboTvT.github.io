@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T08:26:47.187Z",
+  "generatedAt": "2026-12-17T07:33:55.888Z",
   "projects": [
     {
       "id": "ok-spa",
@@ -11,8 +11,8 @@
         "zh-TW"
       ],
       "meta": {
-        "stars": 3,
-        "forks": 2,
+        "stars": 2,
+        "forks": 1,
         "description": "《白银之城》ok-script 3.x 桌面自动化助手（非官方），正常更新中 · Unofficial Silver Palace desktop automation assistant (ok-script).",
         "release": "v0.1.3",
         "releaseUrl": "https://github.com/yiboTvT/ok-spa/releases/tag/v0.1.3",
