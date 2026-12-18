@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="城市地产收益 · 中文 · ok-spa · 简体中文"><meta name="twitter:description" content="「城市地产收益」用于识别并处理一次 普通收益 ，不会处理其他地产玩法或日常项目。 任务从游戏主界面开始，自动进入 城中动向 — ok-spa 简体中文文档"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta name="twitter:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"城市地产收益 · 中文 · ok-spa · 简体中文","description":"「城市地产收益」用于识别并处理一次 普通收益 ，不会处理其他地产玩法或日常项目。 任务从游戏主界面开始，自动进入 城中动向 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/estate/","inLanguage":"zh-CN","dateModified":"2026-12-17T17:08:11+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"城市地产收益","item":"https://yibotvt.github.io/docs/estate/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"城市地产收益 · 中文 · ok-spa · 简体中文","description":"「城市地产收益」用于识别并处理一次 普通收益 ，不会处理其他地产玩法或日常项目。 任务从游戏主界面开始，自动进入 城中动向 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/estate/","inLanguage":"zh-CN","dateModified":"2026-12-18T12:34:28+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"城市地产收益","item":"https://yibotvt.github.io/docs/estate/"}]}]}</script>
 
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -66,16 +66,18 @@
 <li>实际领取模式下，确认预告可领取且读数一致，再点击「当前可领取」。</li>
 <li>核对领取后的余额变化和冷却状态，然后按 <code>Esc</code> 返回主界面。</li>
 </ol>
-<p>如果不在预期界面、需要确认的数字读不出来、领取结果无法确认或游戏失去前台，任务会停止，而不是继续点击。最终状态请以游戏内实际显示为准。</p>
+<p>如果不在预期界面、需要确认的数字读不出来、领取结果无法确认、游戏窗口无效或画面停止更新，任务会停止，而不是继续点击。最终状态请以游戏内实际显示为准。</p>
 <h2 id="claim-guard">领取守卫</h2>
 <p>在真正点击领取之前，任务会在 <code>configs/estate-guard.json</code> 写入一条领取记录，防止上一次领取结果尚未确认时再次领取。</p>
+<p>「日常任务」页的奖励章节（城中漫游、侦探行令、阶段计划）使用同目录下独立的 <code>configs/daily-guard.json</code>，规则相同：只要还保留着待确认记录，奖励部分就不会运行，并在报告中记为「已阻止」。处理时先核对对应的游戏页面，再删除对应文件；地产守卫与奖励守卫互不代替。</p>
+<p>自动历练使用 <code>configs/training-guard.json</code> 保护扣费与结算：只要还保留着待确认记录，日常中的历练和独立自动历练都不会运行。先核对副本领取页面与实际体力、奖励状态，再处理该文件；它同样不会替代地产或奖励守卫。</p>
 <p>以下情况会保留这条记录：</p>
 <ul>
 <li>领取后等待余额或冷却变化超时；</li>
 <li>余额变化不符合预期，或无法确认是否领取成功；</li>
 <li>点击领取失败，或者任务在领取阶段被停止、异常退出。</li>
 </ul>
-<p>存在领取守卫时，再次运行城市地产收益或一键日常会被拒绝，不会发送任何游戏操作。</p>
+<p>存在领取守卫时，再次运行城市地产收益或「日常任务」页会被拒绝，不会发送任何游戏操作。</p>
 <h3 id="如何处理">如何处理</h3>
 <ol>
 <li><strong>先看游戏。</strong> 在游戏里手动打开城市地产，核对普通收益按钮、余额和冷却，判断这次领取是否已经完成。</li>
@@ -86,14 +88,14 @@
 <p>不要为了消除提示而直接删除守卫。不确定时，先核对游戏内真实状态。</p>
 <h2 id="常见问题">常见问题</h2>
 <h3 id="为什么没有领取">为什么没有领取？</h3>
-<p><code>Read Only (No Claim)</code> 默认开启。请确认你修改的是本次实际运行的任务配置：单独运行城市地产收益和一键日常时，使用的是各自的设置。</p>
+<p><code>Read Only (No Claim)</code> 默认开启。请确认你修改的是本次实际运行的任务配置：单独运行城市地产收益任务和「日常任务」页时，使用的是各自的设置。独立「自动历练」没有 <code>Read Only</code> 设置，选好副本启动后会实际执行历练。</p>
 <h3 id="为什么提示余额不一致">为什么提示余额不一致？</h3>
 <p>先保持 <code>Accept One Extra Column</code> 关闭，手动比较预告和到账余额。只有在确认差异来自游戏取整时才考虑开启。</p>
 <h3 id="任务停在某个界面不动">任务停在某个界面不动。</h3>
-<p>检查游戏是否仍在前台、是否被遮挡或最小化，以及画面是否为 16:9。查看任务报告和 <code>screenshots/</code> 中是否有诊断截图。</p>
+<p>检查游戏窗口是否正常显示、未被最小化或完全遮挡，以及画面是否为 16:9。查看任务报告和 <code>screenshots/</code> 中是否有诊断截图。</p>
 <h3 id="游戏更新后识别不到了">游戏更新后识别不到了。</h3>
 <p>版本更新可能改变界面或字体，需要重新适配模板。反馈问题时请保留当时的截图和日志。</p>
 <p>首次实际启用领取前，建议先用只读模式确认识别结果可靠，并自行决定是否承担领取操作的风险。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/6b0818798145f41db3591445474100db38013f5a/docs/estate.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月17日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#使用前" style="margin-left:0px">使用前</a><a href="#设置" style="margin-left:0px">设置</a><a href="#运行流程" style="margin-left:0px">运行流程</a><a href="#claim-guard" style="margin-left:0px">领取守卫</a><a href="#如何处理" style="margin-left:10px">如何处理</a><a href="#常见问题" style="margin-left:0px">常见问题</a><a href="#为什么没有领取" style="margin-left:10px">为什么没有领取？</a><a href="#为什么提示余额不一致" style="margin-left:10px">为什么提示余额不一致？</a><a href="#任务停在某个界面不动" style="margin-left:10px">任务停在某个界面不动。</a><a href="#游戏更新后识别不到了" style="margin-left:10px">游戏更新后识别不到了。</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/537cffcd49932b2f40b8bb4eadd960422a24d155/docs/estate.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月18日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#使用前" style="margin-left:0px">使用前</a><a href="#设置" style="margin-left:0px">设置</a><a href="#运行流程" style="margin-left:0px">运行流程</a><a href="#claim-guard" style="margin-left:0px">领取守卫</a><a href="#如何处理" style="margin-left:10px">如何处理</a><a href="#常见问题" style="margin-left:0px">常见问题</a><a href="#为什么没有领取" style="margin-left:10px">为什么没有领取？</a><a href="#为什么提示余额不一致" style="margin-left:10px">为什么提示余额不一致？</a><a href="#任务停在某个界面不动" style="margin-left:10px">任务停在某个界面不动。</a><a href="#游戏更新后识别不到了" style="margin-left:10px">游戏更新后识别不到了。</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../assets/site.js?v=0be4bd0116" defer></script></body></html>

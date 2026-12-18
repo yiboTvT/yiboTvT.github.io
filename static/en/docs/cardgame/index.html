@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Redvine Card Game · ok-spa · English"><meta name="twitter:description" content="Redvine Card Game recognizes the cards in your hand and the current board, then chooses plays, discards, and in-game shop — ok-spa English documentation"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta name="twitter:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Redvine Card Game · ok-spa · English","description":"Redvine Card Game recognizes the cards in your hand and the current board, then chooses plays, discards, and in-game shop — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/cardgame/","inLanguage":"en","dateModified":"2026-12-17T17:08:11+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Redvine Card Game","item":"https://yibotvt.github.io/en/docs/cardgame/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Redvine Card Game · ok-spa · English","description":"Redvine Card Game recognizes the cards in your hand and the current board, then chooses plays, discards, and in-game shop — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/cardgame/","inLanguage":"en","dateModified":"2026-12-18T12:34:28+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Redvine Card Game","item":"https://yibotvt.github.io/en/docs/cardgame/"}]}]}</script>
 
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -32,22 +32,29 @@
     </div>
   </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="../coffee/">Coffee Workshop</a><a href="./" class="active" aria-current="page">Redvine Card Game</a><a href="../faq/">FAQ</a><a href="../development/">Development and Release</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>Docs</span></div><div class="markdown-body"><h1 id="redvine-card-game">Redvine Card Game</h1>
 <p>Redvine Card Game recognizes the cards in your hand and the current board, then chooses plays, discards, and in-game shop trades. It also handles settlement and character changes.</p>
-<p>Enter the Redvine Card Game play screen manually before starting the task. It does not unlock the activity, find the entrance, or buy extra attempts for you.</p>
+<p>Start the task from the open world or main menu and it navigates to the Redvine Card Game entrance; if you are already on the play screen, it starts directly and resumes existing match progress. It does not unlock the activity or buy extra attempts for you.</p>
 <h2 id="before-starting">Before starting</h2>
 <ul>
-<li>The game uses Simplified Chinese UI, a resolution of at least 1280×720, and a 16:9 picture in the foreground.</li>
-<li>You have finished the tutorial and are on the Redvine Card Game hand screen, with cards, target score, shop, and reward buttons displaying normally.</li>
+<li>The game uses Simplified Chinese UI, a resolution of at least 1280×720, and a 16:9 picture. Its window must be displayed normally, not minimized or fully covered.</li>
+<li>You have finished the tutorial; you can start from the open world or main menu, or already be on the Redvine Card Game hand screen with cards, target score, shop, and reward buttons displaying normally.</li>
 <li>Do not use the mouse or keyboard while the task runs, and do not run another one-time task at the same time.</li>
 <li>Check the reward setting: <code>Claim Rewards</code> is off by default. A run then skips rewards and <strong>does not spend 5 travel passes</strong>. Only when you turn it on does each reward claim cost 5 travel passes.</li>
 </ul>
+<h2 id="automatic-navigation">Automatic navigation</h2>
+<ul>
+<li>When started in the open world, the task opens the main menu, City Trends, and the activity hub as confirmed by the screen, selects Redvine Card Game, fast-travels, and walks up to the entrance. It presses <code>F</code> to enter only after the interaction prompt is confirmed.</li>
+<li>If the task starts on the Redvine Card Game screen, it begins directly without sending navigation input or clearing existing progress; the existing <code>state.json</code> and <code>character.json</code> resume logic takes over.</li>
+<li>Every click or key press checks that the current page and next step match a known transition. Navigation stops and reports the reason if the page is unrecognized, the interaction prompt does not appear, templates are incomplete, the step or time limit is reached, or the activity screen still cannot be confirmed after arrival. It does not click blindly.</li>
+<li>Navigation never buys extra attempts and does not change the <code>Claim Rewards</code> setting.</li>
+</ul>
 <h2 id="what-it-handles-automatically">What it handles automatically</h2>
 <ul>
-<li><strong>Plays and discards:</strong> reads the rank, suit, and count of your cards, then chooses a legal play or discard based on the current position. If a key reading is uncertain, it stops rather than guessing.</li>
+<li><strong>Plays and discards:</strong> reads the rank, suit, and count of your cards, then chooses a legal play or discard based on the current position. The strategy uses enhanced scoring and multi-step simulation synced with upstream v1.0.14: it samples unknown future draws and compares candidate routes in paired trials, preferring to save plays or grow &quot;双射之冠&quot; / &quot;饱和集&quot; when simulated win rates are close. With two plays left and no discard needed, it looks for a combination that reaches the target within those two plays instead of only maximizing the first play. If a key reading is uncertain, it stops rather than guessing.</li>
 <li><strong>Rounds and retries:</strong> checks the target score, settlement state, and character progress after a play. It retries a lost round up to the configured limit and switches characters or difficulty as progress advances.</li>
-<li><strong>In-game shop:</strong> trades for or refreshes cards using resources earned in the game, checking prices against resource changes. It never tops up paid currency or buys stamina.</li>
+<li><strong>In-game shop:</strong> trades for or refreshes cards using resources earned in the game, checking prices against resource changes. When upgrading a &quot;拉格&quot; (lager), it prioritizes the two hand types you have played most recently; when there is not enough history, it defaults to &quot;成对&quot; and &quot;双发&quot;. It never tops up paid currency or buys stamina.</li>
 <li><strong>Avoids special choices:</strong> it never selects &quot;Redvine&#39;s End&quot;. If it encounters an option it cannot continue safely, a lack of resources, or a refill prompt, it cancels and stops.</li>
 </ul>
-<p>The task interacts with the game only through normal foreground mouse and keyboard input. It does not read or modify game memory or account data.</p>
+<p>The task interacts with the game only through ordinary mouse and keyboard input. It does not read or modify game memory or account data. It sends real foreground input by default, so keep the game in the foreground while the task runs.</p>
 <h2 id="settings">Settings</h2>
 <table>
 <thead>
@@ -67,7 +74,7 @@
 <h2 id="when-the-task-stops">When the task stops</h2>
 <p>The task will not continue acting when:</p>
 <ul>
-<li>the game loses the foreground, is minimized, stops updating, or is covered by another window;</li>
+<li>the game is minimized, its window becomes invalid, the picture stops updating, or it is fully covered;</li>
 <li>you pause or stop the task, or a retry or step limit is reached;</li>
 <li>cards, target score, settlement, shop prices, or other key information cannot be confirmed reliably;</li>
 <li>actions keep having no effect, or the screen makes no progress for a long time;</li>
@@ -76,7 +83,7 @@
 </ul>
 <p>Diagnostic screenshots may be saved in <code>screenshots/</code> and can contain in-game nicknames or card images. Check for private content before sharing them in a bug report.</p>
 <h2 id="pausing-and-restarting">Pausing and restarting</h2>
-<p>Progress is saved under <code>configs/cardgame/</code>, including the current match in <code>state.json</code> and character and difficulty progress in <code>character.json</code>. You can normally pause and resume, and the app continues from these files after a restart.</p>
+<p>Progress is saved under <code>configs/cardgame/</code>, including the current match in <code>state.json</code> and character and difficulty progress in <code>character.json</code>. You can normally pause and resume, and the app continues from these files after a restart. When started from the open world or main menu, automatic navigation only reaches the activity entrance; if the Redvine Card Game screen is already open on arrival, navigation leaves the match untouched and the progress files continue to drive the resume.</p>
 <p>To start completely over:</p>
 <ol>
 <li>Stop the task and close ok-spa.</li>
@@ -87,9 +94,9 @@
 <h2 id="usage-notes">Usage notes</h2>
 <ul>
 <li>Rewards are skipped and travel passes are preserved by default. Whether to claim is your choice.</li>
-<li>Automatic play chooses actions from the visible cards and a strategy score. It does not guarantee a win in every round or completion of every character.</li>
+<li>Automatic play chooses actions from the visible cards and a strategy score. Multi-step simulation relies only on visible information and sampled unknown draws, so it does not guarantee a win in every round or completion of every character.</li>
 <li>Game updates may require adapting card recognition, UI handling, or strategy. If the task stops, review where it stopped, along with any screenshot and log, before retrying.</li>
 </ul>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/6b0818798145f41db3591445474100db38013f5a/docs/en/cardgame.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 17, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#before-starting" style="margin-left:0px">Before starting</a><a href="#what-it-handles-automatically" style="margin-left:0px">What it handles automatically</a><a href="#settings" style="margin-left:0px">Settings</a><a href="#when-the-task-stops" style="margin-left:0px">When the task stops</a><a href="#pausing-and-restarting" style="margin-left:0px">Pausing and restarting</a><a href="#usage-notes" style="margin-left:0px">Usage notes</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/537cffcd49932b2f40b8bb4eadd960422a24d155/docs/en/cardgame.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 18, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#before-starting" style="margin-left:0px">Before starting</a><a href="#automatic-navigation" style="margin-left:0px">Automatic navigation</a><a href="#what-it-handles-automatically" style="margin-left:0px">What it handles automatically</a><a href="#settings" style="margin-left:0px">Settings</a><a href="#when-the-task-stops" style="margin-left:0px">When the task stops</a><a href="#pausing-and-restarting" style="margin-left:0px">Pausing and restarting</a><a href="#usage-notes" style="margin-left:0px">Usage notes</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

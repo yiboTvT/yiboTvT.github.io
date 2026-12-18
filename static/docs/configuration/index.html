@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="设置与配置 · 中文 · ok-spa · 简体中文"><meta name="twitter:description" content="大部分选项可以直接在 ok-spa 的设置页和任务页修改，无须手动编辑配置文件。修改后的设置会保存在应用目录的 — ok-spa 简体中文文档"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta name="twitter:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"设置与配置 · 中文 · ok-spa · 简体中文","description":"大部分选项可以直接在 ok-spa 的设置页和任务页修改，无须手动编辑配置文件。修改后的设置会保存在应用目录的 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/configuration/","inLanguage":"zh-CN","dateModified":"2026-12-17T17:08:11+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"设置与配置","item":"https://yibotvt.github.io/docs/configuration/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"设置与配置 · 中文 · ok-spa · 简体中文","description":"大部分选项可以直接在 ok-spa 的设置页和任务页修改，无须手动编辑配置文件。修改后的设置会保存在应用目录的 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/configuration/","inLanguage":"zh-CN","dateModified":"2026-12-18T12:34:28+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"设置与配置","item":"https://yibotvt.github.io/docs/configuration/"}]}]}</script>
 
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -53,9 +53,9 @@
 <h2 id="game-launch-and-path">游戏启动与路径</h2>
 <p>在<strong>设置 → Game Launch</strong>中可以调整游戏启动方式。</p>
 <h3 id="game-path">Game Path</h3>
-<p>自动检测不到游戏时，在这里填写游戏可执行程序、游戏根目录或启动器目录。</p>
+<p>自动检测不到官方启动器时，在这里填写官方启动器 <code>Launcher.exe</code>、启动器安装目录或游戏目录。</p>
 <h3 id="启动游戏">启动游戏</h3>
-<p>明确启动游戏或运行需要先启动游戏的手动任务时，ok-spa 会优先使用内置快速启动方式，跳过官方启动器的等待。如果游戏已经在运行，只是窗口最小化或不在前台，应用会尝试恢复并前置现有窗口，不会重复启动。</p>
+<p>明确启动游戏或运行需要先启动游戏的手动任务时，ok-spa 会打开官方启动器（已打开则复用其窗口）。如果启动器主按钮显示「更新」「立即更新」「继续更新」等更新操作，应用会自动点击并等待下载、校验、解压和安装完成，等待期间会持续显示启动进度；如果更新已暂停，会在启动器提供继续按钮时自动继续。等主按钮变为「开始游戏」后再点击，并进入常规的窗口就绪等待流程。如果更新失败、长时间未完成，或启动器要求登录、显示「游戏运行中」但找不到游戏窗口，应用会给出提示，请先在官方启动器中处理。启动或等待更新期间点击右上角的取消按钮会立即停止等待并退出启动状态，不会关闭已经打开的官方启动器或正在运行的游戏。如果游戏已经在运行，只是窗口最小化或不在前台，应用会尝试恢复并前置现有窗口，不会重复启动。如果仍有残留的游戏进程但已经没有真正的游戏窗口，应用不会把隐藏的辅助窗口当作游戏窗口而卡住，会改为打开官方启动器继续启动。</p>
 <h3 id="窗口就绪后自动恢复">窗口就绪后自动恢复</h3>
 <p>该选项默认开启。应用首次识别到可用的游戏窗口，或游戏从最小化、移出屏幕后恢复时，如果执行器处于暂停状态，会自动继续执行。它只恢复执行，不会主动启动游戏。</p>
 <p>打开 ok-spa 或切换右上角总开关，都不会自动启动游戏或把游戏窗口切到前台；只有手动任务启动并准备就绪后，才会将游戏窗口带到前台。</p>
@@ -64,14 +64,23 @@
 <p>任务模板主要按 <strong>16:9</strong> 标定，推荐使用 1920×1080 等常见分辨率，客户端画面不低于 1280×720。</p>
 <p>16:10 仅用于旧模板的历史兼容，不代表所有任务都已适配。其他比例、窗口化后比例改变、画面被裁切或缩放，都可能导致识别失败。游戏界面目前只支持简体中文。</p>
 <h3 id="前台运行与键鼠操作">前台运行与键鼠操作</h3>
-<p>ok-spa 通过画面识别判断任务进度，默认发送真实的鼠标和键盘输入。</p>
+<p>ok-spa 通过画面识别判断任务进度，默认使用 <code>Pynput</code>（回退 <code>PyDirect</code>）向游戏发送真实前台鼠标和键盘输入。实测 <code>PostMessage</code> 只能发送部分键盘消息和部分普通点击，无法切换自动历练的分类页签，也会导致自动战斗失效，因此不再作为默认交互方式。</p>
 <ul>
-<li>任务运行时请让游戏窗口保持可见，并避免同时操作键鼠。</li>
-<li>常驻触发任务不会主动把后台游戏切到前台，只在游戏已经位于前台时操作。</li>
+<li>任务运行时请让游戏窗口保持正常显示并位于前台，不要最小化、被其他窗口遮挡或同时手动操作游戏键鼠。</li>
+<li>自动战斗、自动化解和自动闪避依赖真实前台输入；游戏不在前台时这些任务会等待或暂停操作。</li>
 <li>请勿在低权限子进程、Windows 沙箱或没有交互桌面的环境中运行，否则可能无法截屏或发送输入。</li>
 <li>如果画面长时间没有更新，先检查游戏是否被最小化、被其他窗口完全遮挡，或权限是否正常。</li>
 </ul>
 <p>自动战斗、自动化解和自动闪避还需要在游戏内开启对应辅助设置，详见<a href="../tasks/#combat-assistance">任务一览</a>。</p>
+<h2 id="界面与任务图标">界面与任务图标</h2>
+<p>界面语言选择简体中文时，设置页以及基础选项、游戏启动、应用启动器和通知页的标题、分组、按钮、字段说明与下拉选项都会显示中文。配置键、保存值和日志仍保留英文，已有配置不需要迁移。</p>
+<p>设置页右侧顶部有搜索框。输入一个或多个关键词即可筛选设置区块，多个关键词需同时匹配；搜索会检查标题、字段说明、按钮和下拉选项。没有匹配项时会显示提示，清空搜索后恢复全部内容并回到顶部。</p>
+<p>通知渠道中的 API Token、Password、Secret、Webhook URL 等凭据字段默认以圆点遮蔽，避免在截图或演示时直接露出。点击输入框右侧的眼睛图标可以临时查看或再次隐藏，不会修改已保存的值；普通服务器地址、聊天 ID 等非凭据字段仍直接显示。</p>
+<p>任务页的内置任务各有独立的线条图标，并在列表与右侧任务详情中使用同一套主题配色；切换浅色或深色主题后，图标底色、描边和线条会自动适配。没有图标的自定义任务仍显示名称缩写。图标始终使用正常的主题配色和完整对比度，不会因为任务未启用、等待、运行或暂停而变灰、变色，也没有角标或圆点。图标只负责识别任务，状态由原有的状态标签、开关和操作按钮表达。</p>
+<p>触发任务中的可折叠分组（如「辅助战斗」）使用与应用一致的细线箭头；展开和收起时箭头方向随之变化，悬停时显示与其它链接一致的底色。</p>
+<p>任务设置和设置页的分组区块只在内容偏离默认值后显示「重置」按钮；点击后会先说明将丢失的修改并请求确认，避免误触。</p>
+<h2 id="通知渠道">通知渠道</h2>
+<p>通知页按接收渠道分成独立卡片：系统托盘、Bark、Discord、Telegram、企业微信、QQ 机器人、PushPlus、SMTP 邮件，以及不稳定的 QQ / 微信桌面客户端。每个渠道保留自己的总开关，子选项只在启用后显示。分卡只调整展示方式，不会改写配置键，也不会改变各渠道的发送方式。</p>
 <h2 id="模板管理与分组">模板管理与分组</h2>
 <p>模板页可以按界面用途整理截图，上方的分组栏用于管理多个样本：</p>
 <ul>
@@ -80,9 +89,10 @@
 <li><strong>移入或移出分组</strong>：选中模板后，可以将其归入当前分组或移回未分组。</li>
 <li><strong>删除分组</strong>：只解除模板与分组的关系，不会删除模板图片或识别数据。</li>
 </ul>
-<p>模板搜索可以与当前分组筛选一起使用，方便从多个相似样本中查找目标。模板和分组保存在 <code>ok_templates/</code> 中。</p>
+<p>分组筛选与新建、重命名、删除、移动按钮位于页面标题所在的同一行。四个管理动作用图标按钮呈现，悬停可查看名称与用途；窗口变窄时搜索框会先收缩，为分组控件留出空间。模板搜索可以与当前分组筛选一起使用，方便从多个相似样本中查找目标。模板和分组保存在 <code>ok_templates/</code> 中。</p>
 <h2 id="版本更新">版本更新</h2>
 <p>在<strong>关于 → App update</strong>中可以检查并下载新版本。只有独立发布包支持应用内自动更新，从源码运行时不会自我更新。</p>
+<p>当发布页提供与当前版本匹配的增量补丁时，应用会优先下载补丁包，只替换新增或变更的文件，并自动清理旧版本已移除的文件；用户配置和日志不受影响。没有匹配补丁、补丁校验失败或补丁不比全量包小时，会自动回退到按需读取或全量更新。</p>
 <p>如果从 GitHub 下载较慢，可以在 <strong>GitHub Mirror</strong> 中填写镜像前缀，例如 <code>https://gh-proxy.com/</code>，或填写包含 <code>{url}</code> 占位符的完整地址模板；留空则直接连接 GitHub。镜像只用于下载更新文件，检查版本仍会访问 <code>api.github.com</code>。请只使用可信的镜像地址。</p>
 <h2 id="本地数据">本地数据</h2>
 <table>
@@ -102,7 +112,11 @@
 </tr>
 <tr>
 <td><code>reports/daily/</code></td>
-<td>一键日常的运行报告，保留最近 30 份</td>
+<td>「日常任务」页的运行报告，保留最近 30 份</td>
+</tr>
+<tr>
+<td><code>reports/training/</code></td>
+<td>独立自动历练的运行报告，保留最近 30 份</td>
 </tr>
 <tr>
 <td><code>screenshots/</code></td>
@@ -113,7 +127,7 @@
 <td>运行日志和开发调试信息</td>
 </tr>
 </tbody></table>
-<p><code>configs/estate-guard.json</code> 用于防止城市地产收益在结果未确认时重复领取，处理方法见<a href="../estate/#claim-guard">领取守卫</a>。<code>configs/cardgame/</code> 保存红藤卡牌的任务进度，需要重新开始时请阅读<a href="../cardgame/#pausing-and-restarting">暂停与重新开始</a>。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/6b0818798145f41db3591445474100db38013f5a/docs/configuration.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月17日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#快捷键" style="margin-left:0px">快捷键</a><a href="#game-launch-and-path" style="margin-left:0px">游戏启动与路径</a><a href="#game-path" style="margin-left:10px">Game Path</a><a href="#启动游戏" style="margin-left:10px">启动游戏</a><a href="#窗口就绪后自动恢复" style="margin-left:10px">窗口就绪后自动恢复</a><a href="#画面与输入" style="margin-left:0px">画面与输入</a><a href="#分辨率与比例" style="margin-left:10px">分辨率与比例</a><a href="#前台运行与键鼠操作" style="margin-left:10px">前台运行与键鼠操作</a><a href="#模板管理与分组" style="margin-left:0px">模板管理与分组</a><a href="#版本更新" style="margin-left:0px">版本更新</a><a href="#本地数据" style="margin-left:0px">本地数据</a></nav></aside></main>
+<p><code>configs/estate-guard.json</code> 用于防止城市地产收益在结果未确认时重复领取，<code>configs/daily-guard.json</code> 保护奖励和可选 OCR 领取，<code>configs/training-guard.json</code> 保护历练扣费与领奖；处理方法见<a href="../estate/#claim-guard">领取守卫</a>。<code>configs/cardgame/</code> 保存红藤卡牌的任务进度，需要重新开始时请阅读<a href="../cardgame/#pausing-and-restarting">暂停与重新开始</a>。</p>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/537cffcd49932b2f40b8bb4eadd960422a24d155/docs/configuration.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月18日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#快捷键" style="margin-left:0px">快捷键</a><a href="#game-launch-and-path" style="margin-left:0px">游戏启动与路径</a><a href="#game-path" style="margin-left:10px">Game Path</a><a href="#启动游戏" style="margin-left:10px">启动游戏</a><a href="#窗口就绪后自动恢复" style="margin-left:10px">窗口就绪后自动恢复</a><a href="#画面与输入" style="margin-left:0px">画面与输入</a><a href="#分辨率与比例" style="margin-left:10px">分辨率与比例</a><a href="#前台运行与键鼠操作" style="margin-left:10px">前台运行与键鼠操作</a><a href="#界面与任务图标" style="margin-left:0px">界面与任务图标</a><a href="#通知渠道" style="margin-left:0px">通知渠道</a><a href="#模板管理与分组" style="margin-left:0px">模板管理与分组</a><a href="#版本更新" style="margin-left:0px">版本更新</a><a href="#本地数据" style="margin-left:0px">本地数据</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../assets/site.js?v=0be4bd0116" defer></script></body></html>

@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tasks at a Glance · ok-spa · English"><meta name="twitter:description" content="ok-spa has two kinds of tasks: One-time tasks run once when you start them manually. Background trigger tasks stay enabled — ok-spa English documentation"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta name="twitter:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Tasks at a Glance · ok-spa · English","description":"ok-spa has two kinds of tasks: One-time tasks run once when you start them manually. Background trigger tasks stay enabled — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/tasks/","inLanguage":"en","dateModified":"2026-12-17T17:08:11+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Tasks at a Glance","item":"https://yibotvt.github.io/en/docs/tasks/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Tasks at a Glance · ok-spa · English","description":"ok-spa has two kinds of tasks: One-time tasks run once when you start them manually. Background trigger tasks stay enabled — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/tasks/","inLanguage":"en","dateModified":"2026-12-18T12:34:28+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Tasks at a Glance","item":"https://yibotvt.github.io/en/docs/tasks/"}]}]}</script>
 
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -36,9 +36,9 @@
 <li><strong>One-time tasks</strong> run once when you start them manually.</li>
 <li><strong>Background trigger tasks</strong> stay enabled on the Tasks page. The executor checks the game screen repeatedly and acts when the matching screen or prompt appears.</li>
 </ul>
-<p>All tasks support Simplified Chinese game UI only and require the game window to be visible and in the foreground. Read <a href="../configuration/">Settings and Configuration</a> first.</p>
+<p>All tasks support Simplified Chinese game UI only and require the game window to be displayed normally. They use real foreground mouse and keyboard input through <code>Pynput</code> (falling back to <code>PyDirect</code>) by default, so keep the game in the foreground while tasks run. Testing showed that <code>PostMessage</code> cannot switch training category tabs and breaks Auto Battle, so it is no longer the default. Read <a href="../configuration/">Settings and Configuration</a> first.</p>
 <h2 id="one-time-tasks">One-time tasks</h2>
-<p>One-time tasks never start just because the app is open. Start them manually from the task list. Only Daily Automation starts from the game&#39;s main screen; the others require you to enter their activity screen first.</p>
+<p>One-time tasks never start just because the app is open. Daily steps are started only from the dedicated <strong>Daily Tasks</strong> page in the sidebar; there is no separate Daily Automation card in the manual task list. Standalone Auto Training is a manual task: choose a dungeon category and a specific dungeon in its second-level list first (the default <code>暂未选择</code> does not run), then start it from the task list. The other tasks require you to enter their activity screen first.</p>
 <table>
 <thead>
 <tr>
@@ -48,9 +48,14 @@
 </tr>
 </thead>
 <tbody><tr>
-<td><a href="../daily/">Daily Automation</a></td>
-<td>Game main screen</td>
-<td>Runs the integrated daily modules in sequence; currently only ordinary City Estate income</td>
+<td><a href="../daily/">Daily Tasks</a></td>
+<td>The <strong>Daily Tasks</strong> sidebar page; be on the game&#39;s main screen before starting</td>
+<td>Uses six independent switches to enable and freely reorder the integrated daily steps: ordinary City Estate income, the free rewards on 城中漫游/侦探行令/阶段计划, and optional off-by-default OCR sign-in and mail claim-all sections</td>
+</tr>
+<tr>
+<td><a href="../daily/#auto-training">Auto Training</a></td>
+<td>Normal game view; choose a dungeon category and a specific ordinary dungeon in its second-level list first</td>
+<td>A separate manual task outside the six daily steps. It travels to the dungeon, takes the highest unlocked difficulty, runs to a fixed completed-round target or the configured multiplier, and verifies the bill, multiplier, and reward receipt. There is no read-only default; nothing runs until a dungeon is chosen. It never chooses a party, buys stamina, or handles the weekly party-page flow. Offline tests only; not yet verified end to end in the live game</td>
 </tr>
 <tr>
 <td><a href="../estate/">City Estate Income</a></td>
@@ -59,22 +64,24 @@
 </tr>
 <tr>
 <td><a href="../coffee/">Coffee Workshop</a></td>
-<td>Inside the Coffee Workshop service screen</td>
-<td>Serves customers, prepares drinks, and handles minigames in Daily, Fast, or Peak mode</td>
+<td>Open world, main menu, or already inside the Coffee Workshop service screen</td>
+<td>Navigates to the entrance and presses F to enter (or starts directly when already inside), serves customers, prepares drinks, and handles minigames in Daily, Fast, or Peak mode</td>
 </tr>
 <tr>
 <td><a href="../cardgame/">Redvine Card Game</a></td>
-<td>Inside the Redvine Card Game screen</td>
-<td>Reads your hand, plays cards, discards, handles in-game shop trades, and settles</td>
+<td>Open world, main menu, or already inside the Redvine Card Game screen</td>
+<td>Navigates to the entrance (or starts directly and resumes progress when already inside), reads your hand, plays cards, discards, handles in-game shop trades, and settles</td>
 </tr>
 </tbody></table>
 <h2 id="combat-assistance">Combat Assistance</h2>
-<p>Combat assistance consists of three independent background tasks: <strong>Auto Battle</strong>, <strong>Auto Resolve</strong>, and <strong>Auto Dodge</strong>. They act only when a matching combat screen or prompt is visible in the foreground.</p>
+<p>Combat assistance consists of three independent trigger tasks: <strong>Auto Battle</strong>, <strong>Auto Resolve</strong>, and <strong>Auto Dodge</strong>. They act when a matching combat screen or prompt is recognized while the game is in the foreground.</p>
 <p>Before using them, enable <strong>Simplified Combat</strong> and <strong>Offensive Assist</strong> in the game. ok-spa is not a complete combat AI: it does not move your character, find paths, turn the camera, select targets, or cast active skills. Bring your character to the fight yourself. Without Simplified Combat enabled in the game, Auto Battle sends no combo input.</p>
 <h3 id="auto-battle">Auto Battle</h3>
 <ul>
-<li>After recognizing the Simplified Combat skill bar, holds the left mouse button to perform basic combos.</li>
-<li>Immediately releases the left button when the game loses focus, the screen pauses, the skill bar disappears, the task is turned off, or the executor is paused. It resumes when the conditions are met again.</li>
+<li>After recognizing the Simplified Combat skill bar, with <code>Auto Lock</code> enabled (the default), presses <code>Lock Button</code> (middle mouse by default) once to try to lock a target, then holds the left button to perform basic combos. With <code>Auto Lock</code> off, it holds left only after you lock a target manually. It does not press again when a locked reticle is already visible. You can still lock a target manually; Auto Battle does not cancel or repeatedly switch an existing lock.</li>
+<li>Combat effects can briefly hide the skill bar. By default, the hold survives gaps shorter than 0.35 seconds and is released after longer gaps. It resumes only after the bar is confirmed visible again. Adjust this grace period with <code>HUD Loss Grace (s)</code>.</li>
+<li>The task settings also expose <code>Lock Threshold</code> (reticle score for treating a target as already locked), <code>Combat HUD Threshold</code> (score for recognizing the combat HUD), and <code>Lock Session Gap (s)</code> (how long without the HUD before a new fight gets another automatic lock click). The defaults are suitable for normal use.</li>
+<li>Immediately releases the left button and ends the current lock session when the game window becomes invalid, the screen pauses, the task is turned off, the executor is paused, or the input safety check fails. It reassesses the next combat session after conditions are met again.</li>
 <li>When Auto Resolve or Auto Dodge needs the mouse or keyboard, Auto Battle releases the left button first. It resumes holding it afterward only if the skill bar is still visible.</li>
 </ul>
 <h3 id="auto-resolve">Auto Resolve</h3>
@@ -90,22 +97,32 @@
 </ul>
 <div class="admonition tip" role="note">
 <p class="admonition-title"><span class="admonition-icon" aria-hidden="true">✦</span>Turn off what you do not use</p>
-<div class="admonition-body"><p>All three combat assistance tasks are on by default. If you only want Daily Automation, Coffee Workshop, or Redvine Card Game, turn off the combat tasks you do not need on the Tasks page.</p></div>
+<div class="admonition-body"><p>All three combat assistance tasks are on by default. If you only want Daily Tasks, Coffee Workshop, or Redvine Card Game, turn off the combat tasks you do not need on the Tasks page.</p></div>
 </div>
 
 
 <h2 id="background-trigger-tasks">Background trigger tasks</h2>
 <p>In addition to combat assistance, the following tasks check the screen repeatedly while enabled. They are on by default and can be turned off individually on the Tasks page.</p>
+<p>Screen recognition in these tasks keeps the original templates and thresholds. A direct match is used unchanged when it succeeds. Only a failed direct match falls back to grayscale contour matching, which is more tolerant of darker, brighter, or slightly resized renders. The fallback does not edit template images or accept low-scoring results.</p>
 <h3 id="auto-login">Auto Login</h3>
 <p>When the login title screen is visible, clicks <code>CLICK TO START</code> at the bottom to enter the game. It only handles that start click and does not replace account login, CAPTCHA, server selection, or game updates.</p>
-<h3 id="auto-skip-story">Auto Skip Story</h3>
-<p>Recognizes the skip button, clicks it, and confirms when the &quot;Skip Story&quot; dialog appears. When enabled, it skips story scenes it encounters, including scenes you might want to read for the first time. Turn it off while you want to see the story.</p>
+<p>The login screen is checked every second and the default click cooldown is 1 second; if the login screen is still visible after the first click, the next check clicks it again. A saved default 10-second cooldown is migrated to 1 second once on upgrade; you can still change it manually afterward. It sends background window messages and does not require the game window to be in the foreground, but the window must stay displayed normally and readable.</p>
+<h3 id="auto-advance-story">Auto Advance Story</h3>
+<p>By default, it automatically clicks the advance prompt at the lower right of story dialogue. When story subtitles are visible but no clickable advance prompt is found, it sends Space to advance the dialogue. If choices appear beside the subtitles, it leaves them for you and does not send Space.</p>
+<ul>
+<li><strong>Story skipping is off by default.</strong> Only after you turn on &quot;Skip Story&quot; in the task settings does it click Skip buttons and the confirm button in the &quot;Skip Story&quot; dialog (risky wording such as reward, payment, or cost prevents confirmation).</li>
+<li>Character control and exploration screens do not trigger advancement. The task sends background window messages and does not require the game to be in the foreground, but it cancels the click if the game window becomes invalid, the screen pauses, the task is stopped, the executor is paused, or the input safety check fails.</li>
+<li>For unattended play, configure <code>Skip Story</code> (off), <code>Click Cooldown (s)</code> (1 second), and <code>Match Threshold</code> (0.8).</li>
+</ul>
 <h3 id="auto-collect-clues">Auto Collect Clues</h3>
 <p>Once you enter the clue collection screen, recognizes the clue icons currently visible and clicks them one by one.</p>
 <ul>
-<li><strong>The same clue can have several icon appearances.</strong> For example, &quot;Clue&quot;, &quot;Clue 1&quot;, and &quot;Clue 2&quot; may be three styles for the same type of clue, not a fixed set of three targets. The task recognizes and handles these different appearances.</li>
+<li><strong>The same clue can have several icon appearances.</strong> For example, &quot;Clue 1&quot;, &quot;Clue 2&quot;, and &quot;Clue 3&quot; may be animation styles of the same type of clue, not a fixed set of three targets. In addition to those three appearance samples, the task uses a &quot;Clue Core&quot; template for the stable white bullseye at the center, so it can recognize new appearances whose outer glow changes substantially. A clue is collected only once when several samples match the same position.</li>
 <li><strong>The number shown varies.</strong> There may be 1–5 or more in a scene. The task processes as many as are visible and does not assume a fixed count.</li>
-<li>If an icon disappears after a click, it continues with the remaining visible clues. If the icon is still there, it retries after a short wait. It does not click outside the clue collection screen, look for clues that are not visible, or unlock clues for you.</li>
+<li>If an icon disappears after a click, it continues with the remaining visible clues. If the icon is still there, it retries after a short wait. It does not click outside the clue collection screen or unlock clues.</li>
+<li><strong>Moves the camera to keep searching when no clues are visible.</strong> When the screen title or the lower-right search prompt confirms that clue searching is active but no clickable clue is visible, the task holds <code>S</code> for about 0.8 seconds to move the camera, releases it, waits about 0.2 seconds for the view to settle, and scans again. It keeps collecting any clues it finds. The lower-right prompt serves as a fallback when the title is not recognized. If &quot;End Observation&quot; is already present, it is clicked first; the task does not press <code>S</code> after leaving the search screen.</li>
+<li><strong>Clicks &quot;End Observation&quot; after collecting the clues.</strong> Only when no clickable clue icon remains does the task look for the &quot;End Observation&quot; button at the lower right and click it, so it does not finish the observation early. It recognizes the right-hand completion button whether &quot;End Observation&quot; appears alone or beside &quot;Continue Observing&quot;, and does not accidentally click the continue button on the left. If the button has not disappeared after the click, the task waits about 5 seconds before retrying, still under the shared click cooldown and input safety checks.</li>
+<li><strong>Adjust the pace between clue clicks.</strong> <code>Clue Click Interval (s)</code> (default 1 second) sets how long the task waits after clicking one clue before it may click the next clue. <code>Click Cooldown (s)</code> remains the shared minimum cooldown for all automatic clicks, and both apply. The interval only paces clue-to-clue clicks; the final &quot;End Observation&quot; click still follows only the shared click cooldown.</li>
 </ul>
 <h2 id="defaults-and-things-to-know">Defaults and things to know</h2>
 <table>
@@ -120,27 +137,31 @@
 <td><code>Read Only (No Claim)</code> is on by default: it only previews and does not claim. Turn it off to click the claim button</td>
 </tr>
 <tr>
-<td>Daily Automation</td>
-<td>Uses its own settings and stays read-only by default. Reports completion only if the estate module succeeds completely</td>
+<td>Daily Tasks</td>
+<td>Uses its own settings and stays read-only by default; in read-only mode only an enabled City Estate step runs. The six steps have independent switches on the Daily Tasks page; drag a row&#39;s handle (or focus it and press ↑ / ↓) to reorder, inspect the selected step on the right, then run from top to bottom. Turn read-only off for enabled steps to actually claim. The first four steps are on by default; Opening sign-in and Mail claim-all are experimental OCR steps that are off by default and should only be enabled after checking the live layout. Reports completion only if every enabled step succeeds</td>
+</tr>
+<tr>
+<td>Auto Training</td>
+<td>A separate manual task with no <code>Read Only</code> setting; with the default unselected dungeon nothing runs. Choose a dungeon category and a specific ordinary dungeon in the second-level list first. Starting it directly runs real training and verifies the title, price, tier, charge, multiplier, and settlement receipt. It defaults to a fixed completed-round target (1–99), with a configured multiplier available to continue, and never chooses a party, buys stamina, or handles the weekly party-page flow. Offline tests only; not yet verified end to end in the live game</td>
 </tr>
 <tr>
 <td>Redvine Card Game</td>
-<td><code>Claim Rewards</code> is off by default, so rewards are skipped and no 5 travel passes are spent. Each claim costs 5 passes when enabled</td>
+<td>When started from the open world or main menu, it navigates to the entrance; if already inside, it resumes directly. <code>Claim Rewards</code> is off by default, so rewards are skipped and no 5 travel passes are spent. Each claim costs 5 passes when enabled</td>
 </tr>
 <tr>
 <td>Coffee Workshop</td>
-<td>Once started inside the service screen, it actually serves, settles, and claims rewards. It never buys or refills stamina</td>
+<td>When started from the open world or main menu, it navigates to and enters the service screen; if already inside, it starts directly. It actually serves, settles, and claims rewards, and never buys or refills stamina</td>
 </tr>
 <tr>
-<td>Auto Skip Story</td>
-<td>Skips story content while enabled; turn it off when you want to read</td>
+<td>Auto Advance Story</td>
+<td>Only advances dialogue by default; turn on <code>Skip Story</code> in the task settings to skip story</td>
 </tr>
 <tr>
 <td>Auto Battle, Auto Resolve, Auto Dodge</td>
-<td>On by default and send foreground keyboard/mouse input. Set up the matching in-game assistance options first</td>
+<td>On by default and send real foreground mouse and keyboard input through <code>Pynput</code> (falling back to <code>PyDirect</code>). Keep the game in the foreground and set up the matching in-game assistance options first</td>
 </tr>
 </tbody></table>
 <p>See each task page for its detailed flow, stop conditions, and recovery steps.</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/6b0818798145f41db3591445474100db38013f5a/docs/en/tasks.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 17, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#one-time-tasks" style="margin-left:0px">One-time tasks</a><a href="#combat-assistance" style="margin-left:0px">Combat Assistance</a><a href="#auto-battle" style="margin-left:10px">Auto Battle</a><a href="#auto-resolve" style="margin-left:10px">Auto Resolve</a><a href="#auto-dodge" style="margin-left:10px">Auto Dodge</a><a href="#background-trigger-tasks" style="margin-left:0px">Background trigger tasks</a><a href="#auto-login" style="margin-left:10px">Auto Login</a><a href="#auto-skip-story" style="margin-left:10px">Auto Skip Story</a><a href="#auto-collect-clues" style="margin-left:10px">Auto Collect Clues</a><a href="#defaults-and-things-to-know" style="margin-left:0px">Defaults and things to know</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/537cffcd49932b2f40b8bb4eadd960422a24d155/docs/en/tasks.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 18, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#one-time-tasks" style="margin-left:0px">One-time tasks</a><a href="#combat-assistance" style="margin-left:0px">Combat Assistance</a><a href="#auto-battle" style="margin-left:10px">Auto Battle</a><a href="#auto-resolve" style="margin-left:10px">Auto Resolve</a><a href="#auto-dodge" style="margin-left:10px">Auto Dodge</a><a href="#background-trigger-tasks" style="margin-left:0px">Background trigger tasks</a><a href="#auto-login" style="margin-left:10px">Auto Login</a><a href="#auto-advance-story" style="margin-left:10px">Auto Advance Story</a><a href="#auto-collect-clues" style="margin-left:10px">Auto Collect Clues</a><a href="#defaults-and-things-to-know" style="margin-left:0px">Defaults and things to know</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

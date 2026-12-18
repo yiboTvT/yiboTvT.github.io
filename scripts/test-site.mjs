@@ -157,7 +157,11 @@ for (const file of htmlFiles) {
     check(html.includes('class="community-updated"'), 'missing code-updated timestamp');
   }
 
-  for (const [name, pattern] of forbidden) if (pattern.test(html)) fail(`${rel}: contains leftover ${name}`);
+  // Upstream credits in a documentation article are legitimate. Old project IDs
+  // must not leak into the generated site chrome, titles, or landing pages.
+  const shell = html.replace(/<article\b[\s\S]*?<\/article>/i, '');
+  const attributionAllowed = new Set(['old Els00Qan repository', 'old ok-sp project id']);
+  for (const [name, pattern] of forbidden) if (pattern.test(attributionAllowed.has(name) ? shell : html)) fail(`${rel}: contains leftover ${name}`);
 
   for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const target = diskTarget(value, file);
@@ -201,8 +205,8 @@ if (zh) {
   const check = (condition, message) => { if (!condition) fail(`zh-CN landing: ${message}`); };
   check(zh.includes('<title>ok-spa — 白银之城 · Windows 桌面助手</title>'), 'unexpected title');
   check(/<h1 class="hero-title-single"><span>白银之城<\/span><span class="gradient-text">自动化助手<\/span><\/h1>/.test(zh), 'hero title is not the ok-spa copy');
-  for (const phrase of ['辅助战斗', '日常流程', '地产 · 咖啡 · 卡牌', '桌面体验']) check(zh.includes(`<h3>${phrase}</h3>`), `missing feature ${phrase}`);
-  for (const phrase of ['仅支持简体中文游戏界面', '游戏禁止自动操作', '使用可能导致封号', 'Windows 桌面应用', '16∶9 与 16∶10']) check(zh.includes(phrase), `missing copy phrase ${phrase}`);
+  for (const phrase of ['辅助战斗', '六步日常任务', '历练 · 咖啡 · 卡牌', '常驻辅助与桌面体验']) check(zh.includes(`<h3>${phrase}</h3>`), `missing feature ${phrase}`);
+  for (const phrase of ['仅支持简体中文游戏界面', '自动化可能违反游戏条款并导致封号', '辅助战斗可自动锁定目标', '六步日常任务', '默认只读预览', '目前仅有离线测试', '剧情仅在开启 Skip Story 后跳过', 'Windows 桌面应用', '面向 16∶9 游戏画面并保留 16∶10 历史兼容']) check(zh.includes(phrase), `missing copy phrase ${phrase}`);
   check(zh.includes('data-download-chooser-open') && /class="button primary download-open"[^>]*>下载最新版本<strong>v?[\d.]+<\/strong>/.test(zh), 'zh-CN should open the versioned download chooser');
   const dialog = zh.match(/<dialog class="download-dialog"[\s\S]*?<\/dialog>/)?.[0] || '';
   check(dialog.includes(`href="${setup?.browser_download_url}" data-download-source="github"`), 'zh-CN dialog is missing the GitHub Global installer');
@@ -217,8 +221,8 @@ if (en) {
   const check = (condition, message) => { if (!condition) fail(`en landing: ${message}`); };
   check(en.includes('<title>ok-spa — Silver Palace · Windows desktop assistant</title>'), 'unexpected title');
   check(/<h1><span class="title-line">Silver Palace<\/span><span class="title-line gradient-text">automation assistant<\/span><\/h1>/.test(en), 'hero title is not the ok-spa copy');
-  for (const phrase of ['Assisted combat', 'Daily routine', 'Estate · Coffee · Cards', 'Desktop experience']) check(en.includes(`<h3>${phrase}</h3>`), `missing feature ${phrase}`);
-  for (const phrase of ['Requires the Simplified Chinese game interface', 'The game prohibits automation', 'Windows desktop app', '16∶9 and 16∶10']) check(en.includes(phrase), `missing copy phrase ${phrase}`);
+  for (const phrase of ['Assisted combat', 'Six Daily Tasks', 'Training · Coffee · Cards', 'Always-on help & desktop']) check(en.includes(`<h3>${phrase}</h3>`), `missing feature ${phrase}`);
+  for (const phrase of ['Requires the Simplified Chinese game interface', 'lead to account bans', 'Auto Lock is on by default', 'Six Daily Tasks', 'read-only previews', 'currently has offline tests only', 'Story is skipped only when Skip Story is enabled', '16∶9 game screens with legacy 16∶10 compatibility', 'experimental OCR steps, off by default']) check(en.includes(phrase), `missing copy phrase ${phrase}`);
   check(!en.includes('data-download-chooser') && en.includes('class="dropdown-menu download-menu"'), 'en should use the direct GitHub download split button');
   check(new RegExp(`class="button primary download-main"[^>]*href="${(setup?.browser_download_url || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(en), 'en download-main must point to the Global setup installer');
   check(en.includes('data-downloading-label="Downloading…"') && en.includes('<small>Global</small>'), 'en download control is missing its state label or Global tag');
@@ -230,8 +234,8 @@ if (tw) {
   const check = (condition, message) => { if (!condition) fail(`zh-TW landing: ${message}`); };
   check(tw.includes('<title>ok-spa — 白銀之城 · Windows 桌面助手</title>'), 'unexpected title');
   check(/<span>白銀之城<\/span><span class="gradient-text">自動化助手<\/span>/.test(tw), 'hero title is not translated to Traditional Chinese');
-  for (const phrase of ['輔助戰鬥', '日常流程', '地產 · 咖啡 · 卡牌', '桌面體驗']) check(tw.includes(`<h3>${phrase}</h3>`), `missing feature ${phrase}`);
-  for (const phrase of ['僅支援簡體中文遊戲介面', '遊戲禁止自動操作', 'Windows 桌面應用']) check(tw.includes(phrase), `missing translated copy phrase ${phrase}`);
+  for (const phrase of ['輔助戰鬥', '六步日常任務', '歷練 · 咖啡 · 卡牌', '常駐輔助與桌面體驗']) check(tw.includes(`<h3>${phrase}</h3>`), `missing feature ${phrase}`);
+  for (const phrase of ['僅支援簡體中文遊戲介面', '自動化可能違反遊戲條款並導致封號', '目前僅有離線測試', 'Windows 桌面應用', '面向 16∶9 遊戲畫面並保留 16∶10 歷史相容']) check(tw.includes(phrase), `missing translated copy phrase ${phrase}`);
   check(tw.includes(`data-copy="230128311"`) && tw.includes('<span>群230128311</span>'), 'zh-TW should expose the QQ group as a copy button');
   check(new RegExp(`class="button primary download-main"[^>]*href="${(setup?.browser_download_url || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(tw), 'zh-TW download-main must point to the Global setup installer');
   check(!tw.includes('data-download-chooser') && tw.includes('class="dropdown-menu download-menu"'), 'zh-TW should use the direct download split button');
@@ -268,6 +272,11 @@ if ((cache.get(docsRel('zh-TW', 'coffee')) || '').includes('自动完成')) fail
 if (!(cache.get(docsRel('zh-CN', 'coffee')) || '').includes('咖啡工坊')) fail('zh-CN coffee docs page is missing.');
 if (!(cache.get(docsRel('en', 'coffee')) || '').includes('Coffee')) fail('en coffee docs page is missing.');
 if ((cache.get(docsRel('zh-CN', 'coffee')) || '').includes('daily.webp') || (cache.get(docsRel('zh-CN', 'coffee')) || '').includes('src="images/')) fail('docs images should be rewritten to existing site assets.');
+const zhFaq = cache.get(docsRel('zh-CN', 'faq')) || '';
+const enFaq = cache.get(docsRel('en', 'faq')) || '';
+if (!zhFaq.includes('只有开启任务设置中的') || zhFaq.includes('自动跳过剧情启用后')) fail('zh-CN FAQ does not describe opt-in story skipping.');
+if (!enFaq.includes('Only when Skip Story is enabled') || enFaq.includes('When Auto Skip Story is enabled')) fail('en FAQ does not describe opt-in story skipping.');
+if (!zhFaq.includes('独立的「自动历练」没有只读模式') || !enFaq.includes('Standalone Auto Training has no read-only mode')) fail('FAQ must distinguish Auto Training from read-only previews.');
 
 // ---- sitemap, robots, assets ------------------------------------------------------
 const sitemap = await read('sitemap.xml');

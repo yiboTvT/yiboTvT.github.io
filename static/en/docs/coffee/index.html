@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Coffee Workshop · ok-spa · English"><meta name="twitter:description" content="Coffee Workshop automates service at the café: it reads customer orders, prepares and delivers drinks, plays heat and — ok-spa English documentation"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-en.png"><meta name="twitter:image:alt" content="ok-spa — Silver Palace · Windows desktop assistant">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Coffee Workshop · ok-spa · English","description":"Coffee Workshop automates service at the café: it reads customer orders, prepares and delivers drinks, plays heat and — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/coffee/","inLanguage":"en","dateModified":"2026-12-17T17:08:11+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Coffee Workshop","item":"https://yibotvt.github.io/en/docs/coffee/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Coffee Workshop · ok-spa · English","description":"Coffee Workshop automates service at the café: it reads customer orders, prepares and delivers drinks, plays heat and — ok-spa English documentation","url":"https://yibotvt.github.io/en/docs/coffee/","inLanguage":"en","dateModified":"2026-12-18T12:34:28+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-en.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/en/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://yibotvt.github.io/en/docs/"},{"@type":"ListItem","position":3,"name":"Coffee Workshop","item":"https://yibotvt.github.io/en/docs/coffee/"}]}]}</script>
 
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -32,13 +32,20 @@
     </div>
   </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>Documentation</h2><nav class="docs-nav" aria-label="Documentation"><a href="../">Home</a><a href="../getting-started/">Quick Start</a><a href="../configuration/">Settings and Configuration</a><a href="../tasks/">Tasks at a Glance</a><a href="../daily/">Daily Automation</a><a href="../estate/">City Estate Income</a><a href="./" class="active" aria-current="page">Coffee Workshop</a><a href="../cardgame/">Redvine Card Game</a><a href="../faq/">FAQ</a><a href="../development/">Development and Release</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>Docs</span></div><div class="markdown-body"><h1 id="coffee-workshop">Coffee Workshop</h1>
 <p>Coffee Workshop automates service at the café: it reads customer orders, prepares and delivers drinks, plays heat and milk-foam minigames when needed, and completes settlement and reward collection.</p>
-<p>Enter the Coffee Workshop service screen manually before starting the task. It does not find the entrance from the main screen. Once started, it consumes actual service opportunities and claims rewards, but <strong>never buys stamina or refills it</strong>.</p>
+<p>Start the task from the open world or main menu and it navigates to the Coffee Workshop entrance and enters the service screen; if you are already inside, it starts directly. Once started, it consumes actual service opportunities and claims rewards, but <strong>never buys stamina or refills it</strong>.</p>
 <h2 id="before-starting">Before starting</h2>
 <ul>
-<li>Coffee Workshop is unlocked and the game is on its service screen.</li>
-<li>The game uses Simplified Chinese UI, a resolution of at least 1280×720, and a 16:9 picture in the foreground.</li>
+<li>Coffee Workshop is unlocked; you can start from the open world or main menu, or already be on its service screen.</li>
+<li>The game uses Simplified Chinese UI, a resolution of at least 1280×720, and a 16:9 picture. Its window must be displayed normally, not minimized or fully covered.</li>
 <li>You have enough stamina for the number of rounds you plan to run. If you only want to finish remaining attempts, check your current state first.</li>
 <li>Do not use the mouse or keyboard while the task runs, and do not run another one-time task at the same time.</li>
+</ul>
+<h2 id="automatic-navigation">Automatic navigation</h2>
+<ul>
+<li>When started in the open world, the task opens the main menu, City Trends, and the activity hub as confirmed by the screen, selects Coffee Workshop, fast-travels, and walks up to the counter. It presses <code>F</code> to enter only after the entrance prompt is confirmed on two consecutive frames.</li>
+<li>If the task starts on the Coffee Workshop service screen, it begins directly without sending navigation input or resetting the current service state.</li>
+<li>Every click or key press checks that the current page and next step match a known transition. Navigation stops and reports the reason if the page is unrecognized, the entrance prompt does not appear, templates are incomplete, the step or time limit is reached, or three <code>F</code> presses at the entrance get no response. It does not click blindly.</li>
+<li>Navigation only reaches the entrance. It never buys or refills stamina and does not change the selected <code>Mode</code>.</li>
 </ul>
 <h2 id="service-modes">Service modes</h2>
 <p>Choose a mode under <code>Mode</code> in the task settings. The default is <strong>Daily</strong>.</p>
@@ -72,12 +79,12 @@
 <li>Recognizes the Coffee Workshop menu, customer orders, drink recipes, service progress, settlement, and reward screens.</li>
 <li>Prepares and delivers drinks according to orders, including heat, milk-foam, and similar minigames that normally require manual input.</li>
 <li>Claims available rewards after a round and decides whether to continue based on the selected mode.</li>
-<li>Releases any keys held by the task, such as Space during a long-press minigame, when execution is paused or stopped or the game loses focus.</li>
+<li>Releases any keys held by the task, such as Space during a long-press minigame, when execution is paused or stopped, the game window becomes invalid, the input safety check fails, or the picture stops updating.</li>
 </ul>
 <h2 id="when-the-task-stops">When the task stops</h2>
 <p>The following are not treated as normal completion. The task stops or waits for manual review:</p>
 <ul>
-<li>the game loses the foreground, is minimized, or no longer shows the expected service screen;</li>
+<li>the game is minimized, its window becomes invalid, the picture stops updating, or it no longer shows the expected service screen;</li>
 <li>you pause the executor or turn off the Coffee Workshop task;</li>
 <li>stamina runs low or a refill prompt appears;</li>
 <li>the screen stops changing for a long time, actions keep failing, or a key screen or order cannot be recognized reliably;</li>
@@ -85,6 +92,6 @@
 </ul>
 <p>When it stops, the screen state is usually left in <code>screenshots/</code> or the log. Check where the game actually stopped and restart from the matching screen. Do not run it repeatedly without understanding why it stopped.</p>
 <p>For your first run, keep the default Daily mode and watch one round to confirm recognition and your settings work. Changing resolution, UI scale, or game language may require recalibrating templates. Aspect ratios other than 16:9 are not supported.</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/6b0818798145f41db3591445474100db38013f5a/docs/en/coffee.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 17, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#before-starting" style="margin-left:0px">Before starting</a><a href="#service-modes" style="margin-left:0px">Service modes</a><a href="#what-it-handles-automatically" style="margin-left:0px">What it handles automatically</a><a href="#when-the-task-stops" style="margin-left:0px">When the task stops</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/537cffcd49932b2f40b8bb4eadd960422a24d155/docs/en/coffee.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">View source on GitHub ↗</a> · Page generated: Dec 18, 2026</div></article><aside class="docs-toc"><h2>On this page</h2><nav class="toc-list"><a href="#before-starting" style="margin-left:0px">Before starting</a><a href="#automatic-navigation" style="margin-left:0px">Automatic navigation</a><a href="#service-modes" style="margin-left:0px">Service modes</a><a href="#what-it-handles-automatically" style="margin-left:0px">What it handles automatically</a><a href="#when-the-task-stops" style="margin-left:0px">When the task stops</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>
