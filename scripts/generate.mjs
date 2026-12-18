@@ -444,6 +444,25 @@ function extractCommunity(markdown = '') {
   return links;
 }
 
+function communityIdentity(link) {
+  if (link.type === 'qq') {
+    const number = link.value || (link.label || '').match(/\d{6,12}/)?.[0];
+    if (number) return `qq:${number}`;
+  }
+  return `${link.type}:${link.url || link.value || link.label}`;
+}
+
+// Explicit configuration wins; a README link only fills in a missing URL.
+function mergeCommunityLinks(configured = [], discovered = []) {
+  const links = [];
+  for (const link of [...configured, ...discovered]) {
+    const existing = links.find(item => communityIdentity(item) === communityIdentity(link));
+    if (!existing) links.push({ ...link });
+    else if (!existing.url && link.url) existing.url = link.url;
+  }
+  return links;
+}
+
 function mirrorHost({ url }) {
   try { return new URL(url).hostname; } catch { return ''; }
 }
@@ -685,7 +704,7 @@ async function enrichRelatedProjects(items) {
       }
       const discoveredCommunity = extractCommunity(readme);
       const configuredCommunity = item.communityLinks || [];
-      const communityLinks = [...configuredCommunity, ...discoveredCommunity].filter((link, index, all) => all.findIndex(other => other.type === link.type && (other.url || other.label) === (link.url || link.label)) === index);
+      const communityLinks = mergeCommunityLinks(configuredCommunity, discoveredCommunity);
       const descriptions = localizedGithubDescription(item, repo.description);
       const updatedAt = repo.pushed_at || repo.updated_at;
       return {
@@ -721,7 +740,7 @@ async function enrichRelatedProjects(items) {
       const updatedAt = webMetadata?.updatedAt || item.updatedAt || null;
       const readmeCommunity = extractCommunity(webMetadata?.readme || '');
       const configuredCommunity = item.communityLinks || [];
-      const communityLinks = [...configuredCommunity, ...readmeCommunity].filter((link, index, all) => all.findIndex(other => other.type === link.type && (other.url || other.value || other.label) === (link.url || link.value || link.label)) === index);
+      const communityLinks = mergeCommunityLinks(configuredCommunity, readmeCommunity);
       return {
         ...item,
         description: descriptions.values,
@@ -929,7 +948,11 @@ function communityLinks(links = [], label = '', compact = false, localeCode = 'e
     if (link.type === 'qq') {
       const number = link.value || (link.label || '').match(/\d{6,12}/)?.[0];
       const developer = link.groupKind === 'developer' || /开发者\s*(?:QQ\s*)?群|開發者\s*(?:QQ\s*)?群|developer\s*(?:qq\s*)?group/i.test(link.label || '');
-      if (number) return `<button class="${className}" type="button" data-copy="${number}" aria-label="复制 QQ 群 ${number}" title="点击复制群号">${icon}<span>${developer ? '开发者群' : '群'}${number}</span></button>`;
+      if (number) {
+        const content = `${icon}<span>${developer ? '开发者群' : '群'}${number}</span>`;
+        if (link.url) return `<a class="${className}" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="加入 QQ 群 ${number}">${content}</a>`;
+        return `<button class="${className}" type="button" data-copy="${number}" aria-label="复制 QQ 群 ${number}" title="点击复制群号">${content}</button>`;
+      }
     }
     const content = `${icon}<span>${escapeHtml(link.label)}</span>`;
     return link.url ? `<a class="${className}" href="${escapeHtml(link.url)}">${content}</a>` : `<span class="${className}">${content}</span>`;
@@ -1543,8 +1566,7 @@ async function prepareProject(project) {
   project.locales = addAutomaticTraditionalLocale(discoverLocales(project, project.state.mkdocs));
   project.state.iconUrl = project.siteIcon || (project.icon ? await saveLocalProjectIcon(project) : null);
   const discoveredCommunity = extractCommunity(await collectProjectMarkdown(project));
-  project.state.communityLinks = [...(project.communityLinks || []), ...discoveredCommunity]
-    .filter((link, index, all) => all.findIndex(other => other.type === link.type && (other.url || other.value || other.label) === (link.url || link.value || link.label)) === index);
+  project.state.communityLinks = mergeCommunityLinks(project.communityLinks, discoveredCommunity);
 }
 
 async function generateProject(project) {

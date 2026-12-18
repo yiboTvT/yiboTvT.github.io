@@ -213,7 +213,9 @@ if (zh) {
   check(dialog.includes('GitHub · 国际版 Global') && dialog.includes(setup?.name || ''), 'zh-CN dialog should label the Global build and show the installer name');
   check(!dialog.includes('大陆版'), 'zh-CN dialog must not offer a Mainland build that does not exist');
   check(!zh.includes('data-download-warning'), 'ok-spa must not require the ok-ww risk confirmation dialog');
-  check(zh.includes(`data-copy="230128311"`) && zh.includes('<span>群230128311</span>'), 'zh-CN should expose the QQ group as a copy button');
+  const zhQQ = zh.match(/<a class="community-chip qq"[^>]*>[\s\S]*?<\/a>/g) || [];
+  check(zhQQ.length === 1 && zhQQ[0].includes('href="https://qm.qq.com/q/gkZUCKG3x6"') && zhQQ[0].includes('<span>群230128311</span>'), 'zh-CN should expose exactly one clickable QQ group invite');
+  check(!zh.includes('data-copy='), 'zh-CN must not render a second QQ copy button');
   check(zh.includes('class="button community-button"') === false, 'single project should not link to a framework community page');
   check(!zh.includes('ok-sp.exe'), 'old ok-sp executable name leaked into landing');
 }
@@ -227,7 +229,7 @@ if (en) {
   check(new RegExp(`class="button primary download-main"[^>]*href="${(setup?.browser_download_url || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(en), 'en download-main must point to the Global setup installer');
   check(en.includes('data-downloading-label="Downloading…"') && en.includes('<small>Global</small>'), 'en download control is missing its state label or Global tag');
   check((en.match(/data-download-link/g) || []).length === 2, 'en should expose exactly one Global download in the main button and one in the menu');
-  check(!en.includes('data-copy='), 'en must not expose QQ groups');
+  check(!en.includes('data-copy=') && !en.includes('community-chip qq'), 'en must not render a QQ community button');
   check(!en.includes('China'), 'en must not offer a China build that does not exist');
 }
 if (tw) {
@@ -236,7 +238,9 @@ if (tw) {
   check(/<span>白銀之城<\/span><span class="gradient-text">自動化助手<\/span>/.test(tw), 'hero title is not translated to Traditional Chinese');
   for (const phrase of ['輔助戰鬥', '六步日常任務', '歷練 · 咖啡 · 卡牌', '常駐輔助與桌面體驗']) check(tw.includes(`<h3>${phrase}</h3>`), `missing feature ${phrase}`);
   for (const phrase of ['僅支援簡體中文遊戲介面', '自動化可能違反遊戲條款並導致封號', '目前僅有離線測試', 'Windows 桌面應用', '面向 16∶9 遊戲畫面並保留 16∶10 歷史相容']) check(tw.includes(phrase), `missing translated copy phrase ${phrase}`);
-  check(tw.includes(`data-copy="230128311"`) && tw.includes('<span>群230128311</span>'), 'zh-TW should expose the QQ group as a copy button');
+  const twQQ = tw.match(/<a class="community-chip qq"[^>]*>[\s\S]*?<\/a>/g) || [];
+  check(twQQ.length === 1 && twQQ[0].includes('href="https://qm.qq.com/q/gkZUCKG3x6"') && twQQ[0].includes('<span>群230128311</span>'), 'zh-TW should expose exactly one clickable QQ group invite');
+  check(!tw.includes('data-copy='), 'zh-TW must not render a second QQ copy button');
   check(new RegExp(`class="button primary download-main"[^>]*href="${(setup?.browser_download_url || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(tw), 'zh-TW download-main must point to the Global setup installer');
   check(!tw.includes('data-download-chooser') && tw.includes('class="dropdown-menu download-menu"'), 'zh-TW should use the direct download split button');
   check(!/自动化助手|辅助战斗|仅支持简体中文游戏界面/.test(tw), 'zh-TW still contains untranslated Simplified Chinese copy');
