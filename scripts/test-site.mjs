@@ -280,7 +280,7 @@ const zhFaq = cache.get(docsRel('zh-CN', 'faq')) || '';
 const enFaq = cache.get(docsRel('en', 'faq')) || '';
 if (!zhFaq.includes('只有开启任务设置中的') || zhFaq.includes('自动跳过剧情启用后')) fail('zh-CN FAQ does not describe opt-in story skipping.');
 if (!enFaq.includes('Only when Skip Story is enabled') || enFaq.includes('When Auto Skip Story is enabled')) fail('en FAQ does not describe opt-in story skipping.');
-if (!zhFaq.includes('独立的「自动历练」没有只读模式') || !enFaq.includes('Standalone Auto Training has no read-only mode')) fail('FAQ must distinguish Auto Training from read-only previews.');
+if (!/自动历练[^。]{0,20}没有只读模式/.test(zhFaq) || !/Auto Training[^.]{0,80}no read-only mode/.test(enFaq)) fail('FAQ must distinguish Auto Training from read-only previews.');
 
 // ---- sitemap, robots, assets ------------------------------------------------------
 const sitemap = await read('sitemap.xml');

@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="任务一览 · 中文 · ok-spa · 简体中文"><meta name="twitter:description" content="ok-spa 的任务分为两类： 一次性任务 ：由你手动启动，执行一遍后结束。 常驻触发任务 ：在任务页开启后，执行器会反复查 — ok-spa 简体中文文档"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta name="twitter:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"任务一览 · 中文 · ok-spa · 简体中文","description":"ok-spa 的任务分为两类： 一次性任务 ：由你手动启动，执行一遍后结束。 常驻触发任务 ：在任务页开启后，执行器会反复查 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/tasks/","inLanguage":"zh-CN","dateModified":"2026-12-18T12:44:57+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"任务一览","item":"https://yibotvt.github.io/docs/tasks/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"任务一览 · 中文 · ok-spa · 简体中文","description":"ok-spa 的任务分为两类： 一次性任务 ：由你手动启动，执行一遍后结束。 常驻触发任务 ：在任务页开启后，执行器会反复查 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/tasks/","inLanguage":"zh-CN","dateModified":"2026-12-19T07:19:16+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"任务一览","item":"https://yibotvt.github.io/docs/tasks/"}]}]}</script>
 
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -38,7 +38,7 @@
 </ul>
 <p>所有任务都面向简体中文游戏界面，并要求游戏窗口保持正常显示。默认使用 <code>Pynput</code>（回退 <code>PyDirect</code>）发送真实前台键鼠输入，运行任务时请保持游戏在前台。<code>PostMessage</code> 实测无法切换历练分类页签，也会使自动战斗失效，因此不再作为默认输入。开始前请先阅读<a href="../configuration/">设置与配置</a>。</p>
 <h2 id="一次性任务">一次性任务</h2>
-<p>一次性任务不会在打开应用后自动开始。日常步骤统一从侧栏的「日常任务」页启动，不再作为单独的「一键日常」卡片出现在任务列表中。独立的「自动历练」是手动任务：先在配置中选择副本分类和二级列表中的具体副本（默认「暂未选择」不会运行），再从任务列表启动。其他任务需要先进入对应玩法界面。</p>
+<p>一次性任务不会在打开应用后自动开始。日常步骤统一从侧栏的「日常任务」页启动，不再作为单独的「一键日常」卡片出现在任务列表中。<strong>自动历练有两种入口</strong>：它作为日常任务页的历练步骤（默认关闭、默认排在首位，需要选好副本并关闭只读），同时保留独立的手动任务入口和自己的配置。独立入口需先选择副本分类和二级列表中的具体副本（默认「暂未选择」不会运行），再从任务列表启动。其他任务需要先进入对应玩法界面。</p>
 <table>
 <thead>
 <tr>
@@ -50,12 +50,12 @@
 <tbody><tr>
 <td><a href="../daily/">日常任务</a></td>
 <td>侧栏「日常任务」页；开始前位于游戏主界面</td>
-<td>用六个独立开关启用并自由排序已接入的日常步骤：城市地产普通收益，城中漫游、侦探行令、阶段计划的免费奖励，以及默认关闭的可选开幕签到、邮件一键领取 OCR 章节</td>
+<td>用七个独立开关启用并自由排序已接入的日常步骤：默认关闭的自动历练、默认开启的城市地产普通收益与城中漫游/侦探行令/阶段计划免费奖励，以及默认关闭的可选开幕签到 OCR、邮件一键领取校准步骤。“自动历练”行可展开副本、模式、轮数、倍率与超时设置；默认只读预览会跳过历练，实际执行需关闭只读并选好副本</td>
 </tr>
 <tr>
 <td><a href="../daily/#auto-training">自动历练</a></td>
-<td>正常游戏画面；先在配置中选择副本分类和二级列表里的具体普通副本</td>
-<td>独立手动任务，不在日常六步内。自动前往副本并选择最高已解锁难度，按固定完成轮数或配置倍率运行，核对账单、倍率与奖励回执。没有只读默认值，默认未选副本时不会运行；不选择队伍、不购买体力、不提供周本搭档页流程。目前只有离线测试，尚未完成真实游戏验证</td>
+<td>独立入口从任务列表启动；日常页的历练步骤需开启该步骤、选好副本并关闭只读</td>
+<td>前往所选副本并选择最高已解锁难度，按「刷到体力不足」、固定轮数或领奖倍率运行。独立入口没有只读模式，会实际消耗体力并领取奖励；不会选队、购买体力或处理周本搭档流程。目前仅有离线测试，尚未完成真机端到端验证。详见<a href="../daily/#auto-training">自动历练说明</a></td>
 </tr>
 <tr>
 <td><a href="../estate/">城市地产收益</a></td>
@@ -74,7 +74,7 @@
 </tr>
 </tbody></table>
 <h2 id="combat-assistance">辅助战斗</h2>
-<p>辅助战斗包含三个可以独立启用的常驻任务：<strong>自动战斗</strong>、<strong>自动化解</strong>和<strong>自动闪避</strong>。它们识别到战斗画面或对应提示时会在游戏处于前台时发送真实键鼠操作；游戏不在前台时会等待或暂停。</p>
+<p>辅助战斗包含三个可以独立启用的常驻任务：<strong>自动战斗</strong>、<strong>自动化解</strong>和<strong>自动闪避</strong>。它们识别到战斗画面或对应提示时会在游戏处于前台时发送真实键鼠操作；游戏不在前台时会等待或暂停。自动化解和自动闪避每 0.04 秒检查一次提示，以缩短短暂提示出现后的响应等待。</p>
 <p>使用前请在游戏内开启 <strong>简化战斗</strong> 和 <strong>进攻辅助</strong>。ok-spa 不是完整的战斗 AI，不会移动角色、寻路、调整视角、选择目标或释放主动技能；你需要自己把角色带到要战斗的位置。未开启简化战斗时，自动战斗不会发送连击输入。</p>
 <h3 id="自动战斗">自动战斗</h3>
 <ul>
@@ -86,7 +86,7 @@
 </ul>
 <h3 id="自动化解">自动化解</h3>
 <ul>
-<li>识别画面中可用的化解提示，移动鼠标并按下右键进行化解。</li>
+<li>识别画面中可用的化解提示后，直接在鼠标当前位置按下右键进行化解，不会先把鼠标移向提示图标。</li>
 <li>只在提示可见时触发。请保持游戏画面清晰、无遮挡，不要在画面暂停或失去响应时依赖此功能。</li>
 </ul>
 <h3 id="自动闪避">自动闪避</h3>
@@ -106,12 +106,13 @@
 <p>这些任务的画面识别会保留原有模板与阈值：直接匹配成功时不做额外处理；直接匹配失败时，才会再尝试对偏暗、偏亮和轻微缩放更稳健的灰度轮廓匹配，以减少界面亮度变化造成的漏识别。该兜底不会改动模板图片，也不会放宽到低分结果。</p>
 <h3 id="自动登录">自动登录</h3>
 <p>停在登录标题界面时，点击底部的 <code>CLICK TO START</code> 进入游戏。它只处理点击开始这一步，不代替账号登录、验证码、区服选择或游戏更新。</p>
-<p>登录画面每秒检查一次，默认点击冷却为 1 秒；如果第一次点击后登录画面仍然停留，下一次检查会再次点击。旧版本保存的默认 10 秒冷却会在升级后一次性迁移为 1 秒，之后仍可手动修改。它通过后台窗口消息操作，不要求游戏窗口位于前台，但窗口仍需正常显示且可读取。</p>
+<p>登录画面每秒检查一次，默认点击冷却为 1 秒；如果第一次点击后登录画面仍然停留，下一次检查会再次点击。旧版本保存的默认 10 秒冷却会在升级后一次性迁移为 1 秒，之后仍可手动修改。它只会在游戏窗口位于前台时点击，请保持窗口正常显示并位于前台。</p>
 <h3 id="自动推进剧情">自动推进剧情</h3>
 <p>默认在剧情对话中自动点击右下角的推进提示；识别到剧情字幕但没有可点击的推进提示时，会向上发送空格键推进对话。若字幕旁同时出现选项，会保留手动选择，不发空格。</p>
 <ul>
 <li><strong>默认不跳过剧情。</strong> 只有开启任务设置中的「跳过剧情」后，才会点击跳过按钮，并识别「跳过剧情」确认框中的确认按钮（有奖励、支付、消耗等风险文案时不确认）。</li>
-<li>角色控制或探索界面不会触发推进。任务通过后台窗口消息操作，不要求游戏位于前台；但游戏窗口无效、画面暂停、任务停止、执行器暂停或输入安全检查失败时会放弃本次点击。</li>
+<li>角色控制或探索界面不会触发推进。任务只在前台游戏窗口操作；每次点击前会移动真实鼠标以唤醒游戏自动隐藏的指针，点击后恢复原指针位置。游戏不在前台、窗口无效、画面暂停、任务停止、执行器暂停或输入安全检查失败时会放弃本次点击。</li>
+<li>开启「跳过剧情」后，点击首次跳过按钮会进入确认观察阶段：期间只接受确认弹窗中的「跳过剧情」，不会继续点首次跳过按钮或推进对话。该阶段至少持续 4 秒并完成必要的确认观察，避免短暂的确认弹窗被轮询错过。</li>
 <li>调整为自动挂机时，可按需设置 <code>Skip Story</code>（关闭）、<code>Click Cooldown (s)</code>（1 秒）和 <code>Match Threshold</code>（0.8）。</li>
 </ul>
 <h3 id="自动收集线索">自动收集线索</h3>
@@ -138,11 +139,11 @@
 </tr>
 <tr>
 <td>日常任务</td>
-<td>使用自己的配置，默认保持只读，不领取；只读时仅执行已开启的城市地产步骤。六个步骤各有独立开关，可在侧栏「日常任务」页拖动左侧手柄排序（也可聚焦手柄后按 ↑ / ↓），在右侧查看所选步骤说明，按从上到下的顺序执行；关闭只读后，已开启步骤会实际领取。前四项默认开启；「开幕签到」「邮件一键领取」是默认关闭的实验性 OCR 步骤，需自行确认实机界面后开启。只有全部已开启步骤成功才报告完成</td>
+<td>使用自己的配置，默认保持只读，不领取奖励或消耗体力；只读时仅执行已开启的城市地产步骤。七个步骤各有独立开关，可在侧栏「日常任务」页拖动左侧手柄排序（也可聚焦手柄后按 ↑ / ↓），按从上到下的顺序执行；关闭只读后，已开启且配置完整的步骤会实际领取或历练。城市地产和三个免费奖励步骤默认开启，历练、开幕签到和邮件这三个实验性步骤默认关闭。要为日常启用历练，还需在历练行的设置中选好副本分类和具体副本，否则页面禁止启动；只有实际执行的全部步骤成功且无待确认守卫才报告完成</td>
 </tr>
 <tr>
 <td>自动历练</td>
-<td>独立手动任务，没有 <code>Read Only</code> 设置，默认未选副本时不会运行。先在配置中选择副本分类和二级列表里的具体普通副本；从任务列表启动后会直接执行实际历练，并核对标题、价格、档位、扣费、倍率和结算回执。默认「固定完成轮数」（1–99），也可按配置倍率继续；不会选择队伍、购买体力或处理周本搭档流程。目前只有离线测试，尚未完成真实游戏验证</td>
+<td>独立入口没有 <code>Read Only</code> 设置，默认未选副本时不会运行；选好副本并启动后会实际消耗体力并领取奖励。日常页的同一功能受该页步骤开关、只读设置和副本选择约束，详见<a href="../daily/">日常任务</a>。</td>
 </tr>
 <tr>
 <td>红藤卡牌</td>
@@ -162,6 +163,6 @@
 </tr>
 </tbody></table>
 <p>各任务的详细流程、停止条件和恢复方法，请查看对应的任务页面。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/124b1bd1be5e8bd1728f5e83cbddccf29032b3e4/docs/tasks.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月18日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#一次性任务" style="margin-left:0px">一次性任务</a><a href="#combat-assistance" style="margin-left:0px">辅助战斗</a><a href="#自动战斗" style="margin-left:10px">自动战斗</a><a href="#自动化解" style="margin-left:10px">自动化解</a><a href="#自动闪避" style="margin-left:10px">自动闪避</a><a href="#常驻触发任务" style="margin-left:0px">常驻触发任务</a><a href="#自动登录" style="margin-left:10px">自动登录</a><a href="#自动推进剧情" style="margin-left:10px">自动推进剧情</a><a href="#自动收集线索" style="margin-left:10px">自动收集线索</a><a href="#默认行为与注意事项" style="margin-left:0px">默认行为与注意事项</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c5b6db846695d7f6c16ecab79b7db67c02ad46b9/docs/tasks.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月19日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#一次性任务" style="margin-left:0px">一次性任务</a><a href="#combat-assistance" style="margin-left:0px">辅助战斗</a><a href="#自动战斗" style="margin-left:10px">自动战斗</a><a href="#自动化解" style="margin-left:10px">自动化解</a><a href="#自动闪避" style="margin-left:10px">自动闪避</a><a href="#常驻触发任务" style="margin-left:0px">常驻触发任务</a><a href="#自动登录" style="margin-left:10px">自动登录</a><a href="#自动推进剧情" style="margin-left:10px">自动推进剧情</a><a href="#自动收集线索" style="margin-left:10px">自动收集线索</a><a href="#默认行为与注意事项" style="margin-left:0px">默认行为与注意事项</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../assets/site.js?v=0be4bd0116" defer></script></body></html>

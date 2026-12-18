@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="任務一覽 · 中文 · ok-spa · 繁體中文"><meta name="twitter:description" content="ok-spa 的任務分為兩類： 一次性任務 ：由你手動啟動，執行一遍後結束。 常駐觸發任務 ：在任務頁開啟後，執行器會反覆檢 — ok-spa 繁體中文文件"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta name="twitter:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"任務一覽 · 中文 · ok-spa · 繁體中文","description":"ok-spa 的任務分為兩類： 一次性任務 ：由你手動啟動，執行一遍後結束。 常駐觸發任務 ：在任務頁開啟後，執行器會反覆檢 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/tasks/","inLanguage":"zh-TW","dateModified":"2026-12-18T12:44:57+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"任務一覽","item":"https://yibotvt.github.io/zh-TW/docs/tasks/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"任務一覽 · 中文 · ok-spa · 繁體中文","description":"ok-spa 的任務分為兩類： 一次性任務 ：由你手動啟動，執行一遍後結束。 常駐觸發任務 ：在任務頁開啟後，執行器會反覆檢 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/tasks/","inLanguage":"zh-TW","dateModified":"2026-12-19T07:19:16+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"任務一覽","item":"https://yibotvt.github.io/zh-TW/docs/tasks/"}]}]}</script>
 
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -38,7 +38,7 @@
 </ul>
 <p>所有任務都面向簡體中文遊戲介面，並要求遊戲視窗保持正常顯示。預設使用 <code>Pynput</code>（回退 <code>PyDirect</code>）傳送真實前臺鍵鼠輸入，執行任務時請保持遊戲在前臺。<code>PostMessage</code> 實測無法切換歷練分類頁籤，也會使自動戰鬥失效，因此不再作為預設輸入。開始前請先閱讀<a href="../configuration/">設定與配置</a>。</p>
 <h2 id="一次性任務">一次性任務</h2>
-<p>一次性任務不會在開啟應用後自動開始。日常步驟統一從側欄的「日常任務」頁啟動，不再作為單獨的「一鍵日常」卡片出現在任務列表中。獨立的「自動歷練」是手動任務：先在配置中選擇副本分類和二級列表中的具體副本（預設「暫未選擇」不會執行），再從任務列表啟動。其他任務需要先進入對應玩法介面。</p>
+<p>一次性任務不會在開啟應用後自動開始。日常步驟統一從側欄的「日常任務」頁啟動，不再作為單獨的「一鍵日常」卡片出現在任務列表中。<strong>自動歷練有兩種入口</strong>：它作為日常任務頁的歷練步驟（預設關閉、預設排在首位，需要選好副本並關閉只讀），同時保留獨立的手動任務入口和自己的配置。獨立入口需先選擇副本分類和二級列表中的具體副本（預設「暫未選擇」不會執行），再從任務列表啟動。其他任務需要先進入對應玩法介面。</p>
 <table>
 <thead>
 <tr>
@@ -50,12 +50,12 @@
 <tbody><tr>
 <td><a href="../daily/">日常任務</a></td>
 <td>側欄「日常任務」頁；開始前位於遊戲主介面</td>
-<td>用六個獨立開關啟用並自由排序已接入的日常步驟：城市地產普通收益，城中漫遊、偵探行令、階段計劃的免費獎勵，以及預設關閉的可選開幕簽到、郵件一鍵領取 OCR 章節</td>
+<td>用七個獨立開關啟用並自由排序已接入的日常步驟：預設關閉的自動歷練、預設開啟的城市地產普通收益與城中漫遊/偵探行令/階段計劃免費獎勵，以及預設關閉的可選開幕簽到 OCR、郵件一鍵領取校準步驟。“自動歷練”行可展開副本、模式、輪數、倍率與超時設定；預設只讀預覽會跳過歷練，實際執行需關閉只讀並選好副本</td>
 </tr>
 <tr>
 <td><a href="../daily/#auto-training">自動歷練</a></td>
-<td>正常遊戲畫面；先在配置中選擇副本分類和二級列表裡的具體普通副本</td>
-<td>獨立手動任務，不在日常六步內。自動前往副本並選擇最高已解鎖難度，按固定完成輪數或配置倍率執行，核對賬單、倍率與獎勵回執。沒有隻讀預設值，預設未選副本時不會執行；不選擇隊伍、不購買體力、不提供周本搭檔頁流程。目前只有離線測試，尚未完成真實遊戲驗證</td>
+<td>獨立入口從任務列表啟動；日常頁的歷練步驟需開啟該步驟、選好副本並關閉只讀</td>
+<td>前往所選副本並選擇最高已解鎖難度，按「刷到體力不足」、固定輪數或領獎倍率執行。獨立入口沒有隻讀模式，會實際消耗體力並領取獎勵；不會選隊、購買體力或處理周本搭檔流程。目前僅有離線測試，尚未完成真機端到端驗證。詳見<a href="../daily/#auto-training">自動歷練說明</a></td>
 </tr>
 <tr>
 <td><a href="../estate/">城市地產收益</a></td>
@@ -74,7 +74,7 @@
 </tr>
 </tbody></table>
 <h2 id="combat-assistance">輔助戰鬥</h2>
-<p>輔助戰鬥包含三個可以獨立啟用的常駐任務：<strong>自動戰鬥</strong>、<strong>自動化解</strong>和<strong>自動閃避</strong>。它們識別到戰鬥畫面或對應提示時會在遊戲處於前臺時傳送真實鍵鼠操作；遊戲不在前臺時會等待或暫停。</p>
+<p>輔助戰鬥包含三個可以獨立啟用的常駐任務：<strong>自動戰鬥</strong>、<strong>自動化解</strong>和<strong>自動閃避</strong>。它們識別到戰鬥畫面或對應提示時會在遊戲處於前臺時傳送真實鍵鼠操作；遊戲不在前臺時會等待或暫停。自動化解和自動閃避每 0.04 秒檢查一次提示，以縮短短暫提示出現後的響應等待。</p>
 <p>使用前請在遊戲內開啟 <strong>簡化戰鬥</strong> 和 <strong>進攻輔助</strong>。ok-spa 不是完整的戰鬥 AI，不會移動角色、尋路、調整視角、選擇目標或釋放主動技能；你需要自己把角色帶到要戰鬥的位置。未開啟簡化戰鬥時，自動戰鬥不會發送連擊輸入。</p>
 <h3 id="自動戰鬥">自動戰鬥</h3>
 <ul>
@@ -86,7 +86,7 @@
 </ul>
 <h3 id="自動化解">自動化解</h3>
 <ul>
-<li>識別畫面中可用的化解提示，移動滑鼠並按下右鍵進行化解。</li>
+<li>識別畫面中可用的化解提示後，直接在滑鼠當前位置按下右鍵進行化解，不會先把滑鼠移向提示圖示。</li>
 <li>只在提示可見時觸發。請保持遊戲畫面清晰、無遮擋，不要在畫面暫停或失去響應時依賴此功能。</li>
 </ul>
 <h3 id="自動閃避">自動閃避</h3>
@@ -106,12 +106,13 @@
 <p>這些任務的畫面識別會保留原有模板與閾值：直接匹配成功時不做額外處理；直接匹配失敗時，才會再嘗試對偏暗、偏亮和輕微縮放更穩健的灰度輪廓匹配，以減少介面亮度變化造成的漏識別。該兜底不會改動模板圖片，也不會放寬到低分結果。</p>
 <h3 id="自動登入">自動登入</h3>
 <p>停在登入標題介面時，點選底部的 <code>CLICK TO START</code> 進入遊戲。它只處理點選開始這一步，不代替賬號登入、驗證碼、區服選擇或遊戲更新。</p>
-<p>登入畫面每秒檢查一次，預設點選冷卻為 1 秒；如果第一次點選後登入畫面仍然停留，下一次檢查會再次點選。舊版本儲存的預設 10 秒冷卻會在升級後一次性遷移為 1 秒，之後仍可手動修改。它通過後臺視窗訊息操作，不要求遊戲視窗位於前臺，但視窗仍需正常顯示且可讀取。</p>
+<p>登入畫面每秒檢查一次，預設點選冷卻為 1 秒；如果第一次點選後登入畫面仍然停留，下一次檢查會再次點選。舊版本儲存的預設 10 秒冷卻會在升級後一次性遷移為 1 秒，之後仍可手動修改。它只會在遊戲視窗位於前臺時點選，請保持視窗正常顯示並位於前臺。</p>
 <h3 id="自動推進劇情">自動推進劇情</h3>
 <p>預設在劇情對話中自動點選右下角的推進提示；識別到劇情字幕但沒有可點選的推進提示時，會向上傳送空格鍵推進對話。若字幕旁同時出現選項，會保留手動選擇，不發空格。</p>
 <ul>
 <li><strong>預設不跳過劇情。</strong> 只有開啟任務設定中的「跳過劇情」後，才會點選跳過按鈕，並識別「跳過劇情」確認框中的確認按鈕（有獎勵、支付、消耗等風險文案時不確認）。</li>
-<li>角色控制或探索介面不會觸發推進。任務通過後臺視窗訊息操作，不要求遊戲位於前臺；但遊戲視窗無效、畫面暫停、任務停止、執行器暫停或輸入安全檢查失敗時會放棄本次點選。</li>
+<li>角色控制或探索介面不會觸發推進。任務只在前臺遊戲視窗操作；每次點選前會移動真實滑鼠以喚醒遊戲自動隱藏的指標，點選後恢復原指標位置。遊戲不在前臺、視窗無效、畫面暫停、任務停止、執行器暫停或輸入安全檢查失敗時會放棄本次點選。</li>
+<li>開啟「跳過劇情」後，點選首次跳過按鈕會進入確認觀察階段：期間只接受確認彈窗中的「跳過劇情」，不會繼續點首次跳過按鈕或推進對話。該階段至少持續 4 秒並完成必要的確認觀察，避免短暫的確認彈窗被輪詢錯過。</li>
 <li>調整為自動掛機時，可按需設定 <code>Skip Story</code>（關閉）、<code>Click Cooldown (s)</code>（1 秒）和 <code>Match Threshold</code>（0.8）。</li>
 </ul>
 <h3 id="自動收集線索">自動收集線索</h3>
@@ -138,11 +139,11 @@
 </tr>
 <tr>
 <td>日常任務</td>
-<td>使用自己的配置，預設保持只讀，不領取；只讀時僅執行已開啟的城市地產步驟。六個步驟各有獨立開關，可在側欄「日常任務」頁拖動左側手柄排序（也可聚焦手柄後按 ↑ / ↓），在右側檢視所選步驟說明，按從上到下的順序執行；關閉只讀後，已開啟步驟會實際領取。前四項預設開啟；「開幕簽到」「郵件一鍵領取」是預設關閉的實驗性 OCR 步驟，需自行確認實機介面後開啟。只有全部已開啟步驟成功才報告完成</td>
+<td>使用自己的配置，預設保持只讀，不領取獎勵或消耗體力；只讀時僅執行已開啟的城市地產步驟。七個步驟各有獨立開關，可在側欄「日常任務」頁拖動左側手柄排序（也可聚焦手柄後按 ↑ / ↓），按從上到下的順序執行；關閉只讀後，已開啟且配置完整的步驟會實際領取或歷練。城市地產和三個免費獎勵步驟預設開啟，歷練、開幕簽到和郵件這三個實驗性步驟預設關閉。要為日常啟用歷練，還需在歷練行的設定中選好副本分類和具體副本，否則頁面禁止啟動；只有實際執行的全部步驟成功且無待確認守衛才報告完成</td>
 </tr>
 <tr>
 <td>自動歷練</td>
-<td>獨立手動任務，沒有 <code>Read Only</code> 設定，預設未選副本時不會執行。先在配置中選擇副本分類和二級列表裡的具體普通副本；從任務列表啟動後會直接執行實際歷練，並核對標題、價格、檔位、扣費、倍率和結算回執。預設「固定完成輪數」（1–99），也可按配置倍率繼續；不會選擇隊伍、購買體力或處理周本搭檔流程。目前只有離線測試，尚未完成真實遊戲驗證</td>
+<td>獨立入口沒有 <code>Read Only</code> 設定，預設未選副本時不會執行；選好副本並啟動後會實際消耗體力並領取獎勵。日常頁的同一功能受該頁步驟開關、只讀設定和副本選擇約束，詳見<a href="../daily/">日常任務</a>。</td>
 </tr>
 <tr>
 <td>紅藤卡牌</td>
@@ -162,6 +163,6 @@
 </tr>
 </tbody></table>
 <p>各任務的詳細流程、停止條件和恢復方法，請檢視對應的任務頁面。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/124b1bd1be5e8bd1728f5e83cbddccf29032b3e4/docs/tasks.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月18日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#一次性任務" style="margin-left:0px">一次性任務</a><a href="#combat-assistance" style="margin-left:0px">輔助戰鬥</a><a href="#自動戰鬥" style="margin-left:10px">自動戰鬥</a><a href="#自動化解" style="margin-left:10px">自動化解</a><a href="#自動閃避" style="margin-left:10px">自動閃避</a><a href="#常駐觸發任務" style="margin-left:0px">常駐觸發任務</a><a href="#自動登入" style="margin-left:10px">自動登入</a><a href="#自動推進劇情" style="margin-left:10px">自動推進劇情</a><a href="#自動收集線索" style="margin-left:10px">自動收集線索</a><a href="#預設行為與注意事項" style="margin-left:0px">預設行為與注意事項</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c5b6db846695d7f6c16ecab79b7db67c02ad46b9/docs/tasks.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#一次性任務" style="margin-left:0px">一次性任務</a><a href="#combat-assistance" style="margin-left:0px">輔助戰鬥</a><a href="#自動戰鬥" style="margin-left:10px">自動戰鬥</a><a href="#自動化解" style="margin-left:10px">自動化解</a><a href="#自動閃避" style="margin-left:10px">自動閃避</a><a href="#常駐觸發任務" style="margin-left:0px">常駐觸發任務</a><a href="#自動登入" style="margin-left:10px">自動登入</a><a href="#自動推進劇情" style="margin-left:10px">自動推進劇情</a><a href="#自動收集線索" style="margin-left:10px">自動收集線索</a><a href="#預設行為與注意事項" style="margin-left:0px">預設行為與注意事項</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

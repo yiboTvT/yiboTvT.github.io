@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="一鍵日常 · 中文 · ok-spa · 繁體中文"><meta name="twitter:description" content="「日常任務」是一個獨立的側欄頁面，也是日常步驟唯一的啟動入口。它執行已接入的日常模組並記錄本次執行結果；手動任務列表不再顯示 — ok-spa 繁體中文文件"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta name="twitter:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"一鍵日常 · 中文 · ok-spa · 繁體中文","description":"「日常任務」是一個獨立的側欄頁面，也是日常步驟唯一的啟動入口。它執行已接入的日常模組並記錄本次執行結果；手動任務列表不再顯示 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/daily/","inLanguage":"zh-TW","dateModified":"2026-12-18T12:44:57+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"一鍵日常","item":"https://yibotvt.github.io/zh-TW/docs/daily/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"一鍵日常 · 中文 · ok-spa · 繁體中文","description":"「日常任務」是一個獨立的側欄頁面，也是日常步驟唯一的啟動入口。它執行已接入的日常模組並記錄本次執行結果；手動任務列表不再顯示 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/daily/","inLanguage":"zh-TW","dateModified":"2026-12-19T07:19:16+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"一鍵日常","item":"https://yibotvt.github.io/zh-TW/docs/daily/"}]}]}</script>
 
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -32,45 +32,48 @@
     </div>
   </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文件目錄</h2><nav class="docs-nav" aria-label="文件目錄"><a href="../">首頁</a><a href="../getting-started/">快速開始</a><a href="../configuration/">設定與配置</a><a href="../tasks/">任務一覽</a><a href="./" class="active" aria-current="page">一鍵日常</a><a href="../estate/">城市地產收益</a><a href="../coffee/">咖啡工坊</a><a href="../cardgame/">紅藤卡牌</a><a href="../faq/">常見問題</a><a href="../development/">開發與釋出</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>文件</span></div><div class="markdown-body"><h1 id="日常任務-原一鍵日常">日常任務（原一鍵日常）</h1>
 <p>「日常任務」是一個獨立的側欄頁面，也是日常步驟唯一的啟動入口。它執行已接入的日常模組並記錄本次執行結果；手動任務列表不再顯示單獨的「一鍵日常」卡片，但執行引擎仍保留用於頁面的啟動、停止和進度更新。</p>
-<p><strong>目前已接入：</strong> 城市地產普通收益，以及三個免費獎勵頁面——城中漫遊（已完成任務的領取、20–100 活躍度檔位禮包）、偵探行令（紀事 / 行錄的一鍵收取）、階段計劃（帶紅點的階段獎勵）。獨立的<strong>自動歷練</strong>手動任務不在本頁六步內，見<a href="#auto-training">下文</a>。本頁還提供兩個預設關閉的 OCR 領取章節：開幕簽到（只在確認恰好一張 <code>待领取</code> 卡片及其同列 <code>领取</code> 按鈕時領取）與郵件（只認單一的 <code>领取全部</code> / <code>一键领取</code>，不開啟或讀取郵件，不處理單封附件）。這些可選章節已有離線識別與流程測試，但尚未完成當前客戶端的完整真機驗證，開啟前請先自行觀察一次。咖啡工坊和紅藤卡牌仍是獨立任務，不由「日常任務」頁自動序列啟動；派遣、活躍度補足等尚未接入。因此，它還不能替你完成遊戲裡的全部日常。</p>
-<p>獎勵頁面和歷練介面的定位模板適配自 <a href="https://github.com/Els00Qan/ok-sp">Els00Qan/ok-sp</a> 與 <a href="https://github.com/Xicheng-Z/ok-sp">Xicheng-Z/ok-sp</a> 所參考的介面片段，只保留了定位控制元件所需的模板（<code>assets/daily/ui.npz</code>）；本專案流程、領取守衛和 OCR 校驗為獨立實現，沒有包含上游 Python 程式碼。</p>
+<p><strong>目前已接入：</strong> 自動歷練（預設關閉，預設排在計劃首位）、城市地產普通收益，以及三個免費獎勵頁面——城中漫遊（已完成任務的領取、20–100 活躍度檔位禮包）、偵探行令（紀事 / 行錄的一鍵收取）、階段計劃（帶紅點的階段獎勵）。獨立的<strong>自動歷練</strong>手動入口仍然保留，見<a href="#auto-training">下文</a>。本頁還提供兩個預設關閉的可選領取章節：開幕簽到（只在確認恰好一張 <code>待领取</code> 卡片及其同列 <code>领取</code> 按鈕時領取）與郵件一鍵領取（用預先校準的介面圖案定位 Esc 選單中的信封入口，並按按鈕圖案和亮度區分亮起的領取按鈕與灰置的已領完按鈕；只點前者，不開啟或讀取郵件，不處理單封附件）。這些可選章節目前只有離線識別與流程測試；實際領取前請先觀察一次，確認畫面識別和領取結果後再繼續使用。咖啡工坊和紅藤卡牌仍是獨立任務，不由「日常任務」頁自動序列啟動；派遣、活躍度補足等尚未接入。因此，它還不能替你完成遊戲裡的全部日常。</p>
+<p>獎勵頁面和歷練介面的定位模板適配自 <a href="https://github.com/Els00Qan/ok-sp">Els00Qan/ok-sp</a> 與 <a href="https://github.com/Xicheng-Z/ok-sp">Xicheng-Z/ok-sp</a> 所參考的介面片段，只保留了定位控制元件所需的模板（<code>assets/daily/ui.npz</code>）；郵件選單入口與按鈕狀態另使用 <code>assets/daily/mail_entry_1920x1080.png</code> 和 <code>assets/daily/templates/</code> 下的校準圖。本專案流程、領取守衛和簽到 OCR 校驗為獨立實現，沒有包含上游 Python 程式碼。</p>
 <p>另參考了 <a href="https://github.com/Xicheng-Z/ok-sp">Xicheng-Z/ok-sp</a> 對歷練、簽到和郵件的保守識別與邊界控制思路。這裡的可選領取動作和失敗即鎖定規則由本專案獨立實現；任何未知頁面、讀數不一致或無法確認的賬單都會停止，不會退回到猜測點選。</p>
 <h2 id="使用前">使用前</h2>
 <ul>
 <li>遊戲已登入並停留在主介面，使用簡體中文介面和可見的 16:9 畫面。</li>
-<li>沒有尚未處理的<a href="../estate/#claim-guard">領取守衛</a>：「日常任務」頁的地產步驟使用 <code>configs/estate-guard.json</code>，獎勵章節使用同目錄下獨立的 <code>configs/daily-guard.json</code>。任一檔案存在時，請先核對對應的遊戲內狀態並完成處理。</li>
-<li>明確本次是「只看預告」還是「實際領取」。「日常任務」使用獨立任務配置，<code>Read Only (No Claim)</code> 預設開啟，不會領取任何東西。</li>
-<li>在遊戲導航的**「日常任務」頁**，左側是六個帶獨立小開關的步驟：城市地產收益、城中漫遊獎勵、偵探行令（紀事與行錄）、階段計劃獎勵、開幕簽到和郵件一鍵領取。前四項預設開啟，兩個實驗性 OCR 步驟預設關閉。拖動每行左側手柄即可改變從上到下的執行順序（也可聚焦手柄後按 ↑ / ↓）。開關和順序立即儲存到任務配置；選中一行可在右側檢視步驟名稱和說明，底部可全選、開始或停止。右側不顯示當前狀態、執行順序、執行選項或安全規則。</li>
-<li>關閉 <code>Read Only (No Claim)</code> 後才會實際領取。只讀模式只允許執行已開啟的城市地產步驟，其餘已開啟步驟會跳過，不會進入對應頁面。只領取、不消費：不會購買等級、解鎖通行證，也不會確認任何購買或選擇彈窗。</li>
+<li>沒有尚未處理的<a href="../estate/#claim-guard">領取守衛</a>：「日常任務」頁的地產步驟使用 <code>configs/estate-guard.json</code>，獎勵章節使用同目錄下獨立的 <code>configs/daily-guard.json</code>，歷練及其獨立入口共用 <code>configs/training-guard.json</code>。任一相關檔案存在時，請先核對該步驟涉及的體力、餘額或獎勵狀態並完成處理。</li>
+<li>明確本次是「只看預告」還是「實際執行」。「日常任務」使用獨立任務配置，<code>Read Only (No Claim)</code> 預設開啟：只核對城市地產預告並跳過歷練、獎勵領取和可選領取步驟，不實際領取獎勵或消耗體力。</li>
+<li>在側欄開啟**「日常任務」頁**，左側是七個帶獨立小開關的步驟：自動歷練、城市地產收益、城中漫遊獎勵、偵探行令（紀事與行錄）、階段計劃獎勵、開幕簽到和郵件一鍵領取。歷練、開幕簽到和郵件這 3 個實驗性步驟預設關閉，地產和三個免費獎勵步驟預設開啟。拖動每行左側手柄即可改變從上到下的執行順序（也可聚焦手柄後按 ↑ / ↓）；預設把關閉的歷練排在第一位。開關和順序立即儲存到任務配置；底部可全選、開始或停止。</li>
+<li>選中普通步驟可檢視名稱和說明。選中或開啟<strong>自動歷練</strong>時，頁面會自動展開該步驟自己的副本分類、具體副本、執行模式、固定輪數、領獎倍率和戰鬥超時設定；它與獨立入口的配置互不影響。要讓這個步驟實際執行，必須關閉 <code>Read Only (No Claim)</code>，開啟歷練開關並選好分類與副本；缺少副本選擇時頁面會說明原因並禁止啟動。</li>
+<li>關閉 <code>Read Only (No Claim)</code> 後才會實際領取獎勵或執行歷練。只讀模式只允許執行已開啟的城市地產步驟，其餘已開啟步驟會跳過，不會進入對應頁面；如果只為歷練開啟了這個頁面而其他可執行步驟均未啟用，也不會啟動。獎勵領取不會購買等級、解鎖通行證或確認任何購買彈窗；歷練不買體力、不選隊伍，但會按設定真實消耗體力並領取歷練獎勵。</li>
 </ul>
 <h2 id="執行流程">執行流程</h2>
 <ol>
 <li>確認遊戲位於主介面，並檢查是否存在未處理的領取守衛。條件不滿足時不會操作遊戲。</li>
-<li>按「日常執行計劃」中從上到下已開啟的步驟執行；關閉的步驟會被跳過，不會進入對應頁面。相鄰的同頁面獎勵步驟會共用一次獎勵執行，例如城中漫遊、偵探行令和階段計劃連續排列時；把可選 OCR 步驟排到它們之間，則會按你選擇的次序分組執行。全部步驟都關閉時不會操作遊戲。</li>
-<li><strong>城市地產收益</strong>（預設開啟）：進入 <strong>城中動向 → 地產 → 城市地產</strong>，讀取普通收益的預告、餘額和冷卻。只讀預覽時直接整理結果；關閉 <code>Read Only (No Claim)</code> 後，才會點選領取並核對餘額變化與冷卻，再回到主介面。只讀模式下關閉此步驟後，其他獎勵步驟也會因只讀而跳過，任務不會顯示為完成。</li>
+<li>按「日常執行計劃」中從上到下已開啟的步驟執行；關閉的步驟會被跳過，不會進入對應頁面。相鄰已開啟的獎勵步驟可共用一次獎勵執行，例如城中漫遊、偵探行令和階段計劃連續排列時；把可選簽到或郵件步驟排到它們之間，則會按你選擇的次序分組執行。全部步驟都關閉時不會操作遊戲。</li>
+<li><strong>自動歷練</strong>（預設關閉，需要選好副本並關閉只讀）：進入 <strong>待辦事項 → 漫遊 → 歷練</strong>，選擇你配置的副本分類和具體副本，並自動選擇最高已解鎖難度。可選按「刷到體力不足」、固定完成次數或配置的領獎倍率執行；到達目標或確認體力不足後停止。每場戰鬥領獎一次計 1 次，單倍或雙倍領取都只算 1 次，因此固定次數可以是任意 1–99 的整數。雙倍領取消耗雙倍體力；選擇雙倍但體力不足時不會降級為單倍，固定次數尚未完成時會如實報告並停止。確認領獎回執並核對下一輪預算後，如果還要繼續，會直接點選結算頁上的「再來一次」進入下一場，不再退出到列表或重新尋路；最後一輪或餘額不足時才退出結算頁。只有重新識別到「再來一次」、隨後確認新的限時戰鬥並再次核驗獎勵才計下一輪；找不到按鈕、頁面有變化或超時都會保留已核對的上一輪迴執並停止，不重複點選「再來一次」。該步驟真實消耗體力並按設定領獎，不會自動選隊、買體力、處理周本搭檔流程或猜測副本；未配置好時頁面不會啟動。</li>
+<li><strong>城市地產收益</strong>（預設開啟）：進入 <strong>城中動向 → 地產 → 城市地產</strong>，讀取普通收益的預告、餘額和冷卻。只讀預覽時直接整理結果；關閉 <code>Read Only (No Claim)</code> 後，才會點選領取並核對餘額變化與冷卻，再回到主介面。只讀模式下關閉此步驟後，其他獎勵和歷練步驟也會因只讀而跳過，任務不會顯示為完成。</li>
 <li><strong>城中漫遊獎勵</strong>（預設開啟）：按 <code>F2</code> 開啟待辦事項並切到「城中漫遊」。逐行領取進度已滿（如 <code>进度3/3</code>）的任務獎勵；再領取 20 / 40 / 60 / 80 / 100 活躍度檔位中帶紅點的禮包，並在 100 檔已領取後停止掃描該區域。只點擊識別為「領取」且帶積分標識的按鈕，「前往」不會被點選。</li>
 <li><strong>偵探行令</strong>（預設開啟）：按 <code>Esc</code> 開啟選單進入。僅當「紀事」或「行錄」標籤頁有紅點時，才點選頁面上的「一鍵收取」，並處理「已獲得」提示或升級提示。</li>
 <li><strong>階段計劃獎勵</strong>（預設開啟）：按 <code>Esc</code> 開啟選單進入，只領取帶紅點的階段獎勵。</li>
 <li><strong>開幕簽到</strong>（實驗性 OCR，預設關閉）：從活動入口開啟「開幕簽到」，只在恰好一張 <code>待领取</code> 卡片、同列恰好一個 <code>领取</code> 按鈕且連續讀數穩定時點選；需要看到「已獲得」提示、卡片狀態改變或在視窗內至少兩幀一致地看到提示後才確認。</li>
-<li><strong>郵件一鍵領取</strong>（實驗性 OCR，預設關閉）：只在連續兩幀確認單一明確的 <code>领取全部</code> / <code>一键领取</code> 且頁面是郵件頁時點選，並通過已獲得提示或領取控制元件消失確認。識別不唯一或頁面不明時停止且不點選。不開啟或讀取單封郵件，也不處理單封附件。</li>
-<li>每個執行組結束都會嘗試按 <code>Esc</code> 回到主介面。只有所有已開啟步驟完成、回到主介面且沒有留下待確認的領取守衛，本次執行才會顯示為完成。</li>
+<li><strong>郵件一鍵領取</strong>（實驗性模板校準，預設關閉）：在已確認的 Esc 選單用信封圖示定位入口，進入郵件頁後按標題與底欄確認頁面，並用按鈕圖案、中心亮度及是否仍有亮起的單封領取標記區分狀態。只有亮起的「領取全部」按鈕能在連續兩幀穩定確認後點擊；灰置按鈕視為已領完，不點選；同分多峰、狀態矛盾或頁面不明時停止。點選後通過已獲得提示或領取控制元件消失確認。不開啟或讀取單封郵件，也不處理單封附件。</li>
+<li>每個執行組結束都會嘗試按 <code>Esc</code> 回到主介面。只有實際執行的全部步驟成功、回到主介面且沒有留下待確認的領取守衛，本次執行才會顯示為完成。</li>
 </ol>
-<p>每個頁面狀態必須連續兩幀識別一致後才會點選；紅點存在但「一鍵收取」按鈕無法確認時會停下，不會盲點。任何章節停住，後面的章節不再執行，任務會嘗試回到主介面並如實報告部分完成或失敗。</p>
+<p>每個頁面狀態必須連續兩幀識別一致後才會點選；紅點存在但「一鍵收取」按鈕無法確認時會停下，不會盲點。任何實際執行的步驟停住，後面的步驟不再執行，任務會嘗試回到主介面並如實報告部分完成或失敗。若通過指令碼呼叫時啟用了歷練但沒有選好副本，這一步只記為不適用並在報告中提示跳過，不會阻斷後面的獨立日常步驟；「日常任務」頁會預先禁止這種啟動，避免把未配置誤當成已完成。</p>
 <p>如果中途切換視窗、暫停或停止任務，或者遊戲畫面不再更新，任務可能提前結束，未完成的結果不會被標記為成功。</p>
 <p>每次傳送輸入前，任務都會以只讀方式確認自己沒有停止、遊戲視窗有效且執行器未暫停；當遊戲實際位於前臺時，還會確認你沒有正按著 <code>Ctrl</code>、<code>Alt</code>、<code>Shift</code>、<code>Win</code> 或滑鼠鍵。無法確認時會拒絕輸入並結束本次執行，不會“再試一次”。每次點選獎勵頁面的「領取」之前，任務會先在 <code>configs/daily-guard.json</code> 寫入待確認記錄；歷練領獎使用 <code>configs/training-guard.json</code>。只有畫面確認到賬或已領取後才清除；點選失敗、超時或讀數不一致時記錄會保留，下次對應模組不會執行，報告將標記為「已阻止」。處理方式與地產領取守衛相同：先核對遊戲內實際獎勵和體力狀態，再手動刪除對應檔案，不要為了繼續執行而直接刪除記錄。</p>
 <h2 id="auto-training">獨立的自動歷練</h2>
-<p>自動歷練是手動任務列表中的獨立任務，<strong>不屬於本頁六個步驟</strong>，也沒有單獨的日常卡片開關。</p>
+<p>自動歷練仍是手動任務列表中的獨立入口，使用自己的配置，<strong>與「日常任務」頁裡的歷練步驟互不替代</strong>。兩者共用歷練執行邏輯和領取守衛，但各自儲存副本選擇、模式與開關；獨立入口不受日常頁開關或 <code>Read Only (No Claim)</code> 影響。</p>
 <ol>
-<li>在任務配置中選擇副本分類，再從二級選項選擇具體副本。切換分類會清空不適用的舊選擇；預設「暫未選擇」不會執行，也不會猜測副本。</li>
-<li>在正常遊戲畫面啟動「自動歷練」。它沒有隻讀模式：選好副本並啟動後會實際執行歷練、消耗體力並領取獎勵。任務會進入對應副本，並自動選擇最高已解鎖難度；不會自動選擇隊伍、購買體力或處理周本搭檔流程。</li>
-<li>預設使用「固定完成輪數」；也可按配置的倍率繼續執行。到達目標或識別到體力不足時停止，無法確認的介面不會盲目繼續點選。</li>
-<li>完成後核對賬單、倍率與獎勵回執，寫入 <code>reports/training</code> 下的獨立報告，不改變日常步驟的階段狀態。</li>
+<li>在獨立任務的配置中選擇副本分類，再從二級選項選擇具體副本。切換分類會清空不適用的舊選擇；預設「暫未選擇」不會執行，也不會猜測副本。日常頁的歷練需在該步驟的設定中單獨選擇：</li>
+<li>確認副本選擇後，在正常遊戲畫面啟動「自動歷練」。它沒有隻讀模式：選好副本並啟動後會實際執行歷練、消耗體力並領取獎勵。任務會進入對應副本，並自動選擇最高已解鎖難度；不會自動選擇隊伍、購買體力或處理周本搭檔流程。</li>
+<li>預設模式為「刷到體力不足」；也可設為「固定完成次數」或按配置的領獎倍率執行。到達目標或識別到體力不足時停止，無法確認的介面不會盲目繼續點選。每場戰鬥領獎一次計 1 次，單倍或雙倍領取都只算 1 次，固定次數可以是任意 1–99 的整數。選擇雙倍時每場消耗雙倍體力，餘額不足支付下一次所選倍率時不會改用單倍；固定次數尚未完成時會如實報告並停止。選擇自動時，體力足夠支付雙倍賬單就用雙倍，否則在夠付單倍時用單倍。還要繼續時，在上一輪獎勵回執確認後直接點選結算頁的「再來一次」，按下一輪計劃重新選擇倍率並核對回執；不會回到副本列表或從頭尋路。結算頁按鈕無法確認或未進入下一場時不會自動重試，也不會把未完成的輪次記為成功。</li>
+<li>完成後核對賬單、倍率與獎勵回執。獨立入口把報告寫入 <code>reports/training</code>；從日常頁執行時，歷練結果隨該次日常報告儲存，不改變其他日常步驟的開關或順序。</li>
 </ol>
-<p>這是實驗性任務，目前只有離線模擬測試證據，尚未在真實遊戲中完成端到端驗證。請先檢視執行日誌和報告，再決定是否用於正式流程。</p>
+<p>戰後接近領獎點時，任務會按領獎標記的紋章位置分段轉動視角並微調方向，距離讀數只作為輔助確認。向前接近時會在每次鬆開 <code>W</code> 後重新識別目標：按住時長分 0.12、0.22、0.36 秒三級，前兩步使用最短檔，目標仍可見時每連續兩步加長一級；出現互動提示立即停止，丟失標記、轉向或頁面變化後回到最短檔。部分視角下距離文字尚未出現或不在畫面內，只要正向紋章同時被窄區域的正向模板確認，仍會正常轉向並前進，不會因為缺少文字而原地空轉。只有寬範圍的側面模板單獨命中、沒有得到正向紋章或距離讀數確認時，才按背後或走過頭處理：立即停止前進並原地轉向重新尋找。前進一步後標記消失時不會繼續盲走，只在原地短暫等待互動提示（約 0.8 秒），提示仍未出現再轉向搜尋。搜尋和總轉向次數都有上限，每一步會寫入「歷練導航」日誌；超過上限仍未出現可互動提示時會停止並報告原因，不會持續向前撞牆或無限空轉。</p>
+<p>這是實驗性任務，目前只有離線模擬測試，尚未在真實遊戲中完成端到端驗證。請先檢視執行日誌和報告，再決定是否用於正式流程。</p>
 <h2 id="執行報告">執行報告</h2>
-<p>每次執行都會在 <code>reports/daily/</code> 中儲存一份記錄，最多保留最近 30 份。報告包含實際執行的 <code>city_estate</code>、<code>daily_rewards</code>（模板獎勵步驟）和 <code>daily_extras</code>（可選 OCR 步驟），以及每個章節的結果（<code>roam</code> / <code>pass</code> / <code>plan</code> / <code>signin</code> / <code>mail</code>）；同一組的步驟按你排定的順序記錄。可選擴充套件章節的結果為 <code>claimed</code>、<code>already_done</code>、<code>waiting</code>、<code>nothing_confirmed</code> 等。報告訊息會列出未開啟步驟和因只讀而跳過的步驟；所有步驟均關閉時不會操作遊戲，也不會生成成功的完成結果。</p>
-<p>獨立的「自動歷練」每次都在 <code>reports/training/</code> 寫入自己的訓練報告，記錄所選副本、模式、目標、已核對輪數與體力、領獎回執以及是否返回主介面。只有嵌入的相容開關被啟用時，日常報告才會包含 <code>auto_training</code> 模組及其訓練報告；普通介面不顯示這個相容開關，獨立的自動歷練也不需要它。</p>
-<p>升級自舊版配置時，如果舊「領取日常獎勵」總開關（<code>Claim Daily Rewards</code>）原本關閉，非地產步驟會遷為關閉；原本開啟時保留各步驟的獨立開關值。遷移完成後，只由六個獨立步驟開關和儲存的順序決定行為；該舊鍵僅保留在配置中用於遷移相容，已從任務設定介面隱藏，也不會再覆蓋獨立開關或讓步驟卡在不可開啟狀態。</p>
+<p>每次執行都會在 <code>reports/daily/</code> 中儲存一份記錄，最多保留最近 30 份。報告包含實際執行的 <code>auto_training</code>（歷練）、<code>city_estate</code>、<code>daily_rewards</code>（模板獎勵步驟）和 <code>daily_extras</code>（可選簽到 OCR 與郵件校準步驟），以及各步驟的結果（<code>training</code>、<code>roam</code> / <code>pass</code> / <code>plan</code> / <code>signin</code> / <code>mail</code>）；同一組的步驟按你排定的順序記錄。可選擴充套件章節的結果為 <code>claimed</code>、<code>already_done</code>、<code>waiting</code>、<code>nothing_confirmed</code> 等；歷練報告記錄所選副本、模式、目標、已核對輪數與體力、領獎回執以及是否返回主介面。報告訊息會列出未開啟、因只讀而跳過或因不適用而跳過的步驟；所有步驟均關閉時不會操作遊戲，也不會生成成功的完成結果。</p>
+<p>獨立的「自動歷練」每次都在 <code>reports/training/</code> 寫入自己的訓練報告。日常報告只有在歷練實際執行併產生結果時才包含 <code>auto_training</code> 模組與訓練報告；僅因開關關閉、只讀或缺少副本選擇而跳過時不會把它列為已完成模組。</p>
+<p>升級自舊版配置時，如果舊「領取日常獎勵」總開關（<code>Claim Daily Rewards</code>）原本關閉，原六步中的非地產步驟會遷為關閉，歷練仍保持獨立的預設關閉開關；原本開啟時保留各步驟的獨立開關值。舊版儲存的完整六步順序會在最前面加入預設關閉的歷練，其他六步的相對順序不變。遷移完成後，只由七個獨立步驟開關和儲存的順序決定行為；舊鍵僅保留在配置中用於遷移相容，已從任務設定介面隱藏，也不會再覆蓋獨立開關或讓步驟卡在不可開啟狀態。</p>
 <table>
 <thead>
 <tr>
@@ -92,11 +95,11 @@
 </tr>
 <tr>
 <td>已阻止</td>
-<td>存在待確認的地產領取守衛或獎勵領取記錄，任務沒有繼續操作</td>
+<td>存在待確認的地產/獎勵/歷練領取守衛；後續步驟會跳過</td>
 </tr>
 </tbody></table>
 <p>報告只用於瞭解任務執行情況，不能代替核對遊戲內餘額。如果報告顯示未完成，或者你無法判斷是否領取成功，請先按<a href="../estate/#claim-guard">領取守衛說明</a>檢查，不要直接重複領取。</p>
-<p>首次使用時建議保持只讀模式，對照遊戲畫面確認預告、餘額等識別結果正確；關閉只讀後，先觀察一次獎勵章節的完整執行報告，再日常使用。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/124b1bd1be5e8bd1728f5e83cbddccf29032b3e4/docs/daily.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月18日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#使用前" style="margin-left:0px">使用前</a><a href="#執行流程" style="margin-left:0px">執行流程</a><a href="#auto-training" style="margin-left:0px">獨立的自動歷練</a><a href="#執行報告" style="margin-left:0px">執行報告</a></nav></aside></main>
+<p>首次使用時建議保持只讀模式，對照遊戲畫面確認預告、餘額等識別結果正確。準備把歷練加入日常時，先單獨選好副本並關閉只讀，觀察一次歷練及後續章節的完整報告，再日常使用；獨立入口沒有隻讀模式，啟動前務必確認配置和體力。</p>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c5b6db846695d7f6c16ecab79b7db67c02ad46b9/docs/daily.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#使用前" style="margin-left:0px">使用前</a><a href="#執行流程" style="margin-left:0px">執行流程</a><a href="#auto-training" style="margin-left:0px">獨立的自動歷練</a><a href="#執行報告" style="margin-left:0px">執行報告</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

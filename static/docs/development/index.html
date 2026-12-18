@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="开发与发布 · 中文 · ok-spa · 简体中文"><meta name="twitter:description" content="本页面向希望运行源码、修改任务、调整模板或发布版本的贡献者。只想使用 ok-spa 请从快速开始开始。 项目使用 — ok-spa 简体中文文档"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta name="twitter:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"开发与发布 · 中文 · ok-spa · 简体中文","description":"本页面向希望运行源码、修改任务、调整模板或发布版本的贡献者。只想使用 ok-spa 请从快速开始开始。 项目使用 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/development/","inLanguage":"zh-CN","dateModified":"2026-12-18T12:44:57+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"开发与发布","item":"https://yibotvt.github.io/docs/development/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"开发与发布 · 中文 · ok-spa · 简体中文","description":"本页面向希望运行源码、修改任务、调整模板或发布版本的贡献者。只想使用 ok-spa 请从快速开始开始。 项目使用 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/development/","inLanguage":"zh-CN","dateModified":"2026-12-19T07:19:16+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"开发与发布","item":"https://yibotvt.github.io/docs/development/"}]}]}</script>
 
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -32,7 +32,7 @@
     </div>
   </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文档目录</h2><nav class="docs-nav" aria-label="文档目录"><a href="../">首页</a><a href="../getting-started/">快速开始</a><a href="../configuration/">设置与配置</a><a href="../tasks/">任务一览</a><a href="../daily/">一键日常</a><a href="../estate/">城市地产收益</a><a href="../coffee/">咖啡工坊</a><a href="../cardgame/">红藤卡牌</a><a href="../faq/">常见问题</a><a href="./" class="active" aria-current="page">开发与发布</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>文档</span></div><div class="markdown-body"><h1 id="开发与发布">开发与发布</h1>
 <p>本页面向希望运行源码、修改任务、调整模板或发布版本的贡献者。只想使用 ok-spa 请从<a href="../getting-started/">快速开始</a>开始。</p>
-<p>项目使用 Python 3.12、ok-script 3（<code>ok-script==3.0.23</code>）和 PySide6 桌面界面，以 AGPL-3.0-or-later 许可开源。</p>
+<p>项目使用 Python 3.12、ok-script 3（<code>ok-script==3.0.27b7</code>）和 PySide6 桌面界面，以 AGPL-3.0-or-later 许可开源。</p>
 <h2 id="项目结构">项目结构</h2>
 <table>
 <thead>
@@ -52,6 +52,22 @@
 <tr>
 <td><code>src/</code></td>
 <td>视觉识别、输入、地产流程、模板分组、更新和诊断等模块</td>
+</tr>
+<tr>
+<td><code>src/run_coordinator.py</code></td>
+<td>运行、焦点暂停与显式停止的协调入口</td>
+</tr>
+<tr>
+<td><code>src/foreground_session.py</code></td>
+<td>咖啡工坊、红藤卡牌共用的前台会话生命周期</td>
+</tr>
+<tr>
+<td><code>src/frame_geometry.py</code></td>
+<td>截图画面的客户区裁切、16:9 校验与参考分辨率换算</td>
+</tr>
+<tr>
+<td><code>src/compat/ok_script/</code></td>
+<td>ok-script / pyappify 兼容适配器的统一安装入口</td>
 </tr>
 <tr>
 <td><code>assets/</code></td>
@@ -78,6 +94,17 @@
 <td>测试、打包、发布和可选上传流程</td>
 </tr>
 </tbody></table>
+<h2 id="架构边界">架构边界</h2>
+<ul>
+<li>运行协调：<code>RunCoordinator</code> 统一持有项目发起的焦点暂停与显式停止决策，<code>FocusPauseController</code> 只保留 Qt 定时器适配，停止热键和启动控制器通过同一协调器协作。ok-script 执行器仍是实际暂停、恢复动作的执行者；手动暂停、MCP 独占等外部状态保持权威，焦点恢复不会覆盖它们。</li>
+<li>前台会话：咖啡工坊和红藤卡牌的会话共用 <code>ForegroundSession</code> 的停止/暂停/焦点检查、抓帧、输入、计时和截图生命周期；玩法适配器只提供退出异常、帧归一化和各自的输入细节。截图画面的客户区裁切、16:9 校验和参考分辨率缩放集中在 <code>src/frame_geometry.py</code>。</li>
+<li>框架兼容：所有 ok-script / pyappify 私有接口适配由 <code>src/compat/ok_script/__init__.py</code> 的 <code>install()</code> 统一安装。<code>main.py</code> 使用 <code>full</code> 模式，<code>main_debug.py</code> 和 <code>web_main.py</code> 使用 <code>minimal</code> 模式；升级 ok-script 前先检查该入口和 <code>tests/TestCompatibilityFacade.py</code>。</li>
+<li>界面补丁自检：任务/设置界面、模板分组工具栏、更新来源按钮和 GitHub 更新地址由 <code>src/ui_polish.py</code>、<code>src/template_groups_ui.py</code>、<code>src/update_source_ui.py</code>、<code>src/update_mirror.py</code> 在运行时 monkeypatch。每个安装入口都会先经过 <code>src/ui_patch_guard.py</code>：只有已安装的 ok-script 版本等于 <code>SUPPORTED_OK_SCRIPT_VERSION</code>，且该功能依赖的上游类、方法和常量全部存在时才替换；版本不符或接口缺失会记录日志并跳过整组补丁，界面回退到 ok-script 原版，不会留下半套补丁。升级 ok-script 时先更新 <code>requirements.txt</code> / <code>pyproject.toml</code> 的固定版本，再核对 <code>ui_patch_guard.py</code> 中的版本与契约，并运行 <code>tests/TestUiPatchGuard.py</code>。</li>
+<li>流程拆分：<code>TrainingFlow</code> 对外的流程方法保持不变，内部将历练导航和战斗循环拆成可单独测试的步骤，回归用例覆盖原有分支和输入释放顺序。</li>
+<li>红藤卡牌：<code>CardGameRunner</code> 保留会话、OCR 与战役流程，并把状态持久化、商店交易、回合出牌分别委托给 <code>src/cardgame/store.py</code>、<code>shop.py</code>、<code>pilot.py</code>；原有 runner 方法名继续作为兼容入口，便于测试和渐进迁移。</li>
+<li>日常任务：<code>src/daily_plan.py</code> 统一保存步骤/执行组元数据及中英文标题、说明，<code>src/training_options.py</code> 统一保存历练默认值、选项和范围；面板只负责渲染。自定义内联双语文案的语言选择集中在 <code>src/ui_text.py</code>。日常页每秒的定时刷新和任务事件刷新只写入实际变化的控件状态；历练设置重载时，只有分类对应的副本列表变化才清空并重建下拉框，避免空闲刷新导致闪烁或打断正在操作的下拉菜单。</li>
+<li>诊断日志：<code>src/diagnostic_log.py</code> 复用单个轮转文件 handler，并在目标变更、重置和进程退出时关闭；写入失败仍不影响任务执行。</li>
+</ul>
 <h2 id="本地运行">本地运行</h2>
 <pre><code class="language-powershell">py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
@@ -97,10 +124,12 @@
 <ul>
 <li>开发、截图、标定和测试以真实 <strong>16:9</strong> 画面为主，首选 2304×1296 采集，同时兼容 1920×1080 等常见分辨率和最低 1280×720 的客户端区域。不要把 16:10 截图拉伸后当作 16:9 样本。</li>
 <li>16:10 模板仅作历史兼容。旧的 16:10 模板在重新拍摄并标定前，按尚未适配 16:9 处理。</li>
-<li>模板页的分组用于整理同一界面的不同外观样本或不同用途的截图，例如同一线索图标的多个变体。分组保存在 <code>ok_templates/template_groups.json</code>，不会修改原始模板图片或 COCO 标注，也不代表任意新截图都能被识别。</li>
+<li>模板页的分组用于整理同一界面的不同外观样本或不同用途的截图，例如同一线索图标的多个变体。分组保存在 <code>ok_templates/template_groups.json</code>，不会修改原始模板图片或 COCO 标注，也不代表任意新截图都能被识别。<code>TemplateGroupBook</code> 维护按不区分大小写的文件名建立的反向索引，查询图片所属分组为常数时间；增删、改名、移动和清理时同步维护该索引。</li>
 <li>修改识别规则后，应分别验证正面样本、外观变体、遮挡、失焦和不匹配画面，确认不会在普通界面上误触发。</li>
-<li>固定截图模板统一走 <code>src/template_vision.py</code>：先按原模板、原阈值做普通彩色匹配，命中即原样返回；仅有未命中时才用灰度高通轮廓响应参与兜底，并只在 0.9～1.1 的轻微缩放范围内搜索。特征模板查询由 <code>RobustFeatureMixin</code> 接入，自定义预处理、掩码、内联模板和非默认匹配方法仍走 ok-script 原流程。咖啡工坊的定位与卡牌点数识别在低分时使用同一兜底，卡牌二进制字形本身不做灰度化。<code>src/battle_vision.py</code> 已有自己的稳健匹配，不改用此流程。新增模板或识别入口时应复用这些适配器，并补充原路径命中、缩放/亮度退化命中与负例测试。</li>
+<li>固定截图模板统一走 <code>src/template_vision.py</code>：先按原模板、原阈值做普通彩色匹配，命中即原样返回；仅有未命中时才用灰度高通轮廓响应参与兜底，并只在 0.9～1.1 的轻微缩放范围内搜索。特征模板查询由 <code>RobustFeatureMixin</code> 接入，自定义预处理、掩码、内联模板和非默认匹配方法仍走 ok-script 原流程。咖啡工坊的定位复用上述灰度兜底。卡牌点数先按原二值字形做原始模板相关匹配，低分时沿用原有的二值差分稳健评分；仍低于接受阈值时，才对原始灰度字形做一次有限的亮度和轻微缩放兜底，只有高分且明显领先第二候选才采信。该兜底不修改模板，也不放宽最终置信度，偏暗、发灰或低对比的手牌仍须通过原有的 <code>rank_conf</code> / <code>suit_conf</code> 校验。<code>src/battle_vision.py</code> 已有自己的稳健匹配，不改用此流程。新增模板或识别入口时应复用这些适配器，并补充原路径命中、缩放/亮度退化命中与负例测试。</li>
 </ul>
+<h3 id="screen-capture-compatibility">Windows 抓屏兼容性</h3>
+<p>ok-spa 启动时会于 ok-script 初始化前检查抓屏能力。在 Windows 10 2004（build 19041）及更新系统上，如果系统提供 ok-script 需要的 WinRT <code>GraphicsCaptureItem</code> 接口，会允许 ok-script 将 WGC（Windows Graphics Capture）视为可用；更旧的系统或接口不可用、激活失败时，沿用 ok-script 原有的可用性判断与抓屏回退，不会修改已安装的 ok-script 文件。实际选中 WGC、BitBlt 还是其他后端仍由 ok-script 决定，能否稳定抓帧也取决于显卡驱动、游戏窗口模式和运行会话；如遇问题时请记录 Windows 版本、窗口模式与日志中的抓屏后端信息。</p>
 <h2 id="检查与测试">检查与测试</h2>
 <pre><code class="language-powershell">.\.venv\Scripts\python.exe run_tests.py
 .\.venv\Scripts\python.exe .agents\skills\ok-script-i18n\scripts\task_i18n_helper.py check --i18n i18n
@@ -114,13 +143,14 @@
 <li>视觉和输入判断应验证画面条件、冷却、释放按键和恢复执行，不要把帧率或固定耗时写进测试假设。</li>
 <li>领取类任务共用的安全机制分为两层：<code>src/input_guard.py</code> 在每次输入前以只读方式检查任务是否已停止、游戏窗口是否有效、执行器是否暂停；当游戏实际位于前台时，还会检查用户是否正按着修饰键或鼠标键。任何一项无法确认都拒绝发送输入；<code>src/action_journal.py</code> 与 <code>src/action_gateway.py</code> 则在点击领取前把意图持久化写入守卫文件，只有画面给出预期回执后才清除，崩溃、超时或读数不确定时会保留记录并阻止下一次领取。城市地产使用 <code>configs/estate-guard.json</code>，「日常任务」页的奖励章节使用同目录下的 <code>configs/daily-guard.json</code>，自动历练的扣费与结算使用同目录下的 <code>configs/training-guard.json</code>。新增领取入口应复用这两层，而不是各自实现重试。</li>
 <li><code>tests/TestSyntheticWindow.py</code> 在离屏 Qt 画布上用代码绘制合成界面，再交给真实识别器读取，用于验证「界面渲染 → 抓图 → 识别」链路而不依赖游戏窗口；合成样本只补充真实截图，不能替代真机验证。<code>tests/TestInputGuard.py</code> 与 <code>tests/TestDailyClaimGuard.py</code> 覆盖用户按键占用、失焦、守卫文件损坏与重复运行等拒绝路径。</li>
+<li>截图隐私逻辑在 <code>src/screenshot_privacy.py</code>：默认开启的 <code>Mask Private Info in Screenshots</code> 开关只控制一个固定区域——按 1920×1080 实机截图标定的左下角 UID 框，用黑色纯色填充，不再提供其他区域选项。它包装 <code>Screenshot.to_pil_image</code> 与 <code>NotificationManager._send</code> 并实时读取全局设置，不修改识别用的原始帧，也不处理模板采集；模板采集需要原始像素，遮挡会破坏模板资产，所以只能在设置说明中提醒用户不要分享未打码模板。不要把遮罩放到识别链路的帧源里，也不要把日志或报告称为已脱敏。<code>tools/diagnose_screenshot.py</code> 的独立遮罩参数也是另一条路径，预设只保留 <code>uid</code>，自定义相对坐标矩形仅供离线诊断使用。<code>tests/TestScreenshotPrivacy.py</code> 覆盖 UID 位置与纯黑填充、旧区域配置被忽略、显式关闭、原图不变和通知遮挡；<code>tests/TestWgcCompat.py</code> 覆盖构建号门槛、接口探测与安装。模板/截图相关测试不依赖真实游戏窗口。</li>
 </ul>
-<h3 id="离线截图诊断">离线截图诊断</h3>
+<h3 id="offline-screenshot-diagnosis">离线截图诊断</h3>
 <p>需要确认某张截图为什么被识别为不可用、或想在不启动游戏的情况下检查界面状态时，可以使用离线诊断工具：</p>
 <pre><code class="language-powershell">.\.venv\Scripts\python.exe tools\diagnose_screenshot.py screenshot.png
-.\.venv\Scripts\python.exe tools\diagnose_screenshot.py shot.png --mask uid --mask chat --mask 0.0,0.0,0.2,0.1 --out reports/screenshot-diagnosis
+.\.venv\Scripts\python.exe tools\diagnose_screenshot.py shot.png --mask uid --mask 0.0,0.0,0.2,0.1 --out reports/screenshot-diagnosis
 </code></pre>
-<p>工具只读取本地图片，不抓屏、不发送输入、不运行 OCR，也不修改原图。它在输出目录（默认 <code>reports/screenshot-diagnosis/&lt;文件名&gt;/</code>，已被 git 忽略）生成打码后的预览图和 JSON 报告；退出码 <code>0</code> 表示画面可用，<code>2</code> 表示不可用或输入无法读取，报告仍会写出。默认对 <code>uid</code> 区域打码，可重复使用 <code>--mask</code> 追加 <code>chat</code>、<code>minimap</code>、<code>topbar</code> 或相对坐标矩形，只有确认图片不含隐私信息时才使用 <code>--no-mask</code>。不要把包含 UID、聊天或昵称的原始截图直接贴到公开 Issue。</p>
+<p>工具只读取本地图片，不抓屏、不发送输入、不运行 OCR，也不修改原图。它在输出目录（默认 <code>reports/screenshot-diagnosis/&lt;文件名&gt;/</code>，已被 git 忽略）生成遮挡后的预览图和 JSON 报告；退出码 <code>0</code> 表示画面可用，<code>2</code> 表示不可用或输入无法读取，报告仍会写出。默认将 <code>uid</code> 区域涂黑，预设只有 <code>uid</code>；离线诊断可重复使用 <code>--mask</code> 追加相对坐标矩形，只有确认图片不含隐私信息时才使用 <code>--no-mask</code>。不要把包含 UID、聊天或昵称的原始截图直接贴到公开 Issue。</p>
 <h2 id="使用-mcp-调试">使用 MCP 调试</h2>
 <p>源码运行默认启用内置 MCP 服务，发布包默认关闭。它只监听 <code>127.0.0.1</code>，每次启动的端口和一次性 bearer token 会写入 <code>logs/mcp/connections/&lt;pid&gt;-&lt;port&gt;.json</code>，端口可在主配置中修改。MCP 能读取画面、执行代码和发送输入，请勿把 token 或连接文件交给不可信的人。</p>
 <p>仓库提供了封装客户端：</p>
@@ -152,19 +182,22 @@
 </code></pre>
 <h2 id="打包-更新与发布">打包、更新与发布</h2>
 <ul>
-<li><code>pyappify.yml</code> 定义 Windows 独立包、随包 Python、图标和 GitHub Releases 更新源。<code>pyappify</code> 是运行时组件，本地没有独立打包 CLI，不支持 <code>python -m pyappify</code>。</li>
+<li><code>pyappify.yml</code> 定义 Windows 独立包、随包 Python、图标以及 GitHub Releases 与 Mirror 酱更新源。<code>pyappify</code> 是运行时组件，本地没有独立打包 CLI，不支持 <code>python -m pyappify</code>。</li>
+<li>自更新安装包必须使用 Git 源构建：<code>pyappify.yml</code> 的每个 profile 都要配置与 <code>update.sources</code> 一致的公开 HTTPS <code>git_url</code>（本仓库为 <code>https://github.com/yiboTvT/ok-spa.git</code>），<code>.github/workflows/build.yml</code> 的打包步骤要保持 <code>use_git_url: true</code>。不要省略 <code>git_url</code> 或设置 <code>use_git_url: false</code>：Action 会改为打包本地单提交快照，删除快照仓库的 <code>origin</code> 并清空 <code>app.json</code> 的 <code>git_url</code>，生成的安装程序只能看到打包时的版本，启动器和软件内更新都会失效。<code>package_update: true</code> 为全量压缩包和新的 HTTP setup 提供基于 <code>pyappify-package.json</code> 的包更新路径，但不能修复从旧 setup 安装的离线 Git 快照。已发布的旧安装器不会自动获得构建配置修复，需手动安装一次修复后的安装包。</li>
 <li>版本号约定：正式版标签用 <code>vX.Y</code>（也兼容三段 <code>vX.Y.Z</code>），例如 <code>v0.15</code>；正式版之后的测试版不换基础版本号，直接追加 <code>betaN</code>，例如 <code>v0.15beta1</code>、<code>v0.15beta2</code>，序号只增不重置。下一次正式版按最后一段递增（<code>v0.15</code> → <code>v0.16</code>）。工作流会把 <code>betaN</code> 标签自动标记为 GitHub Pre-release，默认自动更新只接收正式版；客户端启动时会修正 PyAppify 对测试版的比较与排序，使勾选测试版后能把它识别为基于同号正式版的更新。旧式 <code>v0.1.4-beta.1</code> 只作历史记录保留。</li>
-<li>推送 <code>v*</code> 标签后，<code>.github/workflows/build.yml</code> 会运行测试，并通过 <code>ok-oldking/pyappify-action@master</code> 打包。工作流会发布全量压缩包、安装程序和更新描述等资产，客户端据此自动更新。源码运行不会自动更新。</li>
+<li>推送 <code>v*</code> 标签后，<code>.github/workflows/build.yml</code> 会运行测试，并固定使用 <code>ok-oldking/pyappify-action@b5cdc88a19d855e43e60810f1d93e1638f991323</code>（<code>version: v2.0.1</code>）打包。打包步骤设置 <code>build_setup: true</code>、<code>package_update: true</code>、<code>use_git_url: true</code>，生成原版 Git setup、带 <code>-http-update</code> 的 HTTP setup、全量 ZIP 和更新元数据。HTTP setup 将依赖与更新元数据记录在 <code>pyappify-package.json</code> 中，通过 HTTP 获取依赖和更新，不要求本机安装 Git/pip；两种 setup 使用不同的入口和卸载项，必须安装到独立目录。源码运行不会自动更新。</li>
+<li>打包后、生成增量补丁前，工作流运行 <code>python test_http_setup.py pyappify_dist</code>。脚本确认原版 Git setup 含 Git 仓库与 pip，并检查 HTTP setup 不含 Git 仓库、入口文件与更新源完整、包清单与全量 ZIP 一致、文件哈希匹配；在管理员权限下还会启动安装后的探测入口，核对版本、profile、包更新模式与更新源。若在非管理员环境运行，脚本仍检查包内容，但跳过实际启动探测。</li>
 <li>打包完成后，工作流会运行 <code>tools/build_incremental_updates.py</code>：读取本次全量包内的文件清单，通过 GitHub API 找到最近 10 个可用的旧版本发布，并用范围请求只读取旧全量包内的清单，为每个旧版本生成 <code>*-patch-&lt;新版本&gt;-from-&lt;旧版本&gt;.zip</code>。补丁包只包含新增和修改的文件及 <code>changes.json</code>；如果补丁不会比全量包小，则不为该版本写入补丁。生成的补丁和校验信息会写入更新索引的 <code>deltas</code>，并随 Release 一起发布。</li>
 <li>发布步骤之前，工作流会运行 <code>tools/verify_release.py --dist pyappify_dist --index pyappify_dist/ok-spa-win32-Global-update.json --expect-version &quot;&lt;标签&gt;&quot;</code> 校验真正要上传的产物：更新索引与嵌入清单的版本一致、全量包和每个补丁的大小与 SHA-256 与索引相符、压缩包可读且清单列出的文件内容一致、没有混入 <code>configs/</code>、<code>logs/</code>、<code>reports/</code>、<code>screenshots/</code>、<code>cache/</code>、<code>site/</code> 等本机产物，并且每个补丁确实比全量包小。校验失败会让工作流在该步骤停止，不会发布。也可以用同一命令在本地检查 <code>pyappify_dist/</code> 中的构建结果。</li>
-<li>现有 PyAppify 更新器会优先选择 <code>deltas</code> 中 <code>from</code> 与已安装版本清单一致的补丁包，下载后校验 SHA-256 和基础文件，再替换变更文件；校验失败或没有匹配补丁时自动回退到按需读取或全量下载。旧版本没有补丁条目也能正常更新，因此客户端无需另写一套更新器。<code>GitHub Mirror</code> 同样作用于补丁下载。</li>
+<li>现有 PyAppify 更新器会优先选择 <code>deltas</code> 中 <code>from</code> 与已安装版本清单一致的补丁包，下载后校验 SHA-256 和基础文件，再替换变更文件；校验失败或没有匹配补丁时自动回退到按需读取或全量下载。旧版本没有补丁条目也能正常更新，因此客户端无需另写一套更新器。自定义 GitHub 镜像站同样作用于补丁下载。</li>
 <li>发布前应确认真实版本变更和可下载的 Release 资产，不要伪造版本号或随意创建标签。</li>
-<li>从 GitHub 下载较慢时，用户可在关于页配置 GitHub Mirror；检查版本列表仍会访问 <code>api.github.com</code>。对应设置保存在 <code>configs/update_mirror.json</code>，也可用环境变量 <code>OK_SPA_UPDATE_MIRROR</code> 指定。</li>
-<li>MirrorChyan 发布为可选功能，需要申请资源 ID 并配置 <code>vars.MIRRORCHYAN_RID</code> 与 <code>secrets.MirrorChyanUploadToken</code>。目前尚未开通，未配置时相关上传工作流会自动跳过。</li>
+<li>从 GitHub 下载较慢时，用户可在<strong>关于 → App update</strong>的**自定义GitHub镜像站(可选)**中配置；检查版本列表仍会访问 <code>api.github.com</code>。对应设置保存在 <code>configs/update_mirror.json</code>，也可用环境变量 <code>OK_SPA_UPDATE_MIRROR</code> 指定。<code>src/update_mirror.py</code> 将更新源路由改为自动选择：有 Mirror 酱 CDK 时优先 Mirror 酱，失败后回退 GitHub；没有 CDK 时只走 GitHub，经自定义镜像站（若已配置）或直连。<code>src/update_source_ui.py</code> 将 CDK 输入、保存和购买按钮合入应用更新卡片，不再显示独立更新源栏或手动选择器；无 CDK 时不显示 Mirror 酱所需的提示，也不查询或尝试 Mirror 酱。</li>
+<li>源码运行由 <code>src/dev_update_source.py</code> 接入同一套自动更新源检查体验：仅在 <code>pyappify.is_package_install()</code> 为假时，把发布包的自动路由、Mirror 酱 CDK 校验／保存和版本列表查询适配到源码模式。CDK 保存在 <code>configs/dev_update_source.json</code>，也可用 <code>PYAPPIFY_MIRRORCHYAN_CDK</code> 提供；旧的 <code>PYAPPIFY_UPDATE_SOURCE</code> 与已保存的手动选择不再生效。Mirror 酱版本查询使用与 <code>pyappify.yml</code> 一致的 <code>rid: yiboTvT_ok-spa</code> 和 <code>os: win</code>，不携带 CDK，不占用每日下载次数；查询失败时与发布包一样回退到 GitHub 列表。该适配只绕过 UI 的源码门禁，不伪装成已安装包，也不替换 <code>update_to_version</code>，所以源码升级仍由原有 Git 更新流程执行，不会下载或应用发布包。CDN 的未鉴权发布说明可能只是占位提示；不要提交包含 CDK 的本地配置。</li>
+<li>发布前需在上游仓库配置 Actions Secret <code>MirrorChyanUploadToken</code>。Release 附件上传完成后，构建工作流会触发上传，将推荐给用户的 HTTP setup（<code>win/x64</code>）和全量 ZIP（<code>win</code>，架构留空）同步到 Mirror 酱的 <code>yiboTvT_ok-spa</code>。应用内更新使用 ZIP，补丁和更新索引保留在 GitHub；Release 正文末尾附有带来源标记的 Mirror 酱入口。发布说明由 <code>MirrorChyan/release-note-action</code> 从 Release 正文同步；修改 Release 正文触发 <code>release</code> 的 <code>edited</code> 事件，也可手动触发该工作流，而应用通过未携带 CDK 的版本接口读取说明时可能得到占位内容。</li>
 <li>GitHub 推送受限时，可使用 <code>gh api</code> 或等价的认证方式。不要为此改写提交历史或泄露凭据。</li>
 </ul>
 <h2 id="提交前检查">提交前检查</h2>
 <p>确认 <code>git status</code> 只包含预期的源码、测试、文案和文档修改，不提交运行产物或个人配置。运行 <code>tools/check.py</code> 或上面的三项独立检查，并确认中文和英文用户文档内容一致。许可证全文见 <a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE"><code>LICENSE</code></a>，第三方来源和原始许可见 <a href="https://github.com/yiboTvT/ok-spa/tree/main/third_party"><code>third_party/</code></a>。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/124b1bd1be5e8bd1728f5e83cbddccf29032b3e4/docs/development.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月18日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#项目结构" style="margin-left:0px">项目结构</a><a href="#本地运行" style="margin-left:0px">本地运行</a><a href="#任务与设置" style="margin-left:0px">任务与设置</a><a href="#templates-and-visual-assets" style="margin-left:0px">模板与画面资源</a><a href="#检查与测试" style="margin-left:0px">检查与测试</a><a href="#离线截图诊断" style="margin-left:10px">离线截图诊断</a><a href="#使用-mcp-调试" style="margin-left:0px">使用 MCP 调试</a><a href="#多语言与文档" style="margin-left:0px">多语言与文档</a><a href="#打包-更新与发布" style="margin-left:0px">打包、更新与发布</a><a href="#提交前检查" style="margin-left:0px">提交前检查</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c5b6db846695d7f6c16ecab79b7db67c02ad46b9/docs/development.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月19日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#项目结构" style="margin-left:0px">项目结构</a><a href="#架构边界" style="margin-left:0px">架构边界</a><a href="#本地运行" style="margin-left:0px">本地运行</a><a href="#任务与设置" style="margin-left:0px">任务与设置</a><a href="#templates-and-visual-assets" style="margin-left:0px">模板与画面资源</a><a href="#screen-capture-compatibility" style="margin-left:10px">Windows 抓屏兼容性</a><a href="#检查与测试" style="margin-left:0px">检查与测试</a><a href="#offline-screenshot-diagnosis" style="margin-left:10px">离线截图诊断</a><a href="#使用-mcp-调试" style="margin-left:0px">使用 MCP 调试</a><a href="#多语言与文档" style="margin-left:0px">多语言与文档</a><a href="#打包-更新与发布" style="margin-left:0px">打包、更新与发布</a><a href="#提交前检查" style="margin-left:0px">提交前检查</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../assets/site.js?v=0be4bd0116" defer></script></body></html>

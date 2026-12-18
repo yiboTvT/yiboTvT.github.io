@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="紅藤卡牌 · 中文 · ok-spa · 繁體中文"><meta name="twitter:description" content="「紅藤卡牌」通過識別螢幕上的手牌和當前局面，自動選擇出牌、棄牌和局內商店交易，並處理結算與角色切換。 可從遊戲大世界或主選單 — ok-spa 繁體中文文件"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta name="twitter:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"紅藤卡牌 · 中文 · ok-spa · 繁體中文","description":"「紅藤卡牌」通過識別螢幕上的手牌和當前局面，自動選擇出牌、棄牌和局內商店交易，並處理結算與角色切換。 可從遊戲大世界或主選單 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/cardgame/","inLanguage":"zh-TW","dateModified":"2026-12-18T12:44:57+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"紅藤卡牌","item":"https://yibotvt.github.io/zh-TW/docs/cardgame/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"紅藤卡牌 · 中文 · ok-spa · 繁體中文","description":"「紅藤卡牌」通過識別螢幕上的手牌和當前局面，自動選擇出牌、棄牌和局內商店交易，並處理結算與角色切換。 可從遊戲大世界或主選單 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/cardgame/","inLanguage":"zh-TW","dateModified":"2026-12-19T07:19:16+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"紅藤卡牌","item":"https://yibotvt.github.io/zh-TW/docs/cardgame/"}]}]}</script>
 
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -42,18 +42,22 @@
 </ul>
 <h2 id="自動前往">自動前往</h2>
 <ul>
-<li>在大世界啟動時，任務會按已確認的畫面依次開啟主選單、城中動向、萬能事務，選擇紅藤卡牌，再快速移動、靠近入口；互動提示連續確認後才會按 <code>F</code> 進入。</li>
+<li>在大世界啟動時，任務會按已確認的畫面依次開啟主選單、城中動向、萬能事務，選擇紅藤卡牌，再快速移動、靠近入口：按住 <code>W</code> 的時長分 0.12、0.22、0.36 秒三級，先短按兩步，目標持續可見時每兩步加長一級；每次鬆開後重新識別，確認互動提示即停，目標丟失或執行其他動作會回到最短檔。互動提示連續確認後才會按 <code>F</code> 進入。</li>
 <li>如果啟動時已經位於紅藤卡牌介面，任務會直接開始，不會發送尋路輸入，也不會清空已有進度；由原有的 <code>state.json</code>、<code>character.json</code> 續局邏輯繼續。</li>
 <li>每次點選或按鍵前都會核對當前頁面和下一步是否與已知流程相符。頁面無法識別、互動提示未出現、模板不完整、超過步數或超時、到達後仍無法確認活動介面時，導航會停止並報告原因，不會盲點。</li>
 <li>自動導航不會購買入場次數，也不會改變 <code>Claim Rewards</code> 設定。</li>
 </ul>
 <h2 id="自動處理的內容">自動處理的內容</h2>
 <ul>
-<li><strong>出牌與棄牌</strong>：識別己方手牌的點數、花色和數量，根據當前局面選擇合法的出牌或棄牌。策略使用與上游 v1.0.14 同步的強化評分與多步模擬：抽樣推演後續摸牌，對候選路線做成對比較，在模擬勝率接近時優先保留出牌次數或培養「雙射之冠」「飽和集」；剩餘兩次出牌且無需棄牌時，會尋找能在兩次內直接達到目標分數的組合，而不只看單次最高分。關鍵讀數不確定時會停止，不會憑猜測繼續。</li>
+<li><strong>出牌與棄牌</strong>：識別己方手牌的點數、花色和數量（支援 11/12 張手牌，核對被抬高的選牌位置及當前選中狀態），根據當前局面選擇合法的出牌或棄牌。策略使用與上游 v1.0.14 同步的強化評分與多步模擬：抽樣推演後續摸牌，對候選路線做成對比較，在模擬勝率接近時優先保留出牌次數或培養「雙射之冠」「飽和集」；剩餘兩次出牌且無需棄牌時，會尋找能在兩次內直接達到目標分數的組合，而不只看單次最高分。關鍵讀數不確定時會停止，不會憑猜測繼續；偏暗、發灰或低對比的點數字形會先用原始灰度圖重新核對一次，仍不能可靠確認時不會出牌。</li>
+</ul>
+<p>單次置信度不足會先按短暫畫面波動處理，在累計約 6 秒的讀取視窗內重複核對；只有多次讀取仍不合格才記為一次異常並儲存當時的診斷截圖與各張牌的讀數。隨後重試仍會重新完成整個確認視窗，不會因為上一次未恢復而立即連續失敗。確實無法恢復的手牌仍會按異常上限停止任務，而不是帶著錯誤讀數繼續。</p>
+<ul>
 <li><strong>對局與重試</strong>：出牌後核對目標分數、結算狀態和角色進度；單局失敗時按設定次數重試，並按進度切換角色或難度。</li>
-<li><strong>局內商店</strong>：使用遊戲內獲得的資源進行卡牌交易或重新整理，並核對價格和資源變化。升級「拉格」時優先選擇近期最常使用的兩種牌型，記錄不足時預設關注「成對」「雙發」。不會充值、購買付費資源或補充體力。</li>
+<li><strong>局內商店</strong>：使用遊戲內獲得的資源進行卡牌交易或重新整理，並核對價格和資源變化。每張卡牌或拉格都須由商店名稱與同一條目描述交叉確認（含近形字糾錯），無法確認的條目不購買；更換商品須連續兩次讀到相同的合理餘額。升級「拉格」時優先選擇近期最常使用的兩種牌型，記錄不足時預設關注「成對」「雙發」。不會充值、購買付費資源或補充體力。</li>
 <li><strong>規避特殊選項</strong>：不會選擇「紅藤盡頭」。遇到無法安全繼續的選項、資源不足或補充提示時，會取消並停止。</li>
 </ul>
+<p>任務會以更短的間隔輪詢畫面，並及時採用已確認的變化：選牌後核對實際抬高狀態，出牌或棄牌後核對次數變化或明確的換頁標記，開局、商店下一回合和戰後跳過也只要確認頁面已經切換就會繼續。同一幀的識別結果會複用，點數模板只加載一次，避免反覆讀取同一畫面時重複計算。手牌和餘額仍須連續兩次讀取一致，購買或更換後仍要核對到預期餘額。出牌或棄牌後的確認會持續等待，直到讀到新的次數或明確的新頁面；計分、勝利動畫較慢時不會因暫時讀不到次數就報錯重試或重複點選。只有寬限時間用盡仍無法確認時才安全停止，按鈕或標記暫時看不清、頁面尚未切換時不會把“沒識別到”當作成功。</p>
 <p>任務只通過普通滑鼠和鍵盤操作遊戲介面，不讀取或修改遊戲記憶體和賬號資料；預設傳送真實前臺鍵鼠輸入，執行時應讓遊戲保持在前臺。</p>
 <h2 id="設定">設定</h2>
 <table>
@@ -97,6 +101,6 @@
 <li>自動出牌依據可見畫面和策略評分選擇動作。多步模擬只基於可見資訊和抽樣推演的未知摸牌，並不保證每局獲勝或完成所有角色。</li>
 <li>遊戲更新後，卡面、介面或策略可能需要重新適配。如果任務停在某一步，請檢視停止位置、診斷截圖和日誌後再重試。</li>
 </ul>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/124b1bd1be5e8bd1728f5e83cbddccf29032b3e4/docs/cardgame.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月18日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#開始前" style="margin-left:0px">開始前</a><a href="#自動前往" style="margin-left:0px">自動前往</a><a href="#自動處理的內容" style="margin-left:0px">自動處理的內容</a><a href="#設定" style="margin-left:0px">設定</a><a href="#任務停止的情況" style="margin-left:0px">任務停止的情況</a><a href="#pausing-and-restarting" style="margin-left:0px">暫停與重新開始</a><a href="#使用建議" style="margin-left:0px">使用建議</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c5b6db846695d7f6c16ecab79b7db67c02ad46b9/docs/cardgame.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#開始前" style="margin-left:0px">開始前</a><a href="#自動前往" style="margin-left:0px">自動前往</a><a href="#自動處理的內容" style="margin-left:0px">自動處理的內容</a><a href="#設定" style="margin-left:0px">設定</a><a href="#任務停止的情況" style="margin-left:0px">任務停止的情況</a><a href="#pausing-and-restarting" style="margin-left:0px">暫停與重新開始</a><a href="#使用建議" style="margin-left:0px">使用建議</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

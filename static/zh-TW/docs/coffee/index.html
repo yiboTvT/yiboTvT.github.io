@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="咖啡工坊 · 中文 · ok-spa · 繁體中文"><meta name="twitter:description" content="「咖啡工坊」自動完成咖啡營業：識別顧客需求、製作並交付飲品、處理需要操作的火候或奶泡小遊戲，以及完成結算和獎勵領取。 可從遊 — ok-spa 繁體中文文件"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png"><meta name="twitter:image:alt" content="ok-spa — 白銀之城 · Windows 桌面助手">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"咖啡工坊 · 中文 · ok-spa · 繁體中文","description":"「咖啡工坊」自動完成咖啡營業：識別顧客需求、製作並交付飲品、處理需要操作的火候或奶泡小遊戲，以及完成結算和獎勵領取。 可從遊 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/coffee/","inLanguage":"zh-TW","dateModified":"2026-12-18T12:44:57+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"咖啡工坊","item":"https://yibotvt.github.io/zh-TW/docs/coffee/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"咖啡工坊 · 中文 · ok-spa · 繁體中文","description":"「咖啡工坊」自動完成咖啡營業：識別顧客需求、製作並交付飲品、處理需要操作的火候或奶泡小遊戲，以及完成結算和獎勵領取。 可從遊 — ok-spa 繁體中文文件","url":"https://yibotvt.github.io/zh-TW/docs/coffee/","inLanguage":"zh-TW","dateModified":"2026-12-19T07:19:16+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-tw.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/zh-TW/"},{"@type":"ListItem","position":2,"name":"文件","item":"https://yibotvt.github.io/zh-TW/docs/"},{"@type":"ListItem","position":3,"name":"咖啡工坊","item":"https://yibotvt.github.io/zh-TW/docs/coffee/"}]}]}</script>
 
   <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -42,7 +42,7 @@
 </ul>
 <h2 id="自動前往">自動前往</h2>
 <ul>
-<li>在大世界啟動時，任務會按已確認的畫面依次開啟主選單、城中動向、萬能事務，選擇咖啡工坊，再快速移動、靠近接待處；入口提示連續兩幀確認後才會按 <code>F</code> 進入。</li>
+<li>在大世界啟動時，任務會按已確認的畫面依次開啟主選單、城中動向、萬能事務，選擇咖啡工坊，再快速移動、靠近接待處：按住 <code>W</code> 的時長分 0.12、0.22、0.36 秒三級，先短按兩步，目標持續可見時每兩步加長一級；每次鬆開後重新識別，確認互動提示即停，目標丟失或執行其他動作會回到最短檔。入口提示連續兩幀確認後才會按 <code>F</code> 進入。</li>
 <li>如果啟動時已經位於咖啡工坊營業介面，任務會直接開始，不會發送尋路輸入，也不會重置當前營業狀態。</li>
 <li>每次點選或按鍵前都會核對當前頁面和下一步是否與已知流程相符。頁面無法識別、入口提示未出現、模板不完整、超過步數或超時，或入口連續 3 次按 <code>F</code> 仍無響應時，導航會停止並報告原因，不會盲點。</li>
 <li>自動導航只負責到達入口，不會購買或補充體力，也不會改變 <code>Mode</code> 選擇。</li>
@@ -79,6 +79,7 @@
 <li>識別咖啡工坊選單、顧客訂單、飲品配方、營業進度、結算和獎勵介面。</li>
 <li>按訂單製作並交付飲品；遇到火候、奶泡等需要手動操作的小遊戲時自動完成。</li>
 <li>一輪結束後領取可用獎勵，並按所選模式決定是否繼續營業。</li>
+<li>以更短的主迴圈輪詢和分步穩定間隔跟進選杯、製作、下一輪、開局與獎勵介面，不再在開局點選後固定等待數秒；同一幀內同一個模板只匹配一次，新畫面會立即丟棄舊結果，不會用上一幀的命中代替本幀確認。開局過渡超時、連續無響應或無法確認頁面時仍會停止。</li>
 <li>暫停、停止、遊戲視窗無效、輸入安全檢查失敗或畫面停止更新時，鬆開任務按住的按鍵，例如小遊戲中的長按空格。</li>
 </ul>
 <h2 id="任務停止的情況">任務停止的情況</h2>
@@ -92,6 +93,6 @@
 </ul>
 <p>停止時通常會在 <code>screenshots/</code> 或日誌中留下當時的狀態。請先檢視遊戲實際停在哪一步，再從對應介面重新開始，不要在不明原因時反覆執行。</p>
 <p>首次使用建議保持預設的日常模式，觀察一輪確認識別和設定正確。更換解析度、介面縮放或遊戲語言後可能需要重新適配模板，非 16:9 畫面不在支援範圍內。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/124b1bd1be5e8bd1728f5e83cbddccf29032b3e4/docs/coffee.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月18日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#開始前" style="margin-left:0px">開始前</a><a href="#自動前往" style="margin-left:0px">自動前往</a><a href="#營業模式" style="margin-left:0px">營業模式</a><a href="#自動處理的內容" style="margin-left:0px">自動處理的內容</a><a href="#任務停止的情況" style="margin-left:0px">任務停止的情況</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c5b6db846695d7f6c16ecab79b7db67c02ad46b9/docs/coffee.md"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看來源 ↗</a> · 頁面產生時間: 2026年12月19日</div></article><aside class="docs-toc"><h2>本頁內容</h2><nav class="toc-list"><a href="#開始前" style="margin-left:0px">開始前</a><a href="#自動前往" style="margin-left:0px">自動前往</a><a href="#營業模式" style="margin-left:0px">營業模式</a><a href="#自動處理的內容" style="margin-left:0px">自動處理的內容</a><a href="#任務停止的情況" style="margin-left:0px">任務停止的情況</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../../assets/site.js?v=0be4bd0116" defer></script></body></html>

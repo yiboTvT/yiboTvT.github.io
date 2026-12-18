@@ -7,7 +7,7 @@
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
   <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
   <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="设置与配置 · 中文 · ok-spa · 简体中文"><meta name="twitter:description" content="大部分选项可以直接在 ok-spa 的设置页和任务页修改，无须手动编辑配置文件。修改后的设置会保存在应用目录的 — ok-spa 简体中文文档"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta name="twitter:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"设置与配置 · 中文 · ok-spa · 简体中文","description":"大部分选项可以直接在 ok-spa 的设置页和任务页修改，无须手动编辑配置文件。修改后的设置会保存在应用目录的 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/configuration/","inLanguage":"zh-CN","dateModified":"2026-12-18T12:44:57+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"设置与配置","item":"https://yibotvt.github.io/docs/configuration/"}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"设置与配置 · 中文 · ok-spa · 简体中文","description":"大部分选项可以直接在 ok-spa 的设置页和任务页修改，无须手动编辑配置文件。修改后的设置会保存在应用目录的 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/configuration/","inLanguage":"zh-CN","dateModified":"2026-12-19T07:19:16+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"设置与配置","item":"https://yibotvt.github.io/docs/configuration/"}]}]}</script>
 
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css?v=2ece895ff6">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
@@ -72,6 +72,12 @@
 <li>如果画面长时间没有更新，先检查游戏是否被最小化、被其他窗口完全遮挡，或权限是否正常。</li>
 </ul>
 <p>自动战斗、自动化解和自动闪避还需要在游戏内开启对应辅助设置，详见<a href="../tasks/#combat-assistance">任务一览</a>。</p>
+<h3 id="抓屏异常怎么办">抓屏异常怎么办</h3>
+<p>ok-spa 启动时会自动检查系统支持的抓屏方式，通常不需要手动设置。如果画面长时间不更新或任务无法识别，先确认游戏窗口正常显示、未被最小化或完全遮挡，并检查是否在普通 Windows 桌面会话中运行。反馈问题时请附上 Windows 版本、游戏窗口模式和日志中的抓屏信息。</p>
+<p>抓屏后端的实现与兼容性细节见<a href="../development/#screen-capture-compatibility">开发与发布</a>。</p>
+<h2 id="管理员模式">管理员模式</h2>
+<p>标题栏中部会显示 ok-spa 当前的 Windows 权限状态：绿色「管理员模式」表示已以管理员身份运行，橙色「未以管理员运行」表示只有普通权限，并在状态旁提供「以管理员重启」按钮。</p>
+<p>点击「以管理员重启」后，Windows 会显示用户账户控制（UAC）确认；允许后，ok-spa 会以管理员身份启动新实例并自动关闭原来的窗口。取消授权不会关闭应用，按钮会恢复为可点击状态；如果 Windows 未能启动管理员进程，当前窗口会保留并提示错误代码和处理方法。该操作只重启 ok-spa，不会关闭游戏。</p>
 <h2 id="界面与任务图标">界面与任务图标</h2>
 <p>界面语言选择简体中文时，设置页以及基础选项、游戏启动、应用启动器和通知页的标题、分组、按钮、字段说明与下拉选项都会显示中文。配置键、保存值和日志仍保留英文，已有配置不需要迁移。</p>
 <p>设置页右侧顶部有搜索框。输入一个或多个关键词即可筛选设置区块，多个关键词需同时匹配；搜索会检查标题、字段说明、按钮和下拉选项。没有匹配项时会显示提示，清空搜索后恢复全部内容并回到顶部。</p>
@@ -81,6 +87,15 @@
 <p>任务设置和设置页的分组区块只在内容偏离默认值后显示「重置」按钮；点击后会先说明将丢失的修改并请求确认，避免误触。</p>
 <h2 id="通知渠道">通知渠道</h2>
 <p>通知页按接收渠道分成独立卡片：系统托盘、Bark、Discord、Telegram、企业微信、QQ 机器人、PushPlus、SMTP 邮件，以及不稳定的 QQ / 微信桌面客户端。每个渠道保留自己的总开关，子选项只在启用后显示。分卡只调整展示方式，不会改写配置键，也不会改变各渠道的发送方式。</p>
+<h2 id="screenshot-and-notification-privacy-mask">截图与通知隐私遮罩</h2>
+<p>设置页的 <strong>Screenshot Privacy</strong> 分区控制对外保存或发送的图片。<code>Mask Private Info in Screenshots</code> 默认开启；开启后只将画面左下角的 UID 区域用黑色纯色遮挡，不提供其他遮挡区域选项。遮挡不会改动游戏识别所用的原始画面。</p>
+<ul>
+<li>会遮挡：ok-script 保存的自动截图、点击截图、手动截图、MCP 截图，以及任务通知外发给各渠道的图片副本。设置在下一次保存或发送时生效，无需重启。</li>
+<li>不会遮挡：实时抓屏内存中的识别用原图、模板采集生成的模板图片/标注、运行日志、事件日志、JSON 报告，以及你自己用其他工具另行保存的截图。不要为采集识别模板而关闭隐私保护后，又把未打码的模板或原图发到公开 Issue。</li>
+<li>关闭总开关后，新保存或发送的图片恢复为原图。配置缺失或开关值异常时会保守地回退为开启；若你明确关闭了总开关，则不会自动重新开启。</li>
+<li>离线截图诊断工具使用独立的遮罩参数（默认只将 <code>uid</code> 区域涂黑，也可在命令行追加自定义相对坐标矩形），与这里的全局设置分开，详见<a href="../development/#offline-screenshot-diagnosis">开发文档</a>。</li>
+</ul>
+<p>UID 遮挡框按 16:9 实机截图标定，只覆盖左下角 UID 文本及其少量边距；分辨率异常、自定义布局或经过裁剪的图片仍可能包含其他隐私信息。公开发布任何截图、日志或报告前，请先人工检查，不要只依赖自动遮挡。</p>
 <h2 id="模板管理与分组">模板管理与分组</h2>
 <p>模板页可以按界面用途整理截图，上方的分组栏用于管理多个样本：</p>
 <ul>
@@ -91,9 +106,12 @@
 </ul>
 <p>分组筛选与新建、重命名、删除、移动按钮位于页面标题所在的同一行。四个管理动作用图标按钮呈现，悬停可查看名称与用途；窗口变窄时搜索框会先收缩，为分组控件留出空间。模板搜索可以与当前分组筛选一起使用，方便从多个相似样本中查找目标。模板和分组保存在 <code>ok_templates/</code> 中。</p>
 <h2 id="版本更新">版本更新</h2>
-<p>在<strong>关于 → App update</strong>中可以检查并下载新版本。只有独立发布包支持应用内自动更新，从源码运行时不会自我更新。</p>
+<p>从 Releases 安装时，推荐使用文件名带 <code>-http-update</code> 的 setup 安装版。它通过 HTTP 获取运行依赖与包更新，不要求本机安装 Git；原有的 setup 安装版仍使用 Git 源。两种安装版使用不同的入口和卸载项，请分别安装到独立目录，不要相互覆盖；全量 ZIP 仍是便携包。源码运行不应用这些包更新。</p>
+<p>在<strong>关于 → App update</strong>中可以检查并下载新版本，Mirror 酱 CDK 输入、保存和购买按钮以及**自定义GitHub镜像站(可选)**都合并在这一栏，不再单独列出更新源。更新源自动选择：已保存 Mirror 酱 CDK（或通过环境变量提供）时优先走 Mirror 酱，失败时回退到 GitHub；没有 CDK 时直接走 GitHub，不尝试 Mirror 酱。只有独立发布包支持下载并应用发布包；从源码运行时不会自我更新。</p>
+<p>源码运行的<strong>关于 → App update</strong>也提供与发布包一致的自动更新源、Mirror 酱 CDK 校验和版本检查，方便开发时复现用户问题。这里只同步检查与设置能力：实际升级仍走源码的 Git 更新流程，不会下载或应用发布包 ZIP。源码运行把 CDK 单独保存在 <code>configs/dev_update_source.json</code>，不回写发布包配置，也支持 <code>PYAPPIFY_MIRRORCHYAN_CDK</code> 环境变量；旧的 <code>PYAPPIFY_UPDATE_SOURCE</code> 和已保存的手动更新源选择不再生效。CDK 仅供本机校验与下载使用，请勿提交或分享该文件。</p>
+<p>无论当前走哪条更新路线，CDK 输入框、保存和购买按钮都会显示，方便随时填写或更换。更新源由是否存在 CDK 自动决定，不需要手动切换。</p>
 <p>当发布页提供与当前版本匹配的增量补丁时，应用会优先下载补丁包，只替换新增或变更的文件，并自动清理旧版本已移除的文件；用户配置和日志不受影响。没有匹配补丁、补丁校验失败或补丁不比全量包小时，会自动回退到按需读取或全量更新。</p>
-<p>如果从 GitHub 下载较慢，可以在 <strong>GitHub Mirror</strong> 中填写镜像前缀，例如 <code>https://gh-proxy.com/</code>，或填写包含 <code>{url}</code> 占位符的完整地址模板；留空则直接连接 GitHub。镜像只用于下载更新文件，检查版本仍会访问 <code>api.github.com</code>。请只使用可信的镜像地址。</p>
+<p>如果从 GitHub 下载较慢，可以在 <strong>自定义GitHub镜像站(可选)</strong> 中填写镜像前缀，例如 <code>https://gh-proxy.com/</code>，或填写包含 <code>{url}</code> 占位符的完整地址模板；留空则直接连接 GitHub。没有 CDK 时走 GitHub 更新，有自定义镜像站则经该站下载，否则直连 GitHub；有 CDK 时优先走 Mirror 酱，失败后回退到这条 GitHub 路线。镜像只影响 GitHub 下载，不用于 Mirror 酱。GitHub 版本检查仍会访问 <code>api.github.com</code>，请只使用可信的镜像地址。已有 CDK、选择 Mirror 酱时，检查版本使用不带 CDK 的接口，不会占用 CDK 的每日下载次数；发布说明以 Mirror 酱返回的内容为准，该接口可能只返回占位提示。</p>
 <h2 id="本地数据">本地数据</h2>
 <table>
 <thead>
@@ -112,7 +130,7 @@
 </tr>
 <tr>
 <td><code>reports/daily/</code></td>
-<td>「日常任务」页的运行报告，保留最近 30 份</td>
+<td>「日常任务」页的运行报告（启用并实际执行历练时包含该步结果），保留最近 30 份</td>
 </tr>
 <tr>
 <td><code>reports/training/</code></td>
@@ -128,6 +146,6 @@
 </tr>
 </tbody></table>
 <p><code>configs/estate-guard.json</code> 用于防止城市地产收益在结果未确认时重复领取，<code>configs/daily-guard.json</code> 保护奖励和可选 OCR 领取，<code>configs/training-guard.json</code> 保护历练扣费与领奖；处理方法见<a href="../estate/#claim-guard">领取守卫</a>。<code>configs/cardgame/</code> 保存红藤卡牌的任务进度，需要重新开始时请阅读<a href="../cardgame/#pausing-and-restarting">暂停与重新开始</a>。</p>
-</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/124b1bd1be5e8bd1728f5e83cbddccf29032b3e4/docs/configuration.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月18日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#快捷键" style="margin-left:0px">快捷键</a><a href="#game-launch-and-path" style="margin-left:0px">游戏启动与路径</a><a href="#game-path" style="margin-left:10px">Game Path</a><a href="#启动游戏" style="margin-left:10px">启动游戏</a><a href="#窗口就绪后自动恢复" style="margin-left:10px">窗口就绪后自动恢复</a><a href="#画面与输入" style="margin-left:0px">画面与输入</a><a href="#分辨率与比例" style="margin-left:10px">分辨率与比例</a><a href="#前台运行与键鼠操作" style="margin-left:10px">前台运行与键鼠操作</a><a href="#界面与任务图标" style="margin-left:0px">界面与任务图标</a><a href="#通知渠道" style="margin-left:0px">通知渠道</a><a href="#模板管理与分组" style="margin-left:0px">模板管理与分组</a><a href="#版本更新" style="margin-left:0px">版本更新</a><a href="#本地数据" style="margin-left:0px">本地数据</a></nav></aside></main>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/c5b6db846695d7f6c16ecab79b7db67c02ad46b9/docs/configuration.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月19日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#快捷键" style="margin-left:0px">快捷键</a><a href="#game-launch-and-path" style="margin-left:0px">游戏启动与路径</a><a href="#game-path" style="margin-left:10px">Game Path</a><a href="#启动游戏" style="margin-left:10px">启动游戏</a><a href="#窗口就绪后自动恢复" style="margin-left:10px">窗口就绪后自动恢复</a><a href="#画面与输入" style="margin-left:0px">画面与输入</a><a href="#分辨率与比例" style="margin-left:10px">分辨率与比例</a><a href="#前台运行与键鼠操作" style="margin-left:10px">前台运行与键鼠操作</a><a href="#抓屏异常怎么办" style="margin-left:10px">抓屏异常怎么办</a><a href="#管理员模式" style="margin-left:0px">管理员模式</a><a href="#界面与任务图标" style="margin-left:0px">界面与任务图标</a><a href="#通知渠道" style="margin-left:0px">通知渠道</a><a href="#screenshot-and-notification-privacy-mask" style="margin-left:0px">截图与通知隐私遮罩</a><a href="#模板管理与分组" style="margin-left:0px">模板管理与分组</a><a href="#版本更新" style="margin-left:0px">版本更新</a><a href="#本地数据" style="margin-left:0px">本地数据</a></nav></aside></main>
   <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
   <script src="../../assets/site.js?v=0be4bd0116" defer></script></body></html>
