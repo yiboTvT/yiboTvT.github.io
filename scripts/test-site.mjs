@@ -15,7 +15,7 @@ const REPO = 'https://github.com/yiboTvT/ok-spa';
 const LICENSE = `${REPO}/blob/main/LICENSE`;
 const LOCALES = ['zh-CN', 'en', 'zh-TW'];
 const LABELS = { 'zh-CN': '简体中文', en: 'English', 'zh-TW': '繁體中文' };
-const DOC_SLUGS = ['', 'getting-started', 'configuration', 'tasks', 'daily', 'estate', 'coffee', 'cardgame', 'development', 'faq'];
+const DOC_SLUGS = ['', 'getting-started', 'configuration', 'tasks', 'daily', 'estate', 'coffee', 'cardgame', 'redeem', 'development', 'faq'];
 const prefix = locale => (locale === 'zh-CN' ? '' : `${locale}/`);
 const landingRel = locale => `${prefix(locale)}index.html`;
 const landingUrl = locale => `${BASE}/${prefix(locale)}`;
