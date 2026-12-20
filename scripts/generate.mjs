@@ -1573,6 +1573,7 @@ async function generateProject(project) {
   const meta = await githubMetadata(project, project.state);
   project.state.meta = meta;
   await saveShareImages(project);
+  const docsPages = {};
   for (const locale of project.locales) {
     const sourceLocale = locale.generatedFrom ? project.locales.find(item => item.code === locale.generatedFrom) : locale;
     const faq = await faqFromMarkdown(project, locale);
@@ -1591,12 +1592,13 @@ async function generateProject(project) {
     }
     const indexFile = path.resolve(project.state.repoDir, sourceLocale.source, sourceLocale.index);
     pageData.sort((a, b) => a.file === indexFile ? -1 : b.file === indexFile ? 1 : 0);
+    docsPages[locale.code] = pageData.map(page => page.url);
     for (const page of pageData) {
       const html = await docsPage(project, locale, page, pageData);
       const file = outputPathFromUrl(project, page.url); await fs.mkdir(path.dirname(file), { recursive: true }); await fs.writeFile(file, html);
     }
   }
-  return { id: project.id, commit: project.state.commit, updated: project.state.updated, locales: project.locales.map(locale => locale.code), sponsorUrl: project.state.sponsorUrl, meta };
+  return { id: project.id, commit: project.state.commit, updated: project.state.updated, locales: project.locales.map(locale => locale.code), docsPages, sponsorUrl: project.state.sponsorUrl, meta };
 }
 
 async function writeSharedAssets() {

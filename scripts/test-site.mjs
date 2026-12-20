@@ -15,12 +15,33 @@ const REPO = 'https://github.com/yiboTvT/ok-spa';
 const LICENSE = `${REPO}/blob/main/LICENSE`;
 const LOCALES = ['zh-CN', 'en', 'zh-TW'];
 const LABELS = { 'zh-CN': '简体中文', en: 'English', 'zh-TW': '繁體中文' };
-const DOC_SLUGS = ['', 'getting-started', 'configuration', 'tasks', 'daily', 'estate', 'coffee', 'cardgame', 'redeem', 'development', 'faq'];
 const prefix = locale => (locale === 'zh-CN' ? '' : `${locale}/`);
 const landingRel = locale => `${prefix(locale)}index.html`;
 const landingUrl = locale => `${BASE}/${prefix(locale)}`;
 const docsRel = (locale, slug) => `${prefix(locale)}docs/${slug ? `${slug}/` : ''}index.html`;
 const docsUrl = (locale, slug) => `${BASE}/${prefix(locale)}docs/${slug ? `${slug}/` : ''}`;
+const docsSlugsFor = locale => {
+  const root = `/${prefix(locale)}docs/`;
+  const routes = projectEntry.docsPages?.[locale];
+  if (!Array.isArray(routes) || routes.length === 0) {
+    fail(`Manifest is missing documentation routes for ${locale}.`);
+    return [];
+  }
+  const slugs = routes.map(route => {
+    if (typeof route !== 'string' || !route.startsWith(root) || !route.endsWith('/')) {
+      fail(`Manifest has an invalid ${locale} documentation route: ${route}`);
+      return null;
+    }
+    const slug = route.slice(root.length, -1);
+    if (slug && !slug.split('/').every(part => /^[a-z0-9][a-z0-9-]*$/i.test(part))) {
+      fail(`Manifest has an invalid ${locale} documentation slug: ${slug}`);
+      return null;
+    }
+    return slug;
+  });
+  if (new Set(slugs).size !== slugs.length) fail(`Manifest has duplicate ${locale} documentation routes.`);
+  return slugs.filter(slug => slug !== null);
+};
 
 async function walk(dir) {
   const files = [];
@@ -49,6 +70,7 @@ if (site.url !== BASE || site.defaultLocale !== 'zh-CN') fail('The site must be 
 if (relatedProjects?.length) fail('relatedProjects must be empty for the single-project site.');
 if (manifest.projects.length !== 1 || manifest.projects[0].id !== 'ok-spa') fail('The generated manifest must describe exactly one project.');
 const projectEntry = manifest.projects[0];
+const DOC_SLUGS_BY_LOCALE = Object.fromEntries(LOCALES.map(locale => [locale, docsSlugsFor(locale)]));
 if (!LOCALES.every(code => projectEntry.locales.includes(code))) fail('Manifest locales must include zh-CN, en and the automatic zh-TW translation.');
 const meta = projectEntry.meta;
 if (!/^v?\d/.test(meta.release || '')) fail('Manifest release version is missing.');
@@ -59,14 +81,14 @@ if (!setup || !setup.browser_download_url.startsWith(`${REPO}/releases/download/
 const required = ['favicon.ico', 'assets/site.css', 'assets/site.js', 'assets/github-mark.svg', 'assets/qq.svg', 'assets/favicon.svg', 'assets/social/ok-spa.jpg', 'sitemap.xml', 'robots.txt', '.nojekyll'];
 for (const locale of LOCALES) {
   required.push(landingRel(locale), `assets/social/ok-spa-${locale.toLowerCase()}.png`);
-  for (const slug of DOC_SLUGS) required.push(docsRel(locale, slug));
+  for (const slug of DOC_SLUGS_BY_LOCALE[locale]) required.push(docsRel(locale, slug));
 }
 for (const rel of required) await fs.access(path.join(root, rel)).catch(() => fail(`Missing required output: ${rel}`));
 
 // ---- generic page checks ----------------------------------------------------------
 const files = await walk(root);
 const htmlFiles = files.filter(file => file.endsWith('.html'));
-const expectedPages = LOCALES.length * (1 + DOC_SLUGS.length);
+const expectedPages = LOCALES.length + Object.values(DOC_SLUGS_BY_LOCALE).reduce((count, slugs) => count + slugs.length, 0);
 if (htmlFiles.length !== expectedPages) fail(`Expected ${expectedPages} HTML pages, found ${htmlFiles.length}.`);
 const socialSizes = {};
 for (const locale of LOCALES) {
@@ -253,12 +275,12 @@ for (const locale of LOCALES) {
     for (const other of LOCALES) {
       if (!index.includes(`<link rel="alternate" hreflang="${other}" href="${docsUrl(other, '')}">`)) fail(`${locale} docs index: missing hreflang ${other}`);
     }
-    for (const slug of DOC_SLUGS.filter(Boolean)) {
+    for (const slug of DOC_SLUGS_BY_LOCALE[locale].filter(Boolean)) {
       if (!index.includes(`href="./${slug}/"`)) fail(`${locale} docs index: missing navigation link ./${slug}/`);
     }
     if (!index.includes('href="./getting-started/"') || !index.includes('href="./tasks/"')) fail(`${locale} docs index: missing task-oriented entry links`);
   }
-  for (const slug of DOC_SLUGS) {
+  for (const slug of DOC_SLUGS_BY_LOCALE[locale]) {
     const rel = docsRel(locale, slug);
     const html = cache.get(rel);
     if (!html) continue;
@@ -288,7 +310,7 @@ const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => m
 const expectedUrls = [];
 for (const locale of LOCALES) {
   expectedUrls.push(landingUrl(locale));
-  for (const slug of DOC_SLUGS) expectedUrls.push(docsUrl(locale, slug));
+  for (const slug of DOC_SLUGS_BY_LOCALE[locale]) expectedUrls.push(docsUrl(locale, slug));
 }
 for (const url of expectedUrls) if (!sitemapUrls.includes(url)) fail(`Sitemap is missing ${url}`);
 if (sitemapUrls.length !== expectedUrls.length) fail(`Sitemap should list ${expectedUrls.length} URLs, found ${sitemapUrls.length}.`);

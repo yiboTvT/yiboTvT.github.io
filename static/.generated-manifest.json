@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T05:20:55.711Z",
+  "generatedAt": "2026-12-20T05:24:31.571Z",
   "projects": [
     {
       "id": "ok-spa",
@@ -10,6 +10,47 @@
         "en",
         "zh-TW"
       ],
+      "docsPages": {
+        "zh-CN": [
+          "/docs/",
+          "/docs/getting-started/",
+          "/docs/configuration/",
+          "/docs/tasks/",
+          "/docs/daily/",
+          "/docs/estate/",
+          "/docs/coffee/",
+          "/docs/cardgame/",
+          "/docs/redeem/",
+          "/docs/faq/",
+          "/docs/development/"
+        ],
+        "en": [
+          "/en/docs/",
+          "/en/docs/getting-started/",
+          "/en/docs/configuration/",
+          "/en/docs/tasks/",
+          "/en/docs/daily/",
+          "/en/docs/estate/",
+          "/en/docs/coffee/",
+          "/en/docs/cardgame/",
+          "/en/docs/redeem/",
+          "/en/docs/faq/",
+          "/en/docs/development/"
+        ],
+        "zh-TW": [
+          "/zh-TW/docs/",
+          "/zh-TW/docs/getting-started/",
+          "/zh-TW/docs/configuration/",
+          "/zh-TW/docs/tasks/",
+          "/zh-TW/docs/daily/",
+          "/zh-TW/docs/estate/",
+          "/zh-TW/docs/coffee/",
+          "/zh-TW/docs/cardgame/",
+          "/zh-TW/docs/redeem/",
+          "/zh-TW/docs/faq/",
+          "/zh-TW/docs/development/"
+        ]
+      },
       "meta": {
         "stars": 27,
         "forks": 4,
