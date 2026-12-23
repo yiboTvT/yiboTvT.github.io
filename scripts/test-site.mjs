@@ -2,6 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { extractCommunity, isDeveloperGroup, mergeCommunityLinks } from './community.mjs';
 
 // Validates the single-project ok-spa site published at https://yibotvt.github.io/.
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'static');
@@ -180,9 +181,10 @@ for (const file of htmlFiles) {
   }
 
   // Upstream credits in a documentation article are legitimate. Old project IDs
-  // must not leak into the generated site chrome, titles, or landing pages.
+  // and external launcher names must not leak into the generated site chrome,
+  // titles, or landing pages; documentation articles may name a supported launcher.
   const shell = html.replace(/<article\b[\s\S]*?<\/article>/i, '');
-  const attributionAllowed = new Set(['old Els00Qan repository', 'old ok-sp project id']);
+  const attributionAllowed = new Set(['old Els00Qan repository', 'old ok-sp project id', 'ok-manager']);
   for (const [name, pattern] of forbidden) if (pattern.test(attributionAllowed.has(name) ? shell : html)) fail(`${rel}: contains leftover ${name}`);
 
   for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -347,6 +349,22 @@ if (!/GITHUB_TOKEN:\s*\$\{\{\s*github\.token\s*\}\}/.test(workflow) || !/npm tes
 if (!/pages:\s*write/.test(workflow) || !/id-token:\s*write/.test(workflow)) fail('Workflow is missing GitHub Pages permissions.');
 if (!/TARGET_REPO_ISSUES_TOKEN is not configured; skipping/.test(workflow)) fail('Workflow must skip cross-repository issue reporting when its optional token is missing.');
 
+// ---- community classification --------------------------------------------------------
+// Maintainer invitations in README ("QQ 开发群 …") must never render as user QQ invites.
+const discoveryCases = [
+  ['**招募共同维护者：** 请通过 [QQ 开发群 1140933253](https://qm.qq.com/q/y2ywxNbINq) 联系我们。', '1140933253'],
+  ['參與維護請聯繫 [QQ 開發群 1140933253](https://qm.qq.com/q/y2ywxNbINq)。', '1140933253'],
+  ['Join the [QQ developer group 1140933253](https://qm.qq.com/q/y2ywxNbINq).', '1140933253'],
+  ['开发者 QQ 群：1140933253', '1140933253'],
+];
+for (const [markdown, number] of discoveryCases) {
+  const link = extractCommunity(markdown).find(item => item.type === 'qq' && item.value === number);
+  if (!isDeveloperGroup(link)) fail(`Maintainer QQ group was not classified as a developer group: ${markdown}`);
+}
+const userQQ = { type: 'qq', value: '230128311', url: 'https://qm.qq.com/q/gkZUCKG3x6' };
+const merged = mergeCommunityLinks([userQQ], extractCommunity(discoveryCases[0][0]));
+if (!merged.some(link => link.value === '230128311' && !isDeveloperGroup(link) && link.url === userQQ.url) || !merged.some(link => link.value === '1140933253' && isDeveloperGroup(link))) fail('Merging a discovered maintainer group changed the configured user QQ invite.');
+if (!extractCommunity('加入 [QQ 群 230128311](https://qm.qq.com/q/gkZUCKG3x6)').some(link => link.value === '230128311' && !isDeveloperGroup(link))) fail('A user QQ group was misclassified as a developer group.');
 if (failures.length) {
   console.error([...new Set(failures)].slice(0, 60).join('\n'));
   process.exit(1);

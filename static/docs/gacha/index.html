@@ -1,0 +1,161 @@
+<!doctype html><html lang="zh-CN" data-theme="light" itemscope itemtype="https://schema.org/WebPage"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark">
+  <title>抽卡分析 · 中文 · ok-spa · 简体中文</title><meta name="description" content="侧栏「抽卡分析」是一个独立的本地统计页，不是 ok-script 自动任务：它不会启动游戏、发送键鼠或改变游戏状态。页面可读 — ok-spa 简体中文文档"><meta name="keywords" content="ok-spa, okspa, GitHub, yiboTvT/ok-spa, yiboTvT, 白银之城, Windows 桌面助手, 游戏自动化, 电脑视觉, 计算机视觉, 开源软件, Windows 自动化, documentation, 文档"><meta name="author" content="yiboTvT">
+  <meta itemprop="name" content="抽卡分析 · 中文 · ok-spa · 简体中文"><meta itemprop="image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><link rel="image_src" href="https://yibotvt.github.io/assets/social/ok-spa.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta name="googlebot" content="index,follow"><link rel="canonical" href="https://yibotvt.github.io/docs/gacha/">
+  <meta property="og:type" content="article"><meta property="og:site_name" content="ok-spa"><meta property="og:locale" content="zh_CN"><meta property="og:locale:alternate" content="en"><meta property="og:locale:alternate" content="zh_TW"><meta property="og:title" content="抽卡分析 · 中文 · ok-spa · 简体中文"><meta property="og:description" content="侧栏「抽卡分析」是一个独立的本地统计页，不是 ok-script 自动任务：它不会启动游戏、发送键鼠或改变游戏状态。页面可读 — ok-spa 简体中文文档" itemprop="description"><meta property="og:url" content="https://yibotvt.github.io/docs/gacha/">
+  <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="320"><meta property="og:image:height" content="320"><meta property="og:image:alt" content="ok-spa">
+  <meta property="og:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="抽卡分析 · 中文 · ok-spa · 简体中文"><meta name="twitter:description" content="侧栏「抽卡分析」是一个独立的本地统计页，不是 ok-script 自动任务：它不会启动游戏、发送键鼠或改变游戏状态。页面可读 — ok-spa 简体中文文档"><meta name="twitter:image" content="https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png"><meta name="twitter:image:alt" content="ok-spa — 白银之城 · Windows 桌面助手">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"抽卡分析 · 中文 · ok-spa · 简体中文","description":"侧栏「抽卡分析」是一个独立的本地统计页，不是 ok-script 自动任务：它不会启动游戏、发送键鼠或改变游戏状态。页面可读 — ok-spa 简体中文文档","url":"https://yibotvt.github.io/docs/gacha/","inLanguage":"zh-CN","dateModified":"2026-12-24T02:01:19+08:00","image":"https://yibotvt.github.io/assets/social/ok-spa-zh-cn.png","author":{"@type":"Organization","name":"ok-spa","url":"https://github.com/yiboTvT/ok-spa"},"isPartOf":{"@type":"WebSite","name":"ok-spa","url":"https://yibotvt.github.io"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ok-spa","item":"https://yibotvt.github.io/"},{"@type":"ListItem","position":2,"name":"文档","item":"https://yibotvt.github.io/docs/"},{"@type":"ListItem","position":3,"name":"抽卡分析","item":"https://yibotvt.github.io/docs/gacha/"}]}]}</script>
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css?v=2ece895ff6">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('ok-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
+  </head><body><a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header"><nav class="container nav" aria-label="Primary">
+    <div class="custom-dropdown project-switcher" data-dropdown>
+    <button class="dropdown-trigger project-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false"><span class="dropdown-current-icon"><img src="https://yibotvt.github.io/assets/social/ok-spa.jpg" srcset="../../assets/project-icons/ok-spa.webp 1x" alt="" width="27" height="27" decoding="async"></span><span>ok-spa</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu project-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option" role="menuitem" href="../../" aria-current="page"><span class="dropdown-option-icon"><img src="../../assets/project-icons/ok-spa.webp" alt="" width="27" height="27" loading="lazy" decoding="async"></span><span>ok-spa</span></a></div>
+  </div>
+    <div class="nav-links" data-nav-links>
+      <a href="../" aria-current="page">文档</a>
+      
+      <a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a>
+    </div>
+    <div class="nav-actions">
+      <div class="custom-dropdown language-dropdown" data-dropdown>
+    <button class="dropdown-trigger language-trigger" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="Language"><span class="language-symbol" aria-hidden="true">文</span><span>简体中文</span><span class="dropdown-arrow" aria-hidden="true">⌄</span></button>
+    <div class="dropdown-menu language-menu" data-dropdown-menu role="menu" hidden><a class="dropdown-option language-option" role="menuitem" href="../" data-language-code="zh-CN" aria-current="page"><span class="language-code">zh-CN</span><span>简体中文</span></a><a class="dropdown-option language-option" role="menuitem" href="../../en/docs/" data-language-code="en"><span class="language-code">en</span><span>English</span></a><a class="dropdown-option language-option" role="menuitem" href="../../zh-TW/docs/" data-language-code="zh-TW"><span class="language-code">zh-TW</span><span>繁體中文</span></a></div>
+  </div>
+      <button class="icon-button" type="button" data-theme-toggle aria-label="切换明暗模式" title="切换明暗模式">◐</button>
+      <button class="icon-button menu-button" type="button" data-menu aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </nav></header><main id="main" class="docs-layout"><aside class="docs-sidebar"><h2>文档目录</h2><nav class="docs-nav" aria-label="文档目录"><a href="../">首页</a><a href="../getting-started/">快速开始</a><a href="../configuration/">设置与配置</a><a href="../tasks/">任务一览</a><a href="../daily/">一键日常</a><a href="../estate/">城市地产收益</a><a href="../coffee/">咖啡工坊</a><a href="../cardgame/">红藤卡牌</a><a href="../hotel/">希尔伯特旅馆</a><a href="../redeem/">自动兑换兑换码</a><a href="./" class="active" aria-current="page">抽卡分析</a><a href="../accounts/">多账号（可选）</a><a href="../faq/">常见问题</a><a href="../development/">开发与发布</a></nav></aside><article class="docs-main"><div class="breadcrumb"><a href="../../">ok-spa</a><span>/</span><span>文档</span></div><div class="markdown-body"><h1 id="抽卡分析">抽卡分析</h1>
+<p>侧栏「抽卡分析」是一个独立的本地统计页，不是 ok-script 自动任务：它不会启动游戏、发送键鼠或改变游戏状态。页面可读取国服官方客户端已登录账号的「破幕记录」，也可导入已有 JSON；统计只根据当前拿到的记录计算。</p>
+<div class="admonition info" role="note">
+<p class="admonition-title"><span class="admonition-icon" aria-hidden="true">i</span>适用范围</p>
+<div class="admonition-body"><p>同步功能面向 <strong>Windows 国服客户端</strong>。本机需安装并登录过客户端；无需把游戏停在特定界面，页面不读取游戏画面。官方登录态过期、客户端或接口更新、网络不通时同步可能失败，请重新登录游戏或稍后重试。导入不要求安装客户端。</p></div>
+</div>
+
+
+<h2 id="页面展示">页面展示</h2>
+<p>页面用原创的单色线条图标和随明暗主题调整的卡片区分五个卡池、概览指标与五星结果，不显示角色立绘，也不使用或下载游戏美术素材。每个卡池卡片会突出当前垫抽和进度；五星明细用「UP」「未UP」「常驻」标记结果，并分别显示本池出金间隔与限定池的 UP 间隔。较窄的窗口会把卡池卡片自动改为双列或单列，五星明细则在独立的滚动区内按 40 条一页展示，可逐页展开完整记录。</p>
+<p>五星明细支持按角色或动机名称、卡池与时间等文字搜索（多个词用空格分隔，需全部匹配；忽略大小写与全半角差异），也可按卡池和结果筛选。筛选只改变明细列表，不改变概览与卡池统计；没有匹配时显示专用空状态，可用「清除筛选」恢复全部记录。修改筛选会回到列表顶部。</p>
+<p>这些图标、配色与进度条只帮助阅读已有记录，不改变本文的统计口径，也不代表游戏内的官方稀有度配色、保底表现或出货概率。</p>
+<h2 id="获取记录">获取记录</h2>
+<ul>
+<li><strong>同步官方记录</strong>：只在点击按钮后执行。页面读取本机官方客户端保存的登录信息，向国服官方登录与抽卡服务读取五个已知卡池的破幕记录，并合并到本机存储。登录令牌仅在同步期间驻留内存，不写入记录文件、界面或日志；本页不会把记录发送给 NekoGame 或其他第三方。</li>
+<li><strong>同步可能部分成功</strong>：某个卡池读取失败时，页面会保留其他已成功卡池的结果并列出失败的卡池。同步完成前不替换本机对应账号的完整文件；在页面中取消会丢弃本次结果并保持原记录。</li>
+<li><strong>导入 JSON</strong>：支持本页导出的文件、NekoGame 风格以及 silverpalace UIGF 风格的记录包，也支持带当前账号作为回退的裸记录列表。文件须为不超过 20 MiB 的 UTF-8 JSON；格式不符、字段冲突或缺少账号标识时整次导入失败，不改变已有记录。导入按记录 ID 去重合并。</li>
+<li><strong>导出 JSON</strong>：将当前账号的记录保存到你选择的位置，默认文件名为 <code>silver_palace_gacha.json</code>。导出文件包含 UID、抽卡时间、卡池与结果等个人游玩记录，分享前请自行检查。</li>
+</ul>
+<p>同步或导入的记录按账号保存在 <code>reports/gacha/records_&lt;uid&gt;.json</code>。页面上的「删除本机记录」会在确认后删除当前账号的这份文件；不会注销游戏账号，也不会删除你另外保存的导出文件。</p>
+<h2 id="指标口径">指标口径</h2>
+<p>页面只展示已有记录能支持的结论，不估算抽卡概率，不提供抽数预测。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>口径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>总抽数</td>
+<td>当前账号所选记录中的全部抽卡，包含最后一只五星之后的当前垫抽</td>
+</tr>
+<tr>
+<td>五星 / 四星</td>
+<td>对应稀有度的记录条数</td>
+</tr>
+<tr>
+<td>平均出金抽数</td>
+<td>各卡池最后一只五星的「池内位置」之和 ÷ 五星总数；也可理解为各池 <code>最后一只五星的池内位置 ÷ 该池五星数</code>。不包含最后一只五星之后的垫抽。没有五星时显示「—」</td>
+</tr>
+<tr>
+<td>平均 UP 抽数</td>
+<td>仅统计带限定 UP 的卡池：各池最后一只 UP 五星的「池内位置」之和 ÷ 限定 UP 五星总数；歪常驻五星和最后一只 UP 之后的垫抽都不计入。没有限定 UP 五星时显示「—」</td>
+</tr>
+<tr>
+<td>限定 UP 率</td>
+<td>仅统计带限定 UP 的卡池中的五星：<code>UP 五星数 ÷ 该池全部五星数</code>。四星不进分子或分母，当前未出货的垫抽也不进分母；没有五星时显示「—」</td>
+</tr>
+<tr>
+<td>当前垫抽</td>
+<td>限定 UP 池按「抽到 UP 五星」重置，其余池按「抽到任意五星」重置；五张卡池分别累计</td>
+</tr>
+<tr>
+<td>出金间隔（五星明细）</td>
+<td>该五星是此池第抽累计自上一只五星（含本抽）的抽数，任何五星都会重置</td>
+</tr>
+<tr>
+<td>UP 间隔（五星明细）</td>
+<td>限定池中距离上一只 UP 五星的抽数，歪常驻五星不重置；非限定池显示「—」</td>
+</tr>
+</tbody></table>
+<h3 id="卡池与校验阈值">卡池与校验阈值</h3>
+<p>当前按下列 NekoGame 分析口径区分卡池。这些阈值用于检查记录是否自洽，<strong>不是官方概率公示或保底承诺</strong>；规则或接口变化时以游戏官方说明为准。</p>
+<table>
+<thead>
+<tr>
+<th>卡池 ID</th>
+<th>名称</th>
+<th>五星重置计数基准</th>
+<th>记录校验上限</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>2001</code></td>
+<td>限时剧目</td>
+<td>UP 五星</td>
+<td>100</td>
+<td>歪常驻五星不重置 UP 计数</td>
+</tr>
+<tr>
+<td><code>1001</code></td>
+<td>固定剧目</td>
+<td>任意五星</td>
+<td>80</td>
+<td>固定角色池</td>
+</tr>
+<tr>
+<td><code>3001</code></td>
+<td>限时独白</td>
+<td>UP 五星</td>
+<td>80</td>
+<td>限定动机池</td>
+</tr>
+<tr>
+<td><code>1002</code></td>
+<td>固定独白</td>
+<td>任意五星</td>
+<td>80</td>
+<td>固定动机池</td>
+</tr>
+<tr>
+<td><code>4001</code></td>
+<td>首演剧目</td>
+<td>任意五星</td>
+<td>50</td>
+<td>累计 50 抽后显示首演上限已达成，不再继续累计</td>
+</tr>
+</tbody></table>
+<p>「平均出金」与「平均 UP」都是按已有记录和上述口径计算的统计均值，不是完整轮次的数学期望，也不代表官方的「综合出金率」或 UP 期望抽数。</p>
+<h2 id="缺历史与异常">缺历史与异常</h2>
+<ul>
+<li><strong>下界</strong>：页面显示「≥n（缺更早记录）」时，当前记录中没有该卡池相应的重置锚点，真实垫抽可能更高，不能当作精确进度。</li>
+<li><strong>异常</strong>：记录显示超过校验上限，或恰好在应重置的边界抽却没有对应的合法重置时，页面显示「记录异常」并且不给出垫抽结论。此时请核对记录来源/同步结果，不要把它当作可继续垫抽的计数。</li>
+<li><strong>首演上限</strong>：<code>4001</code> 池按累计抽数判断；即使第 50 抽出了五星，只要累计已达到 50 抽，仍显示首演上限已达成。若记录同时违反校验边界，则优先显示异常。</li>
+<li><strong>读取失败</strong>：本机记录文件无权限读取或被占用时，页面显示专用错误状态并把概览标为「—」，不会当成 0 抽的空账号，也不会覆盖原文件。请检查文件是否被占用或备份后调整权限；移除问题文件后刷新页面可恢复。</li>
+</ul>
+<p>以上结论只适用于当前本机拿到的记录；缺失的历史不会被当成 0 垫抽，页面也不显示未经数据支持的官方概率或全账号真实均值。</p>
+<h2 id="隐私与限制">隐私与限制</h2>
+<ul>
+<li>同步需由你手动点击；页面不会后台定时同步，也不会把本机记录上传到第三方。</li>
+<li>本机存储和导出文件包含 UID、角色/动机名称与抽卡时间等个人游玩记录。请妥善保管，删除记录前先备份；不要把未脱敏文件提交到仓库或公开分享。</li>
+<li>不实现自动抽卡、资源消耗、概率预测或跨设备云同步。</li>
+<li>数据来自官方客户端登录态与官方服务。官方服务调整、账号登录失效或本机客户端缺失时，应改用导出/导入；不要绕过登录或安全验证。</li>
+</ul>
+</div><div class="page-meta"><a class="github-link" href="https://github.com/yiboTvT/ok-spa/blob/afdd5c9f31fa53789f0174c8856eda3aecf76ba6/docs/gacha.md"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">在 GitHub 查看源文件 ↗</a> · 页面生成时间: 2026年12月24日</div></article><aside class="docs-toc"><h2>本页内容</h2><nav class="toc-list"><a href="#页面展示" style="margin-left:0px">页面展示</a><a href="#获取记录" style="margin-left:0px">获取记录</a><a href="#指标口径" style="margin-left:0px">指标口径</a><a href="#卡池与校验阈值" style="margin-left:10px">卡池与校验阈值</a><a href="#缺历史与异常" style="margin-left:0px">缺历史与异常</a><a href="#隐私与限制" style="margin-left:0px">隐私与限制</a></nav></aside></main>
+  <footer class="site-footer"><div class="container footer-row"><span><a href="https://github.com/yiboTvT/ok-spa/blob/main/LICENSE">AGPL-3.0-or-later</a></span><div class="footer-links"><a class="github-link" href="https://github.com/yiboTvT/ok-spa"><img class="inline-icon" src="../../assets/github-mark.svg" alt="" aria-hidden="true">GitHub</a></div></div></footer>
+  <script src="../../assets/site.js?v=0be4bd0116" defer></script></body></html>

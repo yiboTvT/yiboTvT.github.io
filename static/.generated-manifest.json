@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-20T05:24:31.571Z",
+  "generatedAt": "2026-12-23T18:21:38.758Z",
   "projects": [
     {
       "id": "ok-spa",
-      "commit": "12d0e1a5da1f3bfccf8965627018e9a42e04331f",
-      "updated": "2026-12-20T11:06:37+08:00",
+      "commit": "afdd5c9f31fa53789f0174c8856eda3aecf76ba6",
+      "updated": "2026-12-24T02:01:19+08:00",
       "locales": [
         "zh-CN",
         "en",
@@ -20,7 +20,10 @@
           "/docs/estate/",
           "/docs/coffee/",
           "/docs/cardgame/",
+          "/docs/hotel/",
           "/docs/redeem/",
+          "/docs/gacha/",
+          "/docs/accounts/",
           "/docs/faq/",
           "/docs/development/"
         ],
@@ -33,7 +36,10 @@
           "/en/docs/estate/",
           "/en/docs/coffee/",
           "/en/docs/cardgame/",
+          "/en/docs/hotel/",
           "/en/docs/redeem/",
+          "/en/docs/gacha/",
+          "/en/docs/accounts/",
           "/en/docs/faq/",
           "/en/docs/development/"
         ],
@@ -46,88 +52,91 @@
           "/zh-TW/docs/estate/",
           "/zh-TW/docs/coffee/",
           "/zh-TW/docs/cardgame/",
+          "/zh-TW/docs/hotel/",
           "/zh-TW/docs/redeem/",
+          "/zh-TW/docs/gacha/",
+          "/zh-TW/docs/accounts/",
           "/zh-TW/docs/faq/",
           "/zh-TW/docs/development/"
         ]
       },
       "meta": {
-        "stars": 27,
-        "forks": 4,
+        "stars": 50,
+        "forks": 8,
         "description": "《白银之城》ok-script 3.x 桌面自动化助手（非官方），正常更新中 · Unofficial Silver Palace desktop automation assistant (ok-script).",
-        "release": "v0.15.8",
-        "releaseUrl": "https://github.com/yiboTvT/ok-spa/releases/tag/v0.15.8",
+        "release": "v1.0.2",
+        "releaseUrl": "https://github.com/yiboTvT/ok-spa/releases/tag/v1.0.2",
         "pypiVersion": null,
         "releaseAssets": [
           {
-            "name": "ok-spa-win32-Global-full-v0.15.8.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-full-v0.15.8.zip",
-            "size": 292889237
+            "name": "ok-spa-win32-Global-full-v1.0.2.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-full-v1.0.2.zip",
+            "size": 297479924
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.1.3.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.1.3.zip",
-            "size": 65889201
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v0.15.2.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v0.15.2.zip",
+            "size": 58103448
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.1.4-beta.1.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.1.4-beta.1.zip",
-            "size": 63589479
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v0.15.3.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v0.15.3.zip",
+            "size": 58095098
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.15.1.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.15.1.zip",
-            "size": 59441443
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v0.15.4.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v0.15.4.zip",
+            "size": 45062447
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.15.1beta1.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.15.1beta1.zip",
-            "size": 56719356
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v0.15.5.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v0.15.5.zip",
+            "size": 45060121
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.15.2.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.15.2.zip",
-            "size": 53486161
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v0.15.6.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v0.15.6.zip",
+            "size": 45017623
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.15.3.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.15.3.zip",
-            "size": 53477238
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v0.15.7.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v0.15.7.zip",
+            "size": 41763689
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.15.4.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.15.4.zip",
-            "size": 40395348
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v0.15.8.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v0.15.8.zip",
+            "size": 5585605
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.15.5.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.15.5.zip",
-            "size": 40393008
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v1.0.0.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v1.0.0.zip",
+            "size": 943756
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.15.6.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.15.6.zip",
-            "size": 40284975
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v1.0.1.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v1.0.1.zip",
+            "size": 503792
           },
           {
-            "name": "ok-spa-win32-Global-patch-v0.15.8-from-v0.15.7.zip",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-patch-v0.15.8-from-v0.15.7.zip",
-            "size": 36994655
+            "name": "ok-spa-win32-Global-patch-v1.0.2-from-v1.0.1beta1.zip",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-patch-v1.0.2-from-v1.0.1beta1.zip",
+            "size": 775726
           },
           {
-            "name": "ok-spa-win32-Global-setup-0.15.8-http-update.exe",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-setup-0.15.8-http-update.exe",
-            "size": 212221076
+            "name": "ok-spa-win32-Global-setup-1.0.2-http-update.exe",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-setup-1.0.2-http-update.exe",
+            "size": 216279200
           },
           {
-            "name": "ok-spa-win32-Global-setup-0.15.8.exe",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-setup-0.15.8.exe",
-            "size": 295747210
+            "name": "ok-spa-win32-Global-setup-1.0.2.exe",
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-setup-1.0.2.exe",
+            "size": 309415039
           },
           {
             "name": "ok-spa-win32-Global-update.json",
-            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v0.15.8/ok-spa-win32-Global-update.json",
-            "size": 2970
+            "browser_download_url": "https://github.com/yiboTvT/ok-spa/releases/download/v1.0.2/ok-spa-win32-Global-update.json",
+            "size": 2562
           }
         ],
         "mirrors": [
@@ -137,7 +146,7 @@
           }
         ],
         "releaseWarning": "",
-        "updated": "2026-12-20T03:06:41Z"
+        "updated": "2026-12-23T18:01:20Z"
       }
     }
   ]

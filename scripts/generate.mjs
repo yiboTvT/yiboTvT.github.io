@@ -9,6 +9,7 @@ import YAML from 'yaml';
 import OpenCC from 'opencc-js';
 import sharp from 'sharp';
 import { unpublishedMarkdownUrl } from './markdown-links.mjs';
+import { communityIdentity, extractCommunity, isDeveloperGroup, mergeCommunityLinks } from './community.mjs';
 
 const exec = promisify(execFile);
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -419,48 +420,6 @@ function extractReleaseWarning(body = '') {
     .map(line => line.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '').replace(/[*_`>]/g, '').trim())
     .filter(line => /风险|封号|封禁|警告|后果|risk|\bban\b|warning/i.test(line))
     .join('\n');
-}
-
-function extractCommunity(markdown = '') {
-  const links = [];
-  const add = item => {
-    const identity = item.value || item.url || item.label;
-    const existing = links.find(link => link.type === item.type && (link.value || link.url || link.label) === identity);
-    if (!existing) links.push(item);
-  };
-  for (const [, label, url] of markdown.matchAll(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g)) {
-    const developer = /开发者\s*(?:QQ\s*)?群|開發者\s*(?:QQ\s*)?群|developer\s*(?:qq\s*)?group/i.test(label);
-    if (/discord(?:\.gg|\.com\/invite)/i.test(url)) add({ type: 'discord', label: 'Discord', url });
-    else if (/pd\.qq\.com/i.test(url)) add({ type: 'qq-channel', label: /频道|頻道/i.test(label) ? label : 'QQ Channel', url });
-    else if (/qm\.qq\.com/i.test(url)) add({ type: 'qq', label: label || 'QQ', value: label.match(/\d{6,12}/)?.[0], url, groupKind: developer ? 'developer' : 'user' });
-  }
-  for (const line of markdown.split(/\r?\n/)) {
-    if (!/(?:QQ|用户群|用戶群|交流群|開發者群|开发者群)/i.test(line)) continue;
-    const developer = /开发者\s*(?:QQ\s*)?群|開發者\s*(?:QQ\s*)?群|developer\s*(?:qq\s*)?group/i.test(line);
-    for (const match of line.matchAll(/(?<!\d)(\d{6,12})(?!\d)/g)) {
-      add({ type: 'qq', label: `${developer ? '开发者群' : 'QQ'} ${match[1]}`, value: match[1], groupKind: developer ? 'developer' : 'user' });
-    }
-  }
-  return links;
-}
-
-function communityIdentity(link) {
-  if (link.type === 'qq') {
-    const number = link.value || (link.label || '').match(/\d{6,12}/)?.[0];
-    if (number) return `qq:${number}`;
-  }
-  return `${link.type}:${link.url || link.value || link.label}`;
-}
-
-// Explicit configuration wins; a README link only fills in a missing URL.
-function mergeCommunityLinks(configured = [], discovered = []) {
-  const links = [];
-  for (const link of [...configured, ...discovered]) {
-    const existing = links.find(item => communityIdentity(item) === communityIdentity(link));
-    if (!existing) links.push({ ...link });
-    else if (!existing.url && link.url) existing.url = link.url;
-  }
-  return links;
 }
 
 function mirrorHost({ url }) {
@@ -936,7 +895,7 @@ function releaseDownloads(meta) {
 function communityLinks(links = [], label = '', compact = false, localeCode = 'en', project, currentUrl, ownerId = project?.id) {
   const chinese = localeCode.startsWith('zh');
   const visibleLinks = links.filter(link => {
-    const developer = link.groupKind === 'developer' || /开发者\s*(?:QQ\s*)?群|開發者\s*(?:QQ\s*)?群|developer\s*(?:qq\s*)?group/i.test(link.label || '');
+    const developer = isDeveloperGroup(link);
     if (developer) return chinese && ownerId === 'ok-script';
     return chinese || link.type === 'discord';
   });
@@ -947,7 +906,7 @@ function communityLinks(links = [], label = '', compact = false, localeCode = 'e
     const icon = `<img class="community-icon" src="${relativeAssetUrl(project, currentUrl, `/assets/${iconName}`)}" alt="" aria-hidden="true">`;
     if (link.type === 'qq') {
       const number = link.value || (link.label || '').match(/\d{6,12}/)?.[0];
-      const developer = link.groupKind === 'developer' || /开发者\s*(?:QQ\s*)?群|開發者\s*(?:QQ\s*)?群|developer\s*(?:qq\s*)?group/i.test(link.label || '');
+      const developer = isDeveloperGroup(link);
       if (number) {
         const content = `${icon}<span>${developer ? '开发者群' : '群'}${number}</span>`;
         if (link.url) return `<a class="${className}" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" aria-label="加入 QQ 群 ${number}">${content}</a>`;
